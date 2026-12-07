@@ -415,18 +415,27 @@ def js_mcp_tools(sources):
                     description, schema = [], metadata if metadata[:1] == ["{"] else []
                 yield name, description_text(description), schema_text(schema, schemas, file), file
 
-        for name, description, schema_tokens, source in js_object_tools({file: tokens}, strings):
-            yield name, description, schema_text(schema_tokens, schemas, file), source
-
+            array_start = None
             if has_list_handler and opening == ["tools", ":", "["]:
-                end = expression_end(tokens, i + 3, {"]"})
-                for entry in comma_fields(tokens[i + 3:end]):
+                array_start = i + 3
+            elif has_list_handler and tokens[i] == "=" and tokens[i + 1] == "[" and any(
+                ID.fullmatch(token) and token.lower() in {"tool", "tools"}
+                for token in tokens[max(0, i - 8):i]
+            ):
+                # ``const tools: Tool[] = [ ... ]`` inside the ListTools handler.
+                array_start = i + 2
+            if array_start is not None:
+                end = expression_end(tokens, array_start, {"]"})
+                for entry in comma_fields(tokens[array_start:end]):
                     fields = object_fields(entry)
                     if "name" in fields and "inputSchema" in fields:
                         name = tool_name(fields["name"], strings, file)
                         yield name, description_text(fields.get("description", [])), schema_text(
                             fields["inputSchema"], schemas, file
                         ), file
+
+        for name, description, schema_tokens, source in js_object_tools({file: tokens}, strings):
+            yield name, description, schema_text(schema_tokens, schemas, file), source
 
 
 def py_bindings(body):
