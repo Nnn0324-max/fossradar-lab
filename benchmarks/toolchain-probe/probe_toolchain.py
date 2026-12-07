@@ -321,6 +321,64 @@ def factory_object(tokens, opening):
     return value if object_fields(value) else None
 
 
+def js_tool_tables(sources):
+    """Read ``const <X>ToolDefs = { name: { description, parameters } }`` tables.
+
+    Supabase declares one record per tool and binds implementations later, so
+    the record key is the tool name and ``parameters`` points at a Zod schema.
+    """
+    for file, tokens in sources.items():
+        for i in range(len(tokens) - 5):
+            if tokens[i] != "const" or tokens[i + 2] != "=" or tokens[i + 3] != "{":
+                continue
+            if not ID.fullmatch(tokens[i + 1]) or not tokens[i + 1].endswith("ToolDefs"):
+                continue
+            for entry in comma_fields(tokens[i + 4:matching(tokens, i + 3)]):
+                if len(entry) < 4 or not ID.fullmatch(entry[0]) or entry[1] != ":":
+                    continue
+                fields = object_fields(entry[2:])
+                if "description" in fields and "parameters" in fields:
+                    yield entry[0], description_text(fields["description"]), fields["parameters"], file
+
+
+def openapi_rows(repo, paths):
+    """Read a tracked OpenAPI document as one row per operation.
+
+    Used only when the scope declares no code-level tools. The row text is the
+    operation name, its summary and description, and a compact serialization of
+    its parameters and request body, which is the source the converter reads.
+    """
+    for path in paths:
+        lowered = path.name.lower()
+        if path.suffix != ".json" or not ("openapi" in lowered or lowered.startswith("swagger")):
+            continue
+        try:
+            spec = json.loads(read_source(repo, path))
+        except (OSError, ValueError):
+            continue
+        rows = []
+        for route, item in (spec.get("paths") or {}).items():
+            if not isinstance(item, dict):
+                continue
+            for method, operation in item.items():
+                if method not in {"get", "put", "post", "delete", "options", "head", "patch", "trace"}:
+                    continue
+                if not isinstance(operation, dict):
+                    continue
+                name = operation.get("operationId") or f"{method}-{route.strip('/').replace('/', '-')}"
+                description = "\n\n".join(
+                    text for text in (operation.get("summary"), operation.get("description"))
+                    if isinstance(text, str) and text.strip()
+                )
+                source = {key: operation[key] for key in ("parameters", "requestBody") if key in operation}
+                rows.append((name, description, json.dumps(
+                    source, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+                ), path.as_posix()))
+        if rows:
+            return rows, path.as_posix()
+    return [], None
+
+
 def js_object_tools(sources, strings):
     """Read tool objects registered through ``addTool`` or typed tool constants.
 
@@ -435,6 +493,9 @@ def js_mcp_tools(sources):
                         ), file
 
         for name, description, schema_tokens, source in js_object_tools({file: tokens}, strings):
+            yield name, description, schema_text(schema_tokens, schemas, file), source
+
+        for name, description, schema_tokens, source in js_tool_tables({file: tokens}):
             yield name, description, schema_text(schema_tokens, schemas, file), source
 
 
@@ -865,6 +926,11 @@ def probe(repo, base, mode, tool_id):
             and not set(p.parts) & {"testdata", "mocks"}
         }
         rows.extend(go_mcp_tools(go_sources))
+        if not rows:
+            spec_rows, spec_source = openapi_rows(repo, scoped)
+            if spec_rows:
+                rows = spec_rows
+                report["openapi_source"] = spec_source
         names = defaultdict(list)
         for name, _, _, file in rows:
             names[name].append(file)
