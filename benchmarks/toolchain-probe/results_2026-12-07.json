@@ -1,0 +1,796 @@
+{
+  "checked_on": "2026-12-07",
+  "environment": {
+    "os": "Windows 11 Pro 26H2 (10.0.26300, x64)",
+    "python": "3.12.10",
+    "tokenizer": "tiktoken cl100k_base"
+  },
+  "method": "static_source",
+  "results": [
+    {
+      "tool_id": "context7-mcp",
+      "mode": "mcp",
+      "scope": "packages/mcp",
+      "pinned_commit": "1a77754d9e40ecf82849bd55bd5917dc2116cf1c",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "packages/mcp/package.json",
+      "package_name": "@upstash/context7-mcp",
+      "version": "4.9.6",
+      "license": "MIT",
+      "runtime_dependency_count": 13,
+      "metrics": {
+        "startup_tokens": 4327,
+        "startup_chars": 16952,
+        "body_tokens": null,
+        "skill_or_tool_count": 8,
+        "max_item_chars": 2198,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "clerk.context7.com",
+        "context7.com",
+        "integrations.vercel.com",
+        "localhost",
+        "login.microsoftonline.com",
+        "mcp.context7.com",
+        "static.modelcontextprotocol.io",
+        "x.example"
+      ],
+      "items": [
+        {
+          "name": "query-docs",
+          "source": "packages/mcp/src/index.ts",
+          "description_chars": 702,
+          "schema_chars": 1677,
+          "schema_tokens": 407,
+          "startup_chars": 2391,
+          "startup_tokens": 567
+        },
+        {
+          "name": "resolve-library-id",
+          "source": "packages/mcp/src/index.ts",
+          "description_chars": 2033,
+          "schema_chars": 740,
+          "schema_tokens": 173,
+          "startup_chars": 2793,
+          "startup_tokens": 600
+        },
+        {
+          "name": "find-symbol",
+          "source": "packages/mcp/src/lib/code-tools.ts",
+          "description_chars": 668,
+          "schema_chars": 1116,
+          "schema_tokens": 322,
+          "startup_chars": 1797,
+          "startup_tokens": 475
+        },
+        {
+          "name": "glob-code",
+          "source": "packages/mcp/src/lib/code-tools.ts",
+          "description_chars": 496,
+          "schema_chars": 768,
+          "schema_tokens": 231,
+          "startup_chars": 1275,
+          "startup_tokens": 353
+        },
+        {
+          "name": "grep-code",
+          "source": "packages/mcp/src/lib/code-tools.ts",
+          "description_chars": 1103,
+          "schema_chars": 2198,
+          "schema_tokens": 678,
+          "startup_chars": 3312,
+          "startup_tokens": 955
+        },
+        {
+          "name": "read-code",
+          "source": "packages/mcp/src/lib/code-tools.ts",
+          "description_chars": 487,
+          "schema_chars": 659,
+          "schema_tokens": 211,
+          "startup_chars": 1157,
+          "startup_tokens": 342
+        },
+        {
+          "name": "get-upgrade-guide",
+          "source": "packages/mcp/src/lib/experimental-tools.ts",
+          "description_chars": 1719,
+          "schema_chars": 857,
+          "schema_tokens": 239,
+          "startup_chars": 2595,
+          "startup_tokens": 602
+        },
+        {
+          "name": "submit-docs-feedback",
+          "source": "packages/mcp/src/lib/experimental-tools.ts",
+          "description_chars": 812,
+          "schema_chars": 798,
+          "schema_tokens": 242,
+          "startup_chars": 1632,
+          "startup_tokens": 433
+        }
+      ],
+      "input_schema_chars": 8813,
+      "input_schema_tokens": 2503,
+      "repo_full_name": "upstash/context7",
+      "evidence_url": "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/index.ts",
+      "verified_source_facts": {
+        "license_scope": "MIT (package manifest and package LICENSE)",
+        "base_tools": [
+          "query-docs",
+          "resolve-library-id"
+        ],
+        "experimental_tools": [
+          "find-symbol",
+          "get-upgrade-guide",
+          "glob-code",
+          "grep-code",
+          "read-code",
+          "submit-docs-feedback"
+        ],
+        "base_startup_chars": 5184,
+        "base_startup_tokens": 1167,
+        "experimental_gating": "Stdio opens all six with --experimental or CONTEXT7_EXPERIMENTAL=1, otherwise credential-backed dashboard selection can enable some. The HTTP transport supports an experimental query flag on its MCP URL.",
+        "remote_api_base": "https://context7.com/api",
+        "hosted_mcp_url": "https://mcp.context7.com/mcp",
+        "base_api_paths": [
+          "/v2/libs/search",
+          "/v2/context"
+        ],
+        "api_key": "Optional for base stdio calls via --api-key or CONTEXT7_API_KEY. Upstream recommends a key for higher rate limits. Queries leave the local machine.",
+        "default_transport": "stdio",
+        "optional_http_port": 3000,
+        "evidence_urls": [
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/package.json",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/LICENSE",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/tool-names.ts",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/experimental-tools.ts",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/code-tools.ts",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/api.ts",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/constants.ts"
+        ]
+      },
+      "network_dependency": "remote_api",
+      "default_listen_ports": []
+    },
+    {
+      "tool_id": "mcp-filesystem",
+      "mode": "mcp",
+      "scope": "src/filesystem",
+      "pinned_commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "src/filesystem/package.json",
+      "package_name": "@modelcontextprotocol/server-filesystem",
+      "version": "2.4.2",
+      "license": "SEE LICENSE IN LICENSE",
+      "runtime_dependency_count": 5,
+      "metrics": {
+        "startup_tokens": 2651,
+        "startup_chars": 11483,
+        "body_tokens": null,
+        "skill_or_tool_count": 16,
+        "max_item_chars": 916,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "json-schema.org"
+      ],
+      "items": [
+        {
+          "name": "append_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 316,
+          "schema_chars": 334,
+          "schema_tokens": 90,
+          "startup_chars": 663,
+          "startup_tokens": 160
+        },
+        {
+          "name": "copy_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 318,
+          "schema_chars": 247,
+          "schema_tokens": 67,
+          "startup_chars": 576,
+          "startup_tokens": 128
+        },
+        {
+          "name": "create_directory",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 310,
+          "schema_chars": 211,
+          "schema_tokens": 51,
+          "startup_chars": 539,
+          "startup_tokens": 105
+        },
+        {
+          "name": "directory_tree",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 474,
+          "schema_chars": 838,
+          "schema_tokens": 208,
+          "startup_chars": 1328,
+          "startup_tokens": 307
+        },
+        {
+          "name": "edit_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 693,
+          "schema_chars": 916,
+          "schema_tokens": 239,
+          "startup_chars": 1620,
+          "startup_tokens": 392
+        },
+        {
+          "name": "get_file_info",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 312,
+          "schema_chars": 148,
+          "schema_tokens": 39,
+          "startup_chars": 475,
+          "startup_tokens": 93
+        },
+        {
+          "name": "list_allowed_directories",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 248,
+          "schema_chars": 22,
+          "schema_tokens": 8,
+          "startup_chars": 296,
+          "startup_tokens": 54
+        },
+        {
+          "name": "list_directory",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 344,
+          "schema_chars": 140,
+          "schema_tokens": 37,
+          "startup_chars": 500,
+          "startup_tokens": 111
+        },
+        {
+          "name": "list_directory_with_sizes",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 364,
+          "schema_chars": 284,
+          "schema_tokens": 81,
+          "startup_chars": 675,
+          "startup_tokens": 164
+        },
+        {
+          "name": "move_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 325,
+          "schema_chars": 244,
+          "schema_tokens": 64,
+          "startup_chars": 580,
+          "startup_tokens": 123
+        },
+        {
+          "name": "read_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 85,
+          "schema_chars": 408,
+          "schema_tokens": 121,
+          "startup_chars": 504,
+          "startup_tokens": 143
+        },
+        {
+          "name": "read_media_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 234,
+          "schema_chars": 167,
+          "schema_tokens": 47,
+          "startup_chars": 418,
+          "startup_tokens": 97
+        },
+        {
+          "name": "read_multiple_files",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 324,
+          "schema_chars": 282,
+          "schema_tokens": 73,
+          "startup_chars": 627,
+          "startup_tokens": 136
+        },
+        {
+          "name": "read_text_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 457,
+          "schema_chars": 408,
+          "schema_tokens": 121,
+          "startup_chars": 881,
+          "startup_tokens": 222
+        },
+        {
+          "name": "search_files",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 473,
+          "schema_chars": 774,
+          "schema_tokens": 192,
+          "startup_chars": 1261,
+          "startup_tokens": 297
+        },
+        {
+          "name": "write_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 228,
+          "schema_chars": 300,
+          "schema_tokens": 77,
+          "startup_chars": 540,
+          "startup_tokens": 119
+        }
+      ],
+      "input_schema_chars": 5723,
+      "input_schema_tokens": 1515,
+      "repo_full_name": "modelcontextprotocol/servers",
+      "evidence_url": "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/server.ts",
+      "verified_source_facts": {
+        "license_scope": "LICENSE documents a transition from MIT to Apache-2.0, with earlier MIT contributions preserved where permission to relicense has not been granted. Documentation outside specifications is CC-BY-4.0.",
+        "read_only_tool_count": 10,
+        "default_transport": "stdio",
+        "optional_http_listener": "127.0.0.1:3001/mcp",
+        "path_boundary": "Canonical path checks enforce allowed directories. The pinned README describes symlink handling and Windows-specific filesystem limitations. OS permissions provide an additional boundary.",
+        "evidence_urls": [
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/package.json",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/LICENSE",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/README.md",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/path-validation.ts",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/http.ts"
+        ]
+      },
+      "network_dependency": "none",
+      "default_listen_ports": []
+    },
+    {
+      "tool_id": "mcp-memory",
+      "mode": "mcp",
+      "scope": "src/memory",
+      "pinned_commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "src/memory/package.json",
+      "package_name": "@modelcontextprotocol/server-memory",
+      "version": "2.2.3",
+      "license": "SEE LICENSE IN LICENSE",
+      "runtime_dependency_count": 3,
+      "metrics": {
+        "startup_tokens": 1624,
+        "startup_chars": 7036,
+        "body_tokens": null,
+        "skill_or_tool_count": 9,
+        "max_item_chars": 951,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [],
+      "items": [
+        {
+          "name": "add_observations",
+          "source": "src/memory/index.ts",
+          "description_chars": 64,
+          "schema_chars": 410,
+          "schema_tokens": 105,
+          "startup_chars": 492,
+          "startup_tokens": 120
+        },
+        {
+          "name": "create_entities",
+          "source": "src/memory/index.ts",
+          "description_chars": 296,
+          "schema_chars": 429,
+          "schema_tokens": 113,
+          "startup_chars": 742,
+          "startup_tokens": 174
+        },
+        {
+          "name": "create_relations",
+          "source": "src/memory/index.ts",
+          "description_chars": 259,
+          "schema_chars": 481,
+          "schema_tokens": 122,
+          "startup_chars": 758,
+          "startup_tokens": 175
+        },
+        {
+          "name": "delete_entities",
+          "source": "src/memory/index.ts",
+          "description_chars": 328,
+          "schema_chars": 115,
+          "schema_tokens": 34,
+          "startup_chars": 460,
+          "startup_tokens": 101
+        },
+        {
+          "name": "delete_observations",
+          "source": "src/memory/index.ts",
+          "description_chars": 65,
+          "schema_chars": 360,
+          "schema_tokens": 94,
+          "startup_chars": 446,
+          "startup_tokens": 108
+        },
+        {
+          "name": "delete_relations",
+          "source": "src/memory/index.ts",
+          "description_chars": 378,
+          "schema_chars": 396,
+          "schema_tokens": 105,
+          "startup_chars": 792,
+          "startup_tokens": 186
+        },
+        {
+          "name": "open_nodes",
+          "source": "src/memory/index.ts",
+          "description_chars": 373,
+          "schema_chars": 565,
+          "schema_tokens": 138,
+          "startup_chars": 950,
+          "startup_tokens": 217
+        },
+        {
+          "name": "read_graph",
+          "source": "src/memory/index.ts",
+          "description_chars": 266,
+          "schema_chars": 764,
+          "schema_tokens": 183,
+          "startup_chars": 1042,
+          "startup_tokens": 237
+        },
+        {
+          "name": "search_nodes",
+          "source": "src/memory/index.ts",
+          "description_chars": 389,
+          "schema_chars": 951,
+          "schema_tokens": 225,
+          "startup_chars": 1354,
+          "startup_tokens": 306
+        }
+      ],
+      "input_schema_chars": 4471,
+      "input_schema_tokens": 1119,
+      "repo_full_name": "modelcontextprotocol/servers",
+      "evidence_url": "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/index.ts",
+      "verified_source_facts": {
+        "license_scope": "LICENSE documents a transition from MIT to Apache-2.0, with earlier MIT contributions preserved where permission to relicense has not been granted. Documentation outside specifications is CC-BY-4.0.",
+        "persistence_format": "JSONL",
+        "default_storage": "memory.jsonl next to the server module",
+        "env_controls": [
+          "MEMORY_FILE_PATH"
+        ],
+        "default_transport": "stdio",
+        "optional_http_listener": "127.0.0.1:3001/mcp",
+        "path_boundary": "Absolute overrides are used directly, a leading tilde is expanded, and relative overrides resolve against the server directory. With no override the code can migrate a legacy memory.json on startup.",
+        "evidence_urls": [
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/package.json",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/LICENSE",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/README.md",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/http.ts"
+        ]
+      },
+      "network_dependency": "none",
+      "default_listen_ports": []
+    },
+    {
+      "tool_id": "mcp-sequential-thinking",
+      "mode": "mcp",
+      "scope": "src/sequentialthinking",
+      "pinned_commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "src/sequentialthinking/package.json",
+      "package_name": "@modelcontextprotocol/server-sequential-thinking",
+      "version": "2.2.1",
+      "license": "SEE LICENSE IN LICENSE",
+      "runtime_dependency_count": 4,
+      "metrics": {
+        "startup_tokens": 606,
+        "startup_chars": 2435,
+        "body_tokens": null,
+        "skill_or_tool_count": 1,
+        "max_item_chars": 1406,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [],
+      "items": [
+        {
+          "name": "sequentialthinking",
+          "source": "src/sequentialthinking/index.ts",
+          "description_chars": 1009,
+          "schema_chars": 1406,
+          "schema_tokens": 404,
+          "startup_chars": 2435,
+          "startup_tokens": 606
+        }
+      ],
+      "input_schema_chars": 1406,
+      "input_schema_tokens": 404,
+      "repo_full_name": "modelcontextprotocol/servers",
+      "evidence_url": "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/index.ts",
+      "verified_source_facts": {
+        "license_scope": "LICENSE documents a transition from MIT to Apache-2.0, with earlier MIT contributions preserved where permission to relicense has not been granted. Documentation outside specifications is CC-BY-4.0.",
+        "env_controls": [
+          "DISABLE_THOUGHT_LOGGING"
+        ],
+        "history_storage": "In memory",
+        "default_transport": "stdio",
+        "optional_http_listener": "127.0.0.1:3001/mcp",
+        "evidence_urls": [
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/package.json",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/LICENSE",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/lib.ts",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/http.ts"
+        ]
+      },
+      "network_dependency": "none",
+      "default_listen_ports": []
+    },
+    {
+      "tool_id": "claude-code-router",
+      "mode": "cli",
+      "scope": "packages/cli",
+      "pinned_commit": "6b6ca0cbc47398fb95d55cf01cc5734d45da1130",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "packages/cli/package.json",
+      "package_name": "@musistudio/claude-code-router",
+      "version": "3.1.6",
+      "license": "MIT",
+      "runtime_dependency_count": 5,
+      "metrics": {
+        "startup_tokens": null,
+        "startup_chars": null,
+        "body_tokens": null,
+        "skill_or_tool_count": null,
+        "max_item_chars": null,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "config_path_references": [
+        "~/.claude.json",
+        "~/.claude/.claude.json",
+        "~/.claude/.credentials.json",
+        "~/.claude/settings.json",
+        "~/.codex/config.toml",
+        "~/.workbuddy/config.toml",
+        "~/.zcode/cli/config.json",
+        "~/.zcode/config.toml"
+      ],
+      "joined_config_declarations": [
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "electronBotGatewaySdkPackageOutput",
+          "base_symbol": "electronBotGatewaySdkRootDir",
+          "filename": "package.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "modelCatalogInput",
+          "base_symbol": "coreRoot",
+          "filename": "models.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "cliModelCatalogOutput",
+          "base_symbol": "cliDistDir",
+          "filename": "models.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "coreModelCatalogOutput",
+          "base_symbol": "coreDistDir",
+          "filename": "models.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "electronModelCatalogOutput",
+          "base_symbol": "electronDistDir",
+          "filename": "models.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "manifestFile",
+          "base_symbol": "packageRoot",
+          "filename": "package.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "manifestFile",
+          "base_symbol": "candidate",
+          "filename": "package.json"
+        },
+        {
+          "source": "packages/core/src/agents/claude-app/gateway-service.ts",
+          "name": "CLAUDE_APP_GATEWAY_BACKUP_FILE",
+          "base_symbol": "CONFIGDIR",
+          "filename": "claude-app-gateway-backup.json"
+        },
+        {
+          "source": "packages/core/src/agents/claude-code/config-home.ts",
+          "name": "legacyFile",
+          "base_symbol": "settingsDir",
+          "filename": ".config.json"
+        },
+        {
+          "source": "packages/core/src/agents/codex/app-launch.ts",
+          "name": "file",
+          "base_symbol": "workbuddyConfigDir",
+          "filename": "models.json"
+        },
+        {
+          "source": "packages/core/src/agents/codex/app-launch.ts",
+          "name": "authFile",
+          "base_symbol": "codexHome",
+          "filename": "auth.json"
+        },
+        {
+          "source": "packages/core/src/agents/codex/legacy-auth.ts",
+          "name": "file",
+          "base_symbol": "codexHome",
+          "filename": "auth.json"
+        },
+        {
+          "source": "packages/core/src/agents/opencode/profile-config.ts",
+          "name": "json",
+          "base_symbol": "root",
+          "filename": "opencode.json"
+        },
+        {
+          "source": "packages/core/src/agents/pi/profile-config.ts",
+          "name": "file",
+          "base_symbol": "profileHome",
+          "filename": "models.json"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "LEGACY_CONFIG_FILE",
+          "base_symbol": "LEGACY_CONFIGDIR",
+          "filename": "config.json"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "LEGACY_WINDOWS_CONFIG_FILE",
+          "base_symbol": "LEGACY_WINDOWS_CONFIGDIR",
+          "filename": "config.json"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "LEGACY_ACTIVE_CONFIG_FILE",
+          "base_symbol": "CONFIGDIR",
+          "filename": "config.json"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "APP_CONFIG_DB_FILE",
+          "base_symbol": "CONFIGDIR",
+          "filename": "config.sqlite"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "LEGACY_API_KEYS_DB_FILE",
+          "base_symbol": "DATADIR",
+          "filename": "api-keys.sqlite"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "REQUEST_LOGS_DB_FILE",
+          "base_symbol": "DATADIR",
+          "filename": "request-logs.sqlite"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "CONTEXT_ARCHIVE_DB_FILE",
+          "base_symbol": "DATADIR",
+          "filename": "context-archive.sqlite"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "USAGE_DB_FILE",
+          "base_symbol": "DATADIR",
+          "filename": "usage.sqlite"
+        },
+        {
+          "source": "packages/core/src/plugins/marketplace.ts",
+          "name": "marketplaceManifestCacheFile",
+          "base_symbol": "marketplaceCacheDir",
+          "filename": "plugins.json"
+        },
+        {
+          "source": "packages/core/src/profiles/service.ts",
+          "name": "globalProfileTakeoverFile",
+          "base_symbol": "CONFIGDIR",
+          "filename": "global-profile-takeover.json"
+        },
+        {
+          "source": "packages/core/src/profiles/service.ts",
+          "name": "claudeModelDiscoveryFingerprintStateFile",
+          "base_symbol": "CONFIGDIR",
+          "filename": "claude-model-discovery-fingerprint.json"
+        },
+        {
+          "source": "packages/core/src/profiles/service.ts",
+          "name": "file",
+          "base_symbol": "profileHome",
+          "filename": "config.toml"
+        },
+        {
+          "source": "packages/core/src/proxy/system-proxy.ts",
+          "name": "systemProxySnapshotFile",
+          "base_symbol": "DATADIR",
+          "filename": "system-proxy-snapshot.json"
+        },
+        {
+          "source": "scripts/update-models-cdn.mjs",
+          "name": "catalogFile",
+          "base_symbol": "projectRoot",
+          "filename": "packages/core/models.json"
+        }
+      ],
+      "port_references": [
+        3456,
+        3458,
+        7890,
+        8000
+      ],
+      "default_port_declarations": [
+        {
+          "source": "packages/core/src/config/default-config.ts",
+          "name": "PORT",
+          "port": 3456
+        },
+        {
+          "source": "packages/core/src/web/management-server.ts",
+          "name": "defaultWebPort",
+          "port": 3458
+        }
+      ],
+      "plugin_manifest_files": [
+        "packages/electron/bundled-plugins/claude-design/plugin.json",
+        "packages/electron/bundled-plugins/claude-ship/plugin.json",
+        "packages/electron/bundled-plugins/new-api-account/plugin.json"
+      ],
+      "repo_full_name": "musistudio/claude-code-router",
+      "evidence_url": "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/cli/README.md",
+      "verified_source_facts": {
+        "license_scope": "MIT (published CLI package manifest and LICENSE)",
+        "direct_runtime_dependencies": [
+          "@the-next-ai/ai-gateway",
+          "@the-next-ai/bot-gateway-sdk",
+          "better-sqlite3",
+          "node-forge",
+          "undici"
+        ],
+        "cli_node_requires": ">=22",
+        "default_gateways": {
+          "gateway": "127.0.0.1:3456",
+          "management": "127.0.0.1:3458"
+        },
+        "storage": "config.sqlite is current. Legacy config.json under prior and current config directories is an import source. The CLI also generates gateway.config.json and writes separate service/profile state when run.",
+        "hook_registration": "No hooks.json or Claude Code plugin manifest was found for the pinned CLI package. Bundled desktop plug-in manifests are distinct and are listed as source references.",
+        "evidence_urls": [
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/cli/package.json",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/cli/LICENSE",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/core/src/runtime/app-paths.ts",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/core/src/config/constants.ts",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/core/src/config/default-config.ts",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/core/src/web/management-server.ts"
+        ]
+      },
+      "network_dependency": "local_proxy",
+      "default_listen_ports": [
+        3456,
+        3458
+      ]
+    }
+  ]
+}

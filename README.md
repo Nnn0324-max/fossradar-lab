@@ -10,8 +10,9 @@ Public reproducible benchmark scripts, raw verification outputs, and community c
 
 | Directory / Entry | Purpose |
 |---|---|
-| `benchmarks/agent-skills-token-audit/` | Reproducible Python scripts & raw JSON/CSV data for the [7-Repo Agent Skills Token, 1,536-Char Truncation & Hooks Audit](https://fossradar.com/comparisons/2026-12-06-agent-skills-token-hook-audit) |
-| `benchmarks/windows-signature-check/` | Read-only PowerShell verification scripts & raw Authenticode/SHA-256 outputs for Windows desktop/CLI tools reviewed on [fossradar.com](https://fossradar.com/comparisons/2026-12-06-cleaner-alternatives) |
+| `benchmarks/agent-skills-token-audit/` | Reproducible Python scripts & raw JSON/CSV data ([raw JSON](https://raw.githubusercontent.com/Nnn0324-max/fossradar-lab/main/benchmarks/agent-skills-token-audit/results_2026-12-07.json)) for the [7-Repo Agent Skills Token, 1,536-Char Truncation & Hooks Audit](https://fossradar.com/comparisons/2026-12-06-agent-skills-token-hook-audit) |
+| `benchmarks/windows-signature-check/` | Read-only PowerShell verification scripts & raw Authenticode/SHA-256 outputs ([raw JSON](https://raw.githubusercontent.com/Nnn0324-max/fossradar-lab/main/benchmarks/windows-signature-check/results_2026-12-07.json)) for Windows desktop/CLI tools reviewed on [fossradar.com](https://fossradar.com/comparisons/2026-12-06-cleaner-alternatives) |
+| `benchmarks/toolchain-probe/` | Reusable read-only Python probe & pinned-commit MCP/CLI schema audits (`context7-mcp`, `mcp-filesystem`, `mcp-memory`, `mcp-sequential-thinking`, `claude-code-router`) ([raw JSON](https://raw.githubusercontent.com/Nnn0324-max/fossradar-lab/main/benchmarks/toolchain-probe/results_2026-12-07.json) · [raw CSV](https://raw.githubusercontent.com/Nnn0324-max/fossradar-lab/main/benchmarks/toolchain-probe/results_2026-12-07.csv)) |
 | [GitHub Issues](https://github.com/Nnn0324-max/fossradar-lab/issues/new/choose) | Zero-friction public intake for project suggestions, factual errata, and community macOS/Linux/Windows hands-on test reports |
 
 ---
