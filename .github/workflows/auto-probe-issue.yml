@@ -1,0 +1,160 @@
+name: Auto Probe Issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: auto-probe-issue-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-probe:
+    name: Probe submitted repository
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.issue.state == 'open' &&
+      (
+        contains(github.event.issue.labels.*.name, 'auto-probe') ||
+        startsWith(github.event.issue.title, '[Project]') ||
+        startsWith(github.event.issue.title, '[Hands-On]') ||
+        startsWith(github.event.issue.title, '[Tool]')
+      )
+    steps:
+      - name: Checkout fossradar-lab tooling
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract, clone and probe submitted repository
+        id: probe
+        env:
+          # Untrusted community input NEVER reaches the shell directly.
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RUNNER_TEMP_DIR: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
+          URL_RE = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)")
+
+          body = os.environ.get("ISSUE_BODY") or ""
+          work_root = Path(os.environ.get("RUNNER_TEMP_DIR") or "/tmp") / "auto-probe"
+          clone_dir = work_root / "repo"
+          result_path = Path("probe-result.json")
+
+          def fail(message: str) -> None:
+              result_path.write_text(json.dumps({"status": "error", "message": message}, ensure_ascii=False), encoding="utf-8")
+              print(message, file=sys.stderr)
+              raise SystemExit(0)
+
+          match = URL_RE.search(body)
+          if not match:
+              fail("No valid https://github.com/<owner>/<repo> URL found in the issue body.")
+
+          owner, repo = match.group(1), match.group(2)
+          repo = repo[:-4] if repo.endswith(".git") else repo
+          if not REPO_RE.match(owner) or not REPO_RE.match(repo) or ".." in owner or ".." in repo:
+              fail("Repository owner/name failed strict validation.")
+
+          shutil.rmtree(work_root, ignore_errors=True)
+          work_root.mkdir(parents=True, exist_ok=True)
+          url = f"https://github.com/{owner}/{repo}.git"
+
+          try:
+              subprocess.run(["git", "clone", "--depth", "1", url, str(clone_dir)], check=True)
+              commit = subprocess.run(
+                  ["git", "-C", str(clone_dir), "rev-parse", "HEAD"],
+                  check=True, capture_output=True, text=True,
+              ).stdout.strip()
+          except (subprocess.CalledProcessError, OSError) as exc:
+              fail(f"Shallow clone failed: {exc}")
+
+          if not re.fullmatch(r"[0-9a-f]{40}", commit or ""):
+              fail("Could not resolve a 40-character pinned commit SHA.")
+
+          probe = Path("benchmarks/toolchain-probe/probe_toolchain.py")
+          payload = {"status": "ok", "repo": f"{owner}/{repo}", "commit": commit}
+          if probe.is_file():
+              has_skill_md = any(clone_dir.rglob("SKILL.md"))
+              repo_lower = f"{owner}/{repo}".lower()
+              detected_mode = "skill" if has_skill_md else ("mcp" if "mcp" in repo_lower else "cli")
+              probe_out_json = work_root / "probe-out.json"
+              completed = subprocess.run(
+                  [
+                      sys.executable,
+                      str(probe),
+                      "--repo-dir",
+                      str(clone_dir),
+                      "--mode",
+                      detected_mode,
+                      "--tool-id",
+                      repo.lower(),
+                      "--json-out",
+                      str(probe_out_json),
+                  ],
+                  capture_output=True, text=True, check=False,
+              )
+              payload["detected_mode"] = detected_mode
+              payload["probe_exit_code"] = completed.returncode
+              payload["probe_stdout"] = completed.stdout[-20000:]
+              payload["probe_stderr"] = completed.stderr[-4000:]
+              try:
+                  raw_json = probe_out_json.read_text(encoding="utf-8") if probe_out_json.is_file() else completed.stdout
+                  payload["metrics"] = json.loads(raw_json)
+              except (OSError, ValueError):
+                  payload["metrics"] = None
+          else:
+              payload["probe_exit_code"] = None
+              payload["metrics"] = None
+
+          result_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+
+      - name: Comment probe summary
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let payload = { status: 'error', message: 'Probe produced no result file.' };
+            try {
+              payload = JSON.parse(fs.readFileSync('probe-result.json', 'utf8'));
+            } catch (err) {
+              payload.message = `Probe produced no readable result file (${err.message}).`;
+            }
+            const lines = ['## Auto-probe result', ''];
+            if (payload.status === 'ok') {
+              lines.push(`- Repository: \`${payload.repo}\``);
+              lines.push(`- Pinned commit: \`${payload.commit}\``);
+              lines.push(`- Probe exit code: \`${payload.probe_exit_code}\``);
+              lines.push('', '```json', JSON.stringify(payload.metrics, null, 2), '```');
+            } else {
+              lines.push(`Probe could not run: ${payload.message}`);
+            }
+            lines.push('', '_Generated automatically in a read-only sandbox; review before merging into the knowledge base._');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: lines.join('\n'),
+            });
+
+      - name: Clean up temp clone
+        if: always()
+        run: rm -rf "${{ runner.temp }}/auto-probe"
