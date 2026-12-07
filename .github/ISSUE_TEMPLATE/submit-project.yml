@@ -1,0 +1,45 @@
+name: "Submit Open-Source Project / 提交开源项目推荐"
+description: "Recommend a practical open-source tool, AI skill/plugin, or structured open course for fossradar.com."
+title: "[Project] "
+labels: ["project-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a project for **OpenSource Radar (https://fossradar.com)**!
+        We focus on directly usable software, AI skills/plugins, and structured open courses (pure low-level developer SDKs and bare link lists are skipped).
+  - type: input
+    id: repo_url
+    attributes:
+      label: "GitHub Repository URL / 官方仓库地址"
+      placeholder: "https://github.com/owner/repo"
+    validations:
+      required: true
+  - type: dropdown
+    id: content_type
+    attributes:
+      label: "Project Type / 项目形态"
+      options:
+        - "Practical Software / 实用软件 (tool)"
+        - "AI Skill or Plugin / AI 技能与插件 (skill_plugin)"
+        - "Open Course or Structured Guide / 开源课程与文档 (guide_course)"
+    validations:
+      required: true
+  - type: input
+    id: replaces
+    attributes:
+      label: "Commercial Software It Replaces (Optional) / 可平替的商业软件（选填）"
+      placeholder: "e.g., CleanMyMac, CCleaner, Notion"
+  - type: textarea
+    id: why
+    attributes:
+      label: "Why It's Useful & Known Caveats / 核心价值与已知注意事项"
+      placeholder: "What concrete problem does it solve? Any platform limits, license caveats, or pitfalls users should know?"
+    validations:
+      required: true
+  - type: checkboxes
+    id: maintainer
+    attributes:
+      label: "Relationship / 身份说明（选填）"
+      options:
+        - label: "I am the maintainer or contributor of this project / 我是该项目的作者或贡献者"

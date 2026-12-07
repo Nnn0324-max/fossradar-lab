@@ -1,0 +1,31 @@
+name: "Report Error or Outdated Fact / 报告文章勘误或版本过期"
+description: "Flag a factual error, broken official link, outdated version, or license/safety nuance on fossradar.com."
+title: "[Errata] "
+labels: ["errata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Spot an inaccurate claim, license nuance, phishing domain warning, or outdated release on **https://fossradar.com**?
+        Please share the exact page URL and an official primary source so we can verify and fix it promptly.
+  - type: input
+    id: page_url
+    attributes:
+      label: "fossradar.com Page URL / 涉及的本站页面链接"
+      placeholder: "https://fossradar.com/articles/..."
+    validations:
+      required: true
+  - type: textarea
+    id: issue_detail
+    attributes:
+      label: "What Is Incorrect or Outdated? / 具体哪里有误或过期？"
+      placeholder: "Describe the exact quote or claim and what the accurate fact is."
+    validations:
+      required: true
+  - type: input
+    id: official_source
+    attributes:
+      label: "Official Primary Evidence URL / 官方一手来源链接"
+      placeholder: "https://github.com/owner/repo/..."
+    validations:
+      required: true

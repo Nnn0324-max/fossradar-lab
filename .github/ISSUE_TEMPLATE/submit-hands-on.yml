@@ -1,0 +1,45 @@
+name: "Contribute Hands-On Test / 贡献多平台真机实测结果"
+description: "Share reproducible real-machine test results (especially macOS / Linux / Windows) to upgrade a guide's evidence tier."
+title: "[Hands-On] "
+labels: ["hands-on-contribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome reproducible real-machine verification reports—especially on **macOS** and **Linux**!
+        Verified contributions are credited and integrated into the guide's `hands_on` evidence section on **https://fossradar.com**.
+  - type: input
+    id: page_url
+    attributes:
+      label: "Target Guide or Comparison URL / 对应本站指南或横评链接"
+      placeholder: "https://fossradar.com/articles/..."
+    validations:
+      required: true
+  - type: input
+    id: tested_version
+    attributes:
+      label: "Exact Tested Version or Commit SHA / 实测版本号或提交哈希"
+      placeholder: "e.g., v2.1.2 (commit d2a4fd6)"
+    validations:
+      required: true
+  - type: input
+    id: tested_env
+    attributes:
+      label: "Test Environment / 实测环境"
+      placeholder: "e.g., macOS 15.3 (Apple Silicon M2), zsh; or Ubuntu 24.04 LTS x86_64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps_and_output
+    attributes:
+      label: "Exact Commands Run & Observed Reality / 执行命令与真实观察结果"
+      placeholder: "Include exact non-destructive commands, exit codes, UI language behavior, signing/Gatekeeper prompts, or any gap between official docs and observed reality."
+    validations:
+      required: true
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: "Verification Pledge / 诚实确认"
+      options:
+        - label: "I personally ran the commands above on a real machine and removed all personal secrets/keys from the output / 以上为本人真机实测且已脱敏"
+          required: true

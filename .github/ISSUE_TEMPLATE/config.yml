@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Visit OpenSource Radar / 访问开源好物雷达
+    url: https://fossradar.com/
+    about: Browse bilingual open-source setup guides, alternatives, and reproducible benchmarks.
+  - name: Methodology & Brand Notice / 方法论与独立声明
+    url: https://fossradar.com/about
+    about: Learn how guides are curated, synced daily, and distinguished between hands-on vs docs-only.
+  - name: Machine-Readable AI Index (/llms.txt)
+    url: https://fossradar.com/llms.txt
+    about: Layered routing protocol and structured JSON/Markdown endpoints for AI agents.
