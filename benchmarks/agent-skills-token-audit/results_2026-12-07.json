@@ -1,0 +1,1168 @@
+{
+  "encoding": "o200k_base",
+  "default_description_cap_chars": 1536,
+  "near_cap_threshold_chars": 1229,
+  "repos": [
+    {
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "primary_root": "skills",
+      "primary": {
+        "skills": 15,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 14,
+          "256-511": 1,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 14,
+          "256-511": 1,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 2651,
+          "chars": 2645,
+          "lines": 30,
+          "tokens": 489
+        },
+        "listing_metadata": {
+          "bytes_utf8": 2651,
+          "chars": 2645,
+          "lines": 30,
+          "tokens": 489
+        },
+        "body": {
+          "bytes_utf8": 140015,
+          "chars": 139485,
+          "lines": 3283,
+          "tokens": 32505
+        },
+        "longest": [
+          {
+            "name": "diagnosing-superpowers",
+            "path": "skills/diagnosing-superpowers/SKILL.md",
+            "description_chars": 375,
+            "when_to_use_chars": 0,
+            "combined_chars": 375
+          },
+          {
+            "name": "receiving-code-review",
+            "path": "skills/receiving-code-review/SKILL.md",
+            "description_chars": 234,
+            "when_to_use_chars": 0,
+            "combined_chars": 234
+          },
+          {
+            "name": "verification-before-completion",
+            "path": "skills/verification-before-completion/SKILL.md",
+            "description_chars": 225,
+            "when_to_use_chars": 0,
+            "combined_chars": 225
+          },
+          {
+            "name": "brainstorming",
+            "path": "skills/brainstorming/SKILL.md",
+            "description_chars": 213,
+            "when_to_use_chars": 0,
+            "combined_chars": 213
+          }
+        ]
+      },
+      "all_tracked": {
+        "skills": 15,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 14,
+          "256-511": 1,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 14,
+          "256-511": 1,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 2651,
+          "chars": 2645,
+          "lines": 30,
+          "tokens": 489
+        },
+        "listing_metadata": {
+          "bytes_utf8": 2651,
+          "chars": 2645,
+          "lines": 30,
+          "tokens": 489
+        },
+        "body": {
+          "bytes_utf8": 140015,
+          "chars": 139485,
+          "lines": 3283,
+          "tokens": 32505
+        },
+        "longest": [
+          {
+            "name": "diagnosing-superpowers",
+            "path": "skills/diagnosing-superpowers/SKILL.md",
+            "description_chars": 375,
+            "when_to_use_chars": 0,
+            "combined_chars": 375
+          },
+          {
+            "name": "receiving-code-review",
+            "path": "skills/receiving-code-review/SKILL.md",
+            "description_chars": 234,
+            "when_to_use_chars": 0,
+            "combined_chars": 234
+          },
+          {
+            "name": "verification-before-completion",
+            "path": "skills/verification-before-completion/SKILL.md",
+            "description_chars": 225,
+            "when_to_use_chars": 0,
+            "combined_chars": 225
+          },
+          {
+            "name": "brainstorming",
+            "path": "skills/brainstorming/SKILL.md",
+            "description_chars": 213,
+            "when_to_use_chars": 0,
+            "combined_chars": 213
+          }
+        ]
+      }
+    },
+    {
+      "repo": "affaan-m/ECC",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "primary_root": "skills",
+      "primary": {
+        "skills": 328,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 114,
+          "256-511": 209,
+          "512-1023": 5,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 114,
+          "256-511": 209,
+          "512-1023": 5,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 108089,
+          "chars": 107147,
+          "lines": 656,
+          "tokens": 21772
+        },
+        "listing_metadata": {
+          "bytes_utf8": 108089,
+          "chars": 107147,
+          "lines": 656,
+          "tokens": 21772
+        },
+        "body": {
+          "bytes_utf8": 3106564,
+          "chars": 3076635,
+          "lines": 83595,
+          "tokens": 728204
+        },
+        "longest": [
+          {
+            "name": "flox-environments",
+            "path": "skills/flox-environments/SKILL.md",
+            "description_chars": 567,
+            "when_to_use_chars": 0,
+            "combined_chars": 567
+          },
+          {
+            "name": "intent-driven-development",
+            "path": "skills/intent-driven-development/SKILL.md",
+            "description_chars": 565,
+            "when_to_use_chars": 0,
+            "combined_chars": 565
+          },
+          {
+            "name": "tinystruct-patterns",
+            "path": "skills/tinystruct-patterns/SKILL.md",
+            "description_chars": 563,
+            "when_to_use_chars": 0,
+            "combined_chars": 563
+          },
+          {
+            "name": "prompt-caching-strategy",
+            "path": "skills/prompt-caching-strategy/SKILL.md",
+            "description_chars": 558,
+            "when_to_use_chars": 0,
+            "combined_chars": 558
+          }
+        ]
+      },
+      "all_tracked": {
+        "skills": 1089,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 747,
+          "256-511": 332,
+          "512-1023": 10,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 747,
+          "256-511": 332,
+          "512-1023": 10,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 291916,
+          "chars": 237270,
+          "lines": 2178,
+          "tokens": 63762
+        },
+        "listing_metadata": {
+          "bytes_utf8": 291916,
+          "chars": 237270,
+          "lines": 2178,
+          "tokens": 63762
+        },
+        "body": {
+          "bytes_utf8": 9822259,
+          "chars": 8745416,
+          "lines": 294259,
+          "tokens": 2432218
+        },
+        "longest": [
+          {
+            "name": "flox-environments",
+            "path": "docs/ja-JP/skills/flox-environments/SKILL.md",
+            "description_chars": 683,
+            "when_to_use_chars": 0,
+            "combined_chars": 683
+          },
+          {
+            "name": "energy-procurement",
+            "path": "docs/ja-JP/skills/energy-procurement/SKILL.md",
+            "description_chars": 590,
+            "when_to_use_chars": 0,
+            "combined_chars": 590
+          },
+          {
+            "name": "flox-environments",
+            "path": "skills/flox-environments/SKILL.md",
+            "description_chars": 567,
+            "when_to_use_chars": 0,
+            "combined_chars": 567
+          },
+          {
+            "name": "intent-driven-development",
+            "path": "pi/core/skills/intent-driven-development/SKILL.md",
+            "description_chars": 565,
+            "when_to_use_chars": 0,
+            "combined_chars": 565
+          }
+        ]
+      }
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5",
+      "primary_root": ".claude/skills",
+      "primary": {
+        "skills": 7,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 2,
+          "256-511": 4,
+          "512-1023": 1,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 2,
+          "256-511": 4,
+          "512-1023": 1,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 2771,
+          "chars": 2765,
+          "lines": 14,
+          "tokens": 575
+        },
+        "listing_metadata": {
+          "bytes_utf8": 2771,
+          "chars": 2765,
+          "lines": 14,
+          "tokens": 575
+        },
+        "body": {
+          "bytes_utf8": 54034,
+          "chars": 53821,
+          "lines": 1365,
+          "tokens": 13325
+        },
+        "longest": [
+          {
+            "name": "design",
+            "path": ".claude/skills/design/SKILL.md",
+            "description_chars": 614,
+            "when_to_use_chars": 0,
+            "combined_chars": 614
+          },
+          {
+            "name": "banner-design",
+            "path": ".claude/skills/banner-design/SKILL.md",
+            "description_chars": 495,
+            "when_to_use_chars": 0,
+            "combined_chars": 495
+          },
+          {
+            "name": "ui-ux-pro-max",
+            "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+            "description_chars": 495,
+            "when_to_use_chars": 0,
+            "combined_chars": 495
+          },
+          {
+            "name": "ui-styling",
+            "path": ".claude/skills/ui-styling/SKILL.md",
+            "description_chars": 489,
+            "when_to_use_chars": 0,
+            "combined_chars": 489
+          }
+        ]
+      },
+      "all_tracked": {
+        "skills": 13,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 4,
+          "256-511": 7,
+          "512-1023": 2,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 4,
+          "256-511": 7,
+          "512-1023": 2,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 5033,
+          "chars": 5021,
+          "lines": 26,
+          "tokens": 1036
+        },
+        "listing_metadata": {
+          "bytes_utf8": 5033,
+          "chars": 5021,
+          "lines": 26,
+          "tokens": 1036
+        },
+        "body": {
+          "bytes_utf8": 92639,
+          "chars": 92260,
+          "lines": 2521,
+          "tokens": 22967
+        },
+        "longest": [
+          {
+            "name": "design",
+            "path": ".claude/skills/design/SKILL.md",
+            "description_chars": 614,
+            "when_to_use_chars": 0,
+            "combined_chars": 614
+          },
+          {
+            "name": "design",
+            "path": "cli/assets/skills/design/SKILL.md",
+            "description_chars": 614,
+            "when_to_use_chars": 0,
+            "combined_chars": 614
+          },
+          {
+            "name": "banner-design",
+            "path": ".claude/skills/banner-design/SKILL.md",
+            "description_chars": 495,
+            "when_to_use_chars": 0,
+            "combined_chars": 495
+          },
+          {
+            "name": "ui-ux-pro-max",
+            "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+            "description_chars": 495,
+            "when_to_use_chars": 0,
+            "combined_chars": 495
+          }
+        ]
+      }
+    },
+    {
+      "repo": "tw93/Waza",
+      "commit": "cf99ad7c39079bfe3f333f2e21a9b66de2b6400b",
+      "primary_root": "skills",
+      "primary": {
+        "skills": 8,
+        "with_when_to_use": 8,
+        "description_distribution": {
+          "0-255": 7,
+          "256-511": 1,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 0,
+          "256-511": 8,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 1564,
+          "chars": 1564,
+          "lines": 16,
+          "tokens": 336
+        },
+        "listing_metadata": {
+          "bytes_utf8": 3458,
+          "chars": 2932,
+          "lines": 16,
+          "tokens": 868
+        },
+        "body": {
+          "bytes_utf8": 115542,
+          "chars": 115034,
+          "lines": 1103,
+          "tokens": 24293
+        },
+        "longest": [
+          {
+            "name": "health",
+            "path": "skills/health/SKILL.md",
+            "description_chars": 202,
+            "when_to_use_chars": 244,
+            "combined_chars": 447
+          },
+          {
+            "name": "write",
+            "path": "skills/write/SKILL.md",
+            "description_chars": 191,
+            "when_to_use_chars": 252,
+            "combined_chars": 444
+          },
+          {
+            "name": "read",
+            "path": "skills/read/SKILL.md",
+            "description_chars": 257,
+            "when_to_use_chars": 114,
+            "combined_chars": 372
+          },
+          {
+            "name": "check",
+            "path": "skills/check/SKILL.md",
+            "description_chars": 166,
+            "when_to_use_chars": 192,
+            "combined_chars": 359
+          }
+        ]
+      },
+      "all_tracked": {
+        "skills": 16,
+        "with_when_to_use": 16,
+        "description_distribution": {
+          "0-255": 14,
+          "256-511": 2,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 0,
+          "256-511": 16,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 3128,
+          "chars": 3128,
+          "lines": 32,
+          "tokens": 672
+        },
+        "listing_metadata": {
+          "bytes_utf8": 6916,
+          "chars": 5864,
+          "lines": 32,
+          "tokens": 1736
+        },
+        "body": {
+          "bytes_utf8": 231084,
+          "chars": 230068,
+          "lines": 2206,
+          "tokens": 48586
+        },
+        "longest": [
+          {
+            "name": "health",
+            "path": "plugins/waza/skills/health/SKILL.md",
+            "description_chars": 202,
+            "when_to_use_chars": 244,
+            "combined_chars": 447
+          },
+          {
+            "name": "health",
+            "path": "skills/health/SKILL.md",
+            "description_chars": 202,
+            "when_to_use_chars": 244,
+            "combined_chars": 447
+          },
+          {
+            "name": "write",
+            "path": "plugins/waza/skills/write/SKILL.md",
+            "description_chars": 191,
+            "when_to_use_chars": 252,
+            "combined_chars": 444
+          },
+          {
+            "name": "write",
+            "path": "skills/write/SKILL.md",
+            "description_chars": 191,
+            "when_to_use_chars": 252,
+            "combined_chars": 444
+          }
+        ]
+      }
+    },
+    {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "primary_root": "skills",
+      "primary": {
+        "skills": 19,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 4,
+          "256-511": 9,
+          "512-1023": 5,
+          "1024-1228": 1,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 4,
+          "256-511": 9,
+          "512-1023": 5,
+          "1024-1228": 1,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 9663,
+          "chars": 9635,
+          "lines": 40,
+          "tokens": 2050
+        },
+        "listing_metadata": {
+          "bytes_utf8": 9663,
+          "chars": 9635,
+          "lines": 40,
+          "tokens": 2050
+        },
+        "body": {
+          "bytes_utf8": 298968,
+          "chars": 298152,
+          "lines": 3938,
+          "tokens": 71178
+        },
+        "longest": [
+          {
+            "name": "claude-api",
+            "path": "skills/claude-api/SKILL.md",
+            "description_chars": 1068,
+            "when_to_use_chars": 0,
+            "combined_chars": 1068
+          },
+          {
+            "name": "academy-guide",
+            "path": "skills/academy-guide/SKILL.md",
+            "description_chars": 993,
+            "when_to_use_chars": 0,
+            "combined_chars": 993
+          },
+          {
+            "name": "discernment-nudge",
+            "path": "skills/discernment-nudge/SKILL.md",
+            "description_chars": 984,
+            "when_to_use_chars": 0,
+            "combined_chars": 984
+          },
+          {
+            "name": "xlsx",
+            "path": "skills/xlsx/SKILL.md",
+            "description_chars": 948,
+            "when_to_use_chars": 0,
+            "combined_chars": 948
+          }
+        ]
+      },
+      "all_tracked": {
+        "skills": 20,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 5,
+          "256-511": 9,
+          "512-1023": 5,
+          "1024-1228": 1,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 5,
+          "256-511": 9,
+          "512-1023": 5,
+          "1024-1228": 1,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 9746,
+          "chars": 9718,
+          "lines": 42,
+          "tokens": 2067
+        },
+        "listing_metadata": {
+          "bytes_utf8": 9746,
+          "chars": 9718,
+          "lines": 42,
+          "tokens": 2067
+        },
+        "body": {
+          "bytes_utf8": 298996,
+          "chars": 298180,
+          "lines": 3939,
+          "tokens": 71183
+        },
+        "longest": [
+          {
+            "name": "claude-api",
+            "path": "skills/claude-api/SKILL.md",
+            "description_chars": 1068,
+            "when_to_use_chars": 0,
+            "combined_chars": 1068
+          },
+          {
+            "name": "academy-guide",
+            "path": "skills/academy-guide/SKILL.md",
+            "description_chars": 993,
+            "when_to_use_chars": 0,
+            "combined_chars": 993
+          },
+          {
+            "name": "discernment-nudge",
+            "path": "skills/discernment-nudge/SKILL.md",
+            "description_chars": 984,
+            "when_to_use_chars": 0,
+            "combined_chars": 984
+          },
+          {
+            "name": "xlsx",
+            "path": "skills/xlsx/SKILL.md",
+            "description_chars": 948,
+            "when_to_use_chars": 0,
+            "combined_chars": 948
+          }
+        ]
+      }
+    },
+    {
+      "repo": "kenryu42/cc-safety-net",
+      "commit": "267e8d083eccd0512da3652c6b632bb20b33d2fd",
+      "primary_root": "skills",
+      "primary": {
+        "skills": 1,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 1,
+          "256-511": 0,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 1,
+          "256-511": 0,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 179,
+          "chars": 179,
+          "lines": 2,
+          "tokens": 36
+        },
+        "listing_metadata": {
+          "bytes_utf8": 179,
+          "chars": 179,
+          "lines": 2,
+          "tokens": 36
+        },
+        "body": {
+          "bytes_utf8": 18437,
+          "chars": 18437,
+          "lines": 289,
+          "tokens": 4504
+        },
+        "longest": [
+          {
+            "name": "cc-safety-net",
+            "path": "skills/cc-safety-net/SKILL.md",
+            "description_chars": 165,
+            "when_to_use_chars": 0,
+            "combined_chars": 165
+          }
+        ]
+      },
+      "all_tracked": {
+        "skills": 6,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 1,
+          "256-511": 4,
+          "512-1023": 1,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 1,
+          "256-511": 4,
+          "512-1023": 1,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 2196,
+          "chars": 2192,
+          "lines": 12,
+          "tokens": 477
+        },
+        "listing_metadata": {
+          "bytes_utf8": 2196,
+          "chars": 2192,
+          "lines": 12,
+          "tokens": 477
+        },
+        "body": {
+          "bytes_utf8": 62548,
+          "chars": 62482,
+          "lines": 918,
+          "tokens": 14820
+        },
+        "longest": [
+          {
+            "name": "verify-project-tighten-only",
+            "path": ".agents/skills/verify-project-tighten-only/SKILL.md",
+            "description_chars": 668,
+            "when_to_use_chars": 0,
+            "combined_chars": 668
+          },
+          {
+            "name": "ccsn-find-simplifications",
+            "path": ".agents/skills/ccsn-find-simplifications/SKILL.md",
+            "description_chars": 353,
+            "when_to_use_chars": 0,
+            "combined_chars": 353
+          },
+          {
+            "name": "release-notes",
+            "path": ".claude/skills/release-notes/SKILL.md",
+            "description_chars": 308,
+            "when_to_use_chars": 0,
+            "combined_chars": 308
+          },
+          {
+            "name": "ccsn-no-comments",
+            "path": ".agents/skills/ccsn-no-comments/SKILL.md",
+            "description_chars": 305,
+            "when_to_use_chars": 0,
+            "combined_chars": 305
+          }
+        ]
+      }
+    },
+    {
+      "repo": "Dicklesworthstone/destructive_command_guard",
+      "commit": "bbeecbba5064f4e5936cd8746584b07272c338d3",
+      "primary_root": ".",
+      "primary": {
+        "skills": 1,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 1,
+          "256-511": 0,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 1,
+          "256-511": 0,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 236,
+          "chars": 236,
+          "lines": 2,
+          "tokens": 42
+        },
+        "listing_metadata": {
+          "bytes_utf8": 236,
+          "chars": 236,
+          "lines": 2,
+          "tokens": 42
+        },
+        "body": {
+          "bytes_utf8": 20559,
+          "chars": 18873,
+          "lines": 543,
+          "tokens": 4812
+        },
+        "longest": [
+          {
+            "name": "dcg",
+            "path": "SKILL.md",
+            "description_chars": 232,
+            "when_to_use_chars": 0,
+            "combined_chars": 232
+          }
+        ]
+      },
+      "all_tracked": {
+        "skills": 1,
+        "with_when_to_use": 0,
+        "description_distribution": {
+          "0-255": 1,
+          "256-511": 0,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "combined_distribution": {
+          "0-255": 1,
+          "256-511": 0,
+          "512-1023": 0,
+          "1024-1228": 0,
+          "1229-1535": 0,
+          "1536": 0,
+          "over_1536": 0
+        },
+        "chars_beyond_cap": 0,
+        "metadata": {
+          "bytes_utf8": 236,
+          "chars": 236,
+          "lines": 2,
+          "tokens": 42
+        },
+        "listing_metadata": {
+          "bytes_utf8": 236,
+          "chars": 236,
+          "lines": 2,
+          "tokens": 42
+        },
+        "body": {
+          "bytes_utf8": 20559,
+          "chars": 18873,
+          "lines": 543,
+          "tokens": 4812
+        },
+        "longest": [
+          {
+            "name": "dcg",
+            "path": "SKILL.md",
+            "description_chars": 232,
+            "when_to_use_chars": 0,
+            "combined_chars": 232
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "primary": {
+      "skills": 379,
+      "with_when_to_use": 8,
+      "description_distribution": {
+        "0-255": 143,
+        "256-511": 224,
+        "512-1023": 11,
+        "1024-1228": 1,
+        "1229-1535": 0,
+        "1536": 0,
+        "over_1536": 0
+      },
+      "combined_distribution": {
+        "0-255": 136,
+        "256-511": 231,
+        "512-1023": 11,
+        "1024-1228": 1,
+        "1229-1535": 0,
+        "1536": 0,
+        "over_1536": 0
+      },
+      "chars_beyond_cap": 0,
+      "metadata": {
+        "bytes_utf8": 125153,
+        "chars": 124171,
+        "lines": 760,
+        "tokens": 25300
+      },
+      "listing_metadata": {
+        "bytes_utf8": 127047,
+        "chars": 125539,
+        "lines": 760,
+        "tokens": 25832
+      },
+      "body": {
+        "bytes_utf8": 3754119,
+        "chars": 3720437,
+        "lines": 94116,
+        "tokens": 878821
+      },
+      "longest": [
+        {
+          "name": "claude-api",
+          "path": "anthropic-skills/skills/claude-api/SKILL.md",
+          "description_chars": 1068,
+          "when_to_use_chars": 0,
+          "combined_chars": 1068
+        },
+        {
+          "name": "academy-guide",
+          "path": "anthropic-skills/skills/academy-guide/SKILL.md",
+          "description_chars": 993,
+          "when_to_use_chars": 0,
+          "combined_chars": 993
+        },
+        {
+          "name": "discernment-nudge",
+          "path": "anthropic-skills/skills/discernment-nudge/SKILL.md",
+          "description_chars": 984,
+          "when_to_use_chars": 0,
+          "combined_chars": 984
+        },
+        {
+          "name": "xlsx",
+          "path": "anthropic-skills/skills/xlsx/SKILL.md",
+          "description_chars": 948,
+          "when_to_use_chars": 0,
+          "combined_chars": 948
+        }
+      ]
+    },
+    "all_tracked": {
+      "skills": 1160,
+      "with_when_to_use": 16,
+      "description_distribution": {
+        "0-255": 786,
+        "256-511": 355,
+        "512-1023": 18,
+        "1024-1228": 1,
+        "1229-1535": 0,
+        "1536": 0,
+        "over_1536": 0
+      },
+      "combined_distribution": {
+        "0-255": 772,
+        "256-511": 369,
+        "512-1023": 18,
+        "1024-1228": 1,
+        "1229-1535": 0,
+        "1536": 0,
+        "over_1536": 0
+      },
+      "chars_beyond_cap": 0,
+      "metadata": {
+        "bytes_utf8": 314906,
+        "chars": 260210,
+        "lines": 2322,
+        "tokens": 68545
+      },
+      "listing_metadata": {
+        "bytes_utf8": 318694,
+        "chars": 262946,
+        "lines": 2322,
+        "tokens": 69609
+      },
+      "body": {
+        "bytes_utf8": 10668100,
+        "chars": 9586764,
+        "lines": 307669,
+        "tokens": 2627091
+      },
+      "longest": [
+        {
+          "name": "claude-api",
+          "path": "anthropic-skills/skills/claude-api/SKILL.md",
+          "description_chars": 1068,
+          "when_to_use_chars": 0,
+          "combined_chars": 1068
+        },
+        {
+          "name": "academy-guide",
+          "path": "anthropic-skills/skills/academy-guide/SKILL.md",
+          "description_chars": 993,
+          "when_to_use_chars": 0,
+          "combined_chars": 993
+        },
+        {
+          "name": "discernment-nudge",
+          "path": "anthropic-skills/skills/discernment-nudge/SKILL.md",
+          "description_chars": 984,
+          "when_to_use_chars": 0,
+          "combined_chars": 984
+        },
+        {
+          "name": "xlsx",
+          "path": "anthropic-skills/skills/xlsx/SKILL.md",
+          "description_chars": 948,
+          "when_to_use_chars": 0,
+          "combined_chars": 948
+        }
+      ]
+    }
+  },
+  "exact_name_collisions": {
+    "primary": {
+      "design-system": [
+        "affaan-m/ECC",
+        "nextlevelbuilder/ui-ux-pro-max-skill"
+      ]
+    },
+    "all_tracked": {
+      "design-system": [
+        "affaan-m/ECC",
+        "nextlevelbuilder/ui-ux-pro-max-skill"
+      ]
+    }
+  },
+  "anthropic_frontend_design": {
+    "repository": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/frontend-design/SKILL.md",
+    "name": "frontend-design",
+    "description": {
+      "bytes_utf8": 204,
+      "chars": 204,
+      "lines": 1,
+      "tokens": 37
+    },
+    "when_to_use": {
+      "bytes_utf8": 0,
+      "chars": 0,
+      "lines": 0,
+      "tokens": 0
+    },
+    "combined_chars": 204,
+    "metadata": {
+      "bytes_utf8": 220,
+      "chars": 220,
+      "lines": 2,
+      "tokens": 40
+    },
+    "listing_metadata": {
+      "bytes_utf8": 220,
+      "chars": 220,
+      "lines": 2,
+      "tokens": 40
+    },
+    "body": {
+      "bytes_utf8": 9102,
+      "chars": 9075,
+      "lines": 65,
+      "tokens": 1839
+    }
+  }
+}
