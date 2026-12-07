@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fossradar-mcp"
+version = "0.3.0"
+description = "Zero-dependency read-only FOSS Radar toolchain MCP server"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+fossradar-mcp = "mcp_server.fossradar_mcp:main"
+
+[tool.setuptools]
+packages = ["mcp_server"]
+
+[tool.setuptools.package-dir]
+mcp_server = "."
