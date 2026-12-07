@@ -97,7 +97,7 @@ def interpolation_end(text, start):
     return i
 
 
-def js_tokens(text):
+def js_tokens(text, go=False):
     i = 0
     previous = ""
     while i < len(text):
@@ -108,10 +108,13 @@ def js_tokens(text):
         if end != i:
             i = end
             continue
-        if text[i] in "'\"`":
+        if go and text[i] == chr(96):
+            closing = text.find(chr(96), i + 1)
+            end = len(text) if closing < 0 else closing + 1
+        elif text[i] in "'\"`":
             end = quoted_end(text, i)
         else:
-            regexp = REGEXP.match(text, i) if text[i] == "/" and previous in REGEXP_PREFIX else None
+            regexp = REGEXP.match(text, i) if not go and text[i] == "/" and previous in REGEXP_PREFIX else None
             end = (regexp or TOKEN.match(text, i)).end()
         previous = text[i:end]
         yield previous
@@ -154,10 +157,13 @@ def literal(token):
 def object_fields(tokens):
     if tokens[:1] != ["{"] or tokens[-1:] != ["}"]:
         return {}
-    return {
-        literal(field[0]) or field[0]: field[2:]
-        for field in comma_fields(tokens[1:-1]) if len(field) > 2 and field[1] == ":"
-    }
+    fields = {}
+    for field in comma_fields(tokens[1:-1]):
+        if len(field) > 2 and field[1] == ":":
+            fields[literal(field[0]) or field[0]] = field[2:]
+        elif len(field) == 1 and ID.fullmatch(field[0]):
+            fields[field[0]] = field
+    return fields
 
 
 def description_text(tokens):
@@ -222,8 +228,28 @@ def js_mcp_tools(sources):
     strings, schemas = definitions(sources)
     for file, tokens in sources.items():
         has_list_handler = "ListToolsRequestSchema" in tokens
+        defined = {"defineTool", "defineTabTool", "declareTool"}
+        browser_exports = any(
+            tokens[i:i + 3] == ["export", "default", "["] for i in range(len(tokens))
+        )
+        if browser_exports:
+            start = next(i + 3 for i in range(len(tokens)) if tokens[i:i + 3] == ["export", "default", "["])
+            exported = set(tokens[start:expression_end(tokens, start, {"]"})])
         for i in range(1, len(tokens) - 3):
             opening = tokens[i:i + 3]
+            if tokens[i] in defined and tokens[i + 1:i + 3] == ["(", "{"]:
+                if browser_exports and tokens[i - 1] == "=" and tokens[i - 2] not in exported:
+                    continue
+                end = expression_end(tokens, i + 2, {")", ","})
+                outer = object_fields(tokens[i + 2:end])
+                if outer.get("skillOnly") == ["true"]:
+                    continue
+                fields = object_fields(outer.get("schema", [])) or outer
+                if "name" in fields and "inputSchema" in fields:
+                    name = tool_name(fields["name"], strings, file)
+                    schema = schema_text(fields["inputSchema"], schemas, file)
+                    yield name, description_text(fields.get("description", [])), schema, file
+
             if opening in ([".", "registerTool", "("], [".", "tool", "("]) and tokens[i - 1] in RECEIVERS:
                 end = expression_end(tokens, i + 3, {","})
                 name = tool_name(tokens[i + 3:end], strings, file)
@@ -254,25 +280,267 @@ def js_mcp_tools(sources):
                         ), file
 
 
-def py_mcp_tools(source, file):
-    for node in ast.walk(ast.parse(source)):
+def py_bindings(body):
+    return {
+        target.id: node.value
+        for node in body if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None
+        for target in (node.targets if isinstance(node, ast.Assign) else [node.target])
+        if isinstance(target, ast.Name)
+    }
+
+
+def py_value(node, bindings, enums):
+    if isinstance(node, ast.Name) and node.id in bindings:
+        return ast.literal_eval(bindings[node.id])
+    if isinstance(node, ast.Attribute) and node.attr == "value":
+        member = node.value
+        if isinstance(member, ast.Attribute) and isinstance(member.value, ast.Name):
+            return ast.literal_eval(enums[member.value.id][member.attr])
+    return ast.literal_eval(node)
+
+
+def py_mcp_tools(tree, file):
+    bindings = py_bindings(tree.body)
+    enums = {node.name: py_bindings(node.body) for node in tree.body if isinstance(node, ast.ClassDef)}
+    for node in ast.walk(tree):
         if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
         for decorator in node.decorator_list:
             attr = decorator.func if isinstance(decorator, ast.Call) else decorator
-            if not isinstance(attr, ast.Attribute) or attr.attr != "tool":
+            if not isinstance(attr, ast.Attribute):
                 continue
             if not isinstance(attr.value, ast.Name) or attr.value.id not in RECEIVERS:
                 continue
+            if attr.attr == "list_tools":
+                for call in ast.walk(node):
+                    if not isinstance(call, ast.Call) or not isinstance(call.func, ast.Attribute):
+                        continue
+                    if ast.unparse(call.func) not in {"types.Tool", "mcp.types.Tool"}:
+                        continue
+                    keys = {key.arg: key.value for key in call.keywords}
+                    if {"name", "inputSchema"} <= keys.keys():
+                        name = py_value(keys["name"], bindings, enums)
+                        desc = py_value(keys["description"], bindings, enums) if "description" in keys else ""
+                        yield name, desc or "", ast.unparse(keys["inputSchema"]), file
+                continue
+            if attr.attr != "tool":
+                continue
             args = decorator.args if isinstance(decorator, ast.Call) else []
             keys = {x.arg: x.value for x in decorator.keywords} if isinstance(decorator, ast.Call) else {}
-            name = ast.literal_eval(keys["name"]) if "name" in keys else (
-                ast.literal_eval(args[0]) if args else node.name
+            name = py_value(keys["name"], bindings, enums) if "name" in keys else (
+                py_value(args[0], bindings, enums) if args else node.name
             )
-            description = ast.literal_eval(keys["description"]) if "description" in keys else (
+            description = py_value(keys["description"], bindings, enums) if "description" in keys else (
                 ast.get_docstring(node) or ""
             )
-            yield name, description, ast.unparse(node.args), file
+            yield name, description or "", ast.unparse(node.args), file
+
+
+def py_class_tools(trees):
+    classes = {
+        node.name: (node, file)
+        for file, tree in trees.items() for node in tree.body if isinstance(node, ast.ClassDef)
+    }
+    tool_bases = {"Tool"}
+    while True:
+        derived = {
+            name for name, (node, _) in classes.items()
+            if any(ast.unparse(base).rsplit(".", 1)[-1] in tool_bases for base in node.bases)
+        }
+        if derived <= tool_bases:
+            break
+        tool_bases.update(derived)
+    for name in sorted(tool_bases - {"Tool"}):
+        node, file = classes[name]
+        for method in node.body:
+            if not isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)) or method.name != "apply":
+                continue
+            override = next((
+                statement.value.value for member in node.body
+                if isinstance(member, (ast.FunctionDef, ast.AsyncFunctionDef))
+                and member.name in {"get_name", "get_name_from_cls"}
+                for statement in member.body
+                if isinstance(statement, ast.Return) and isinstance(statement.value, ast.Constant)
+                and isinstance(statement.value.value, str)
+            ), None)
+            tool = override or re.sub(r"[A-Z]", lambda x: "_" + x[0].lower(), name.removesuffix("Tool")).lstrip("_")
+            args = method.args
+            positional = args.posonlyargs or args.args
+            if positional and positional[0].arg in {"self", "cls"}:
+                positional.pop(0)
+            yield tool, ast.get_docstring(method) or "", ast.unparse(args), file
+
+
+GO_FUNCTION = re.compile(r"(?ms)^func ([A-Za-z_]\w*)(\[.*?\])?(\(.*?)^}")
+GO_BINDING = re.compile(r"(?m)^\s*(?:(?:const|var)\s+)?([A-Za-z_]\w*)\s*(?::=|=(?!=))\s*(?=\S)")
+GO_STRING = re.compile(r'(?m)^[ \t]*(\w+)(?:[ \t]+\w+)?[ \t]*=[ \t]*("(?:[^"\\\n]|\\.)*")[ \t]*$')
+
+
+def go_arguments(tokens, opening):
+    if tokens[opening:opening + 1] == ["["]:
+        opening = expression_end(tokens, opening + 1, {"]"}) + 1
+    if tokens[opening:opening + 1] != ["("]:
+        return []
+    end = expression_end(tokens, opening + 1, {")"})
+    return list(comma_fields(tokens[opening + 1:end]))
+
+
+def go_bindings(source, pattern=GO_BINDING):
+    bindings = {}
+    for match in pattern.finditer(source):
+        start = match.end()
+        end = source.find("\n", start)
+        end = len(source) if end < 0 else end
+        lines = iter(source[end:].splitlines(keepends=True)[1:])
+        value = source[start:end]
+        while True:
+            tokens = list(js_tokens(value, go=True))
+            try:
+                balanced = expression_end(tokens + [","], 0, {","}) < len(tokens) + 1
+            except ValueError:
+                break
+            if balanced:
+                bindings.setdefault(match[1], tokens)
+                break
+            line = next(lines, None)
+            if line is None:
+                break
+            value += "\n" + line.rstrip("\n")
+    return bindings
+
+
+def go_description(tokens, bindings):
+    if tokens[:2] == ["t", "("]:
+        args = go_arguments(tokens, 1)
+        if len(args) == 2:
+            tokens = args[1]
+    parts = [bindings.get(token, [token]) if i % 2 == 0 else [token]
+             for i, token in enumerate(tokens)]
+    return description_text([token for part in parts for token in part])
+
+
+def go_static_target(args, bindings):
+    """Expand a named target configured by a composite and a literal boolean."""
+    for composite, enabled in zip(args, args[1:]):
+        if len(composite) != 1 or enabled not in (["true"], ["false"]):
+            continue
+        target = bindings.get(composite[0], [])
+        if "{" not in target:
+            continue
+        fields = object_fields(target[target.index("{"):])
+        action = "hide" if enabled == ["true"] else "unhide"
+        if not {"name", action + "Description", "properties", "required"} <= fields.keys():
+            continue
+        name = literal(fields["name"][0])
+        if name:
+            properties = fields["properties"]
+            if "return" in properties:
+                properties = properties[properties.index("return") + 1:-1]
+            return {
+                "name": [json.dumps(f"{action}_{name}")],
+                "description": fields[action + "Description"],
+                "target.properties": properties, "target.required": fields["required"],
+            }
+    return {}
+
+
+def go_legacy_tools(tokens, file, bindings):
+    for i, token in enumerate(tokens[:-1]):
+        if token not in {"NewTool", "NewToolWithRawSchema", "NewServerTool"}:
+            continue
+        args = go_arguments(tokens, i + 1)
+        if not args or len(args[0]) != 1:
+            continue
+        first = args[0][0]
+        name = literal(first) or literal(bindings.get(first, [""])[0])
+        if name is None:
+            continue
+        description, options = [], []
+        rest = args[1:]
+        if token == "NewToolWithRawSchema" and rest and len(rest[0]) == 1:
+            description, rest = rest[0], rest[1:]
+        for argument in rest:
+            if argument[:4] == ["mcp", ".", "WithDescription", "("]:
+                description = argument[4:-1]
+            else:
+                options.extend(argument)
+        yield name, file, {"Description": description, "InputSchema": options}, {}
+
+
+def go_mcp_tools(sources):
+    bindings = {}
+    functions = []
+    globals_pattern = re.compile(r"(?m)^(?:const|var) (\w+)(?:[ \t]+\w+)?[ \t]*=[ \t]*")
+    for file, source in sources.items():
+        for match in re.finditer(r"(?ms)^type (\w+) (struct[ \t]*\{(?:[^\n}]*\}|.*?^}))", source):
+            bindings[match[1]] = list(js_tokens(match[2], go=True))
+        bindings.update(go_bindings(source, globals_pattern))
+        for block in re.findall(r"(?ms)^const[ \t]*\(\n(.*?)^\)", source):
+            bindings.update((key, [value]) for key, value in GO_STRING.findall(block))
+        functions.extend((file, match[1], match[2], match[3]) for match in GO_FUNCTION.finditer(source))
+
+    builders = {}
+    parsed = [
+        decl for file, source in sources.items()
+        for decl in go_legacy_tools(list(js_tokens(source, go=True)), file, bindings)
+    ]
+    for file, function, generic, code in functions:
+        tokens = list(js_tokens(code, go=True))
+        local = None
+        for i in range(len(tokens) - 3):
+            if tokens[i:i + 4] != ["mcp", ".", "Tool", "{"]:
+                continue
+            end = expression_end(tokens, i + 4, {"}"})
+            fields = object_fields(tokens[i + 3:end + 1])
+            name = fields.get("Name", [])
+            if not name:
+                continue
+            if local is None:
+                local = go_bindings(code)
+            name_expr = bindings.get(name[0], name)
+            value = literal(name_expr[0]) if len(name_expr) == 1 else None
+            if value:
+                parsed.append((value, file, fields, local))
+            elif name == ["name"]:
+                params = [part[0] for part in go_arguments(tokens, 0)]
+                type_params = [part[0] for part in comma_fields(list(js_tokens(generic[1:-1], go=True)))] if generic else []
+                builders[function] = (params, type_params, fields, local)
+
+    for file, _, _, code in functions:
+        tokens = list(js_tokens(code, go=True))
+        for i, token in enumerate(tokens):
+            if token not in builders:
+                continue
+            args = go_arguments(tokens, i + 1)
+            params, type_params, fields, local = builders[token]
+            if not args:
+                continue
+            actual = dict(zip(params, args))
+            if tokens[i + 1] == "[":
+                end = expression_end(tokens, i + 2, {"]"})
+                actual.update(zip(type_params, comma_fields(tokens[i + 2:end])))
+            elif type_params and "handler" in actual and actual["handler"][:2] == ["func", "("]:
+                callback_args = go_arguments(actual["handler"], 1)
+                if callback_args and len(callback_args[-1]) > 1:
+                    actual[type_params[0]] = callback_args[-1][1:]
+            if "name" not in actual:
+                actual.update(go_static_target(args, bindings))
+            name_expr = actual.get("name", [])
+            name = literal(name_expr[0]) if len(name_expr) == 1 else None
+            if name:
+                parsed.append((name, file, fields, {**local, **actual}))
+
+    for name, file, fields, local in parsed:
+        refs = {**bindings, **local}
+        description = go_description(fields.get("Description", []), refs)
+        schema = fields.get("InputSchema", [])
+        for parameter in ("enums", "methods"):
+            if parameter in local:
+                schema = [*schema, parameter]
+        if local.get("target.properties"):
+            schema = [*schema, "target.properties", "target.required"]
+        index = {key: {file: value} for key, value in refs.items()}
+        yield name, description, schema_text(schema, index, file), file
 
 
 
@@ -282,6 +550,7 @@ def package_metadata(repo, base, paths):
     for directory in (base, *base.parents):
         package = directory / "package.json"
         project = directory / "pyproject.toml"
+        module = directory / "go.mod"
         if package in paths:
             fields = json.loads(read_source(repo, package))
             dependencies = fields.get("dependencies", {})
@@ -299,6 +568,9 @@ def package_metadata(repo, base, paths):
                 fields = tomllib.loads(text).get("project", {})
                 dependencies = fields.get("dependencies")
             manifest = project
+        elif module in paths:
+            name = re.search(r"(?m)^module\s+(\S+)", read_source(repo, module))
+            return {**result, "manifest": module.as_posix(), "package_name": name[1] if name else None}
         else:
             continue
         return {
@@ -425,11 +697,22 @@ def probe(repo, base, mode, tool_id):
             return report
         tokens = {p.as_posix(): list(js_tokens(s)) for p, s in sources.items() if p.suffix in JS}
         rows = list(js_mcp_tools(tokens))
-        for path, text in sources.items():
-            if path.suffix == ".py":
-                rows.extend(py_mcp_tools(text, path.as_posix()))
-        if len({row[0] for row in rows}) != len(rows):
-            raise ValueError("duplicate tool names in the scan scope, narrow --subpath")
+        trees = {p.as_posix(): ast.parse(s) for p, s in sources.items() if p.suffix == ".py"}
+        for file, tree in trees.items():
+            rows.extend(py_mcp_tools(tree, file))
+        rows.extend(py_class_tools(trees))
+        go_sources = {
+            p.as_posix(): read_source(repo, p) for p in scoped
+            if p.suffix == ".go" and not p.name.endswith("_test.go")
+            and not set(p.parts) & {"testdata", "mocks"}
+        }
+        rows.extend(go_mcp_tools(go_sources))
+        names = defaultdict(list)
+        for name, _, _, file in rows:
+            names[name].append(file)
+        duplicates = [f"{name} ({', '.join(files)})" for name, files in names.items() if len(files) > 1]
+        if duplicates:
+            raise ValueError(f"duplicate tool names in the scan scope: {'; '.join(duplicates)}")
         report["http_host_references"] = extract_host_references(sources.values())
 
     if not rows:

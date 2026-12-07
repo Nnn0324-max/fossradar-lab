@@ -1,83 +1,126 @@
 # Toolchain Probe
 
-本报告固定三个源码提交，静态测量四套 MCP 工具定义和 Claude Code Router 的 CLI 配置。原始 JSON 给出逐工具计数和来源链接，CSV 汇总五次实测。
+在 Windows 11 上静态测量 10 个 MCP 目标与 1 个 CLI。BETA2 新增六个源码审计，保留 BETA1 的五个原始结果。
 
-The probe reads Git-tracked source and manifests. It does not install or start the tools, start a network service, send MCP requests, or read real agent settings. The JSON and CSV results are source measurements, not live JSON-RPC `tools/list` payloads.
+The probe reads Git-tracked source and manifests. It never starts an audited program, installs its dependencies, sends an MCP request, or opens agent settings. The measurements describe source listings. Live MCP payloads depend on the SDK, client and server configuration.
 
-## Reproduce the five runs
+## Reproduce all 11 runs
 
-Use Git and Python 3.10 or later. The published measurements used Python 3.12.10 and tiktoken 0.12.0 with `cl100k_base`. Fetching the checkouts and the tokenizer vocabulary first requires network access. If the tokenizer is unavailable, the script records `heuristic round(chars / 4)` and uses that deterministic per-segment fallback.
+Use Git and Python 3.10 or later. The published run used Windows 11 Pro x64 build 26300, PowerShell 7.6.9, Python 3.12.10, and tiktoken 0.12.0 with `cl100k_base`. Network access is needed to fetch the pinned sources and tokenizer vocabulary. Check that every output reports `tiktoken cl100k_base`. If the tokenizer is unavailable, the probe labels its per-segment fallback `heuristic round(chars / 4)`.
 
-| Checkout | Repository | Pinned Git commit |
-|---|---|---|
-| `context7` | `upstash/context7` | `1a77754d9e40ecf82849bd55bd5917dc2116cf1c` |
-| `servers` | `modelcontextprotocol/servers` | `e849e7cd19678b358ec1cd0465a74e122b6443c1` |
-| `claude-code-router` | `musistudio/claude-code-router` | `6b6ca0cbc47398fb95d55cf01cc5734d45da1130` |
-
-Run this in PowerShell from the directory containing `probe_toolchain.py`. It writes checkouts, dependencies, caches, and reports under one new temporary directory.
+Run from the directory containing `probe_toolchain.py`. All downloads and generated reports go into a fresh temporary directory. Inspect the reports at the end of the `try` block before cleanup. The Playwright wrapper and implementation pins are separate. The wrapper's lockfile matches the published `playwright-core` version and integrity, and the npm metadata identifies its source commit. [Wrapper lockfile](https://github.com/microsoft/playwright-mcp/blob/1c3292069e5e04b6f206734eaa64464c6fc10cea/package-lock.json) · [Npm metadata](https://registry.npmjs.org/playwright-core/1.66.0-alpha-2026-11-18)
 
 ```powershell
-$probe = Join-Path (Get-Location).Path 'probe_toolchain.py'
-$scratch = Join-Path $env:TEMP ('fossradar-bench-beta1-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $scratch | Out-Null
+$probe = (Resolve-Path -LiteralPath '.\probe_toolchain.py').Path
+$auditTempRoot = (Resolve-Path -LiteralPath $env:TEMP).Path
+$scratch = Join-Path $auditTempRoot ('fossradar-bench-beta2-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $scratch -ErrorAction Stop | Out-Null
+$previous = @{}
+foreach ($key in @('TMP', 'TEMP', 'PYTHONPATH', 'TIKTOKEN_CACHE_DIR')) {
+    $previous[$key] = [Environment]::GetEnvironmentVariable($key, 'Process')
+}
 Push-Location -LiteralPath $scratch
-$env:TMP = $scratch
-$env:TEMP = $scratch
-$env:PYTHONPATH = Join-Path $scratch 'audit-deps'
-$env:TIKTOKEN_CACHE_DIR = Join-Path $scratch 'token-cache'
+try {
+    $env:TMP = $scratch
+    $env:TEMP = $scratch
+    $env:PYTHONPATH = Join-Path $scratch 'audit-deps'
+    $env:TIKTOKEN_CACHE_DIR = Join-Path $scratch 'token-cache'
 
-$repositories = @(
-    @('context7', 'upstash/context7', '1a77754d9e40ecf82849bd55bd5917dc2116cf1c'),
-    @('servers', 'modelcontextprotocol/servers', 'e849e7cd19678b358ec1cd0465a74e122b6443c1'),
-    @('claude-code-router', 'musistudio/claude-code-router', '6b6ca0cbc47398fb95d55cf01cc5734d45da1130')
-)
-foreach ($entry in $repositories) {
-    $directory, $repository, $commit = $entry
-    git init --quiet $directory
-    if ($LASTEXITCODE) { throw "Cannot initialize $directory" }
-    git -C $directory fetch --quiet --depth 1 "https://github.com/$repository.git" $commit
-    if ($LASTEXITCODE) { throw "Cannot fetch $commit" }
-    git -C $directory -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-    if ($LASTEXITCODE) { throw "Cannot check out $commit" }
-}
+    $repositories = @(
+        @('context7', 'upstash/context7', '1a77754d9e40ecf82849bd55bd5917dc2116cf1c'),
+        @('servers', 'modelcontextprotocol/servers', 'e849e7cd19678b358ec1cd0465a74e122b6443c1'),
+        @('claude-code-router', 'musistudio/claude-code-router', '6b6ca0cbc47398fb95d55cf01cc5734d45da1130'),
+        @('playwright', 'microsoft/playwright-mcp', '1c3292069e5e04b6f206734eaa64464c6fc10cea'),
+        @('playwright-core', 'microsoft/playwright', '8124fc39233c4c349b9dbebd4abc4103738eae81'),
+        @('github', 'github/github-mcp-server', '0f01201313c2858dd127010aa04262747054463c'),
+        @('serena', 'oraios/serena', 'ea2578fd3a9e4c6e4ecd6ecabca5b303a5621950'),
+        @('repomix', 'yamadashy/repomix', '597d8773d6e8dd21203df1da02b9f17b957a4dd9')
+    )
+    foreach ($entry in $repositories) {
+        $directory, $repository, $commit = $entry
+        git init --quiet $directory
+        if ($LASTEXITCODE) { throw "Cannot initialize $directory" }
+        git -C $directory fetch --quiet --depth 1 "https://github.com/$repository.git" $commit
+        if ($LASTEXITCODE) { throw "Cannot fetch $commit" }
+        git -C $directory config core.longpaths true
+        if ($LASTEXITCODE) { throw "Cannot enable long paths for $directory" }
+        git -C $directory -c core.autocrlf=false -c core.hooksPath=NUL checkout --quiet --detach FETCH_HEAD
+        if ($LASTEXITCODE -or (git -C $directory rev-parse HEAD) -cne $commit) {
+            throw "Cannot check out $commit"
+        }
+    }
 
-python -B -m pip --disable-pip-version-check --no-cache-dir install --target audit-deps tiktoken==0.12.0
-if ($LASTEXITCODE) { throw 'Cannot install tokenizer into the temporary directory' }
-$targets = @(
-    @('context7-mcp', 'context7', 'mcp', 'packages/mcp'),
-    @('mcp-filesystem', 'servers', 'mcp', 'src/filesystem'),
-    @('mcp-memory', 'servers', 'mcp', 'src/memory'),
-    @('mcp-sequential-thinking', 'servers', 'mcp', 'src/sequentialthinking'),
-    @('claude-code-router', 'claude-code-router', 'cli', 'packages/cli')
-)
-foreach ($target in $targets) {
-    $id, $checkout, $mode, $subpath = $target
-    python -B -X utf8 $probe --repo-dir $checkout --mode $mode --subpath $subpath --tool-id $id --json-out "$id.json" --csv-out "$id.csv"
-    if ($LASTEXITCODE) { throw "Probe failed for $id" }
+    python -B -m pip --disable-pip-version-check --no-cache-dir install --target audit-deps tiktoken==0.12.0
+    if ($LASTEXITCODE) { throw 'Cannot install tokenizer into the temporary directory' }
+
+    $targets = @(
+        @('context7-mcp', 'context7', 'mcp', 'packages/mcp'),
+        @('mcp-filesystem', 'servers', 'mcp', 'src/filesystem'),
+        @('mcp-memory', 'servers', 'mcp', 'src/memory'),
+        @('mcp-sequential-thinking', 'servers', 'mcp', 'src/sequentialthinking'),
+        @('claude-code-router', 'claude-code-router', 'cli', 'packages/cli'),
+        @('playwright-mcp', 'playwright-core', 'mcp', 'packages/playwright-core/src/tools/backend'),
+        @('github-mcp-server', 'github', 'mcp', 'pkg/github'),
+        @('serena-mcp', 'serena', 'mcp', 'src/serena/tools'),
+        @('mcp-fetch', 'servers', 'mcp', 'src/fetch'),
+        @('mcp-git', 'servers', 'mcp', 'src/git'),
+        @('repomix', 'repomix', 'mcp', 'src/mcp')
+    )
+    foreach ($target in $targets) {
+        $id, $checkout, $mode, $subpath = $target
+        python -B -X utf8 $probe --repo-dir $checkout --mode $mode --subpath $subpath --tool-id $id --json-out "$id.json" --csv-out "$id.csv"
+        if ($LASTEXITCODE) { throw "Probe failed for $id" }
+        $report = Get-Content -Raw -LiteralPath "$id.json" | ConvertFrom-Json
+        if ($report.tokenizer -ne 'tiktoken cl100k_base') { throw "Tokenizer unavailable for $id" }
+        $report.metrics
+    }
+} finally {
+    Pop-Location
+    foreach ($key in $previous.Keys) {
+        [Environment]::SetEnvironmentVariable($key, $previous[$key], 'Process')
+    }
+    $resolved = (Resolve-Path -LiteralPath $scratch).Path
+    if ((Split-Path -Parent $resolved) -eq $auditTempRoot -and
+        (Split-Path -Leaf $resolved) -match '^fossradar-bench-beta2-[0-9a-f]{32}$') {
+        Remove-Item -LiteralPath $resolved -Recurse -Force -ErrorAction Stop
+    }
 }
-Pop-Location
 ```
 
-Compare the per-target reports to the matching rows in `results_2026-12-07.json` and `results_2026-12-07.csv`. The published aggregate also includes manually cross-checked source facts and pin-specific links. `--subpath` selects a package within a monorepo. `--tool-id` is an optional report tag. Use `--mode skill` on a tracked skill inventory to measure its frontmatter, bodies, and declared hooks. When output paths are omitted, the probe prints JSON to stdout.
+The probe writes per-target reports. The aggregated [BETA2 JSON](results_beta2_2026-12-07.json) and [BETA2 CSV](results_beta2_2026-12-07.csv) combine the five preserved BETA1 runs and six new runs with manual source checks. The original [BETA1 JSON](results_2026-12-07.json) and [BETA1 CSV](results_2026-12-07.csv) remain available. For Playwright, the per-target manifest and pin are those of the implementation checkout. The aggregate records the wrapper package version and pin alongside the implementation pin and manifest.
 
 ## Measurement rules
 
-- **MCP.** Count static tools registered through `server.registerTool`, `server.tool`, inline tool arrays in a `ListToolsRequestSchema` module, or Python MCP tool decorators. Resolve literal names and unambiguous constants. Dynamic registrations can require source review. Tighten `--subpath` when a checkout contains multiple servers. Test, example, documentation, and generated distribution directories are outside the scan.
-- **MCP input definitions.** Join TypeScript or JavaScript schema lexemes with a single space, excluding comments. Include unambiguous referenced local Zod declarations once per input definition. A Python decorator uses the statically parsed function signature. The listing total sums the characters and tokens of `name + "\n" + description + "\n" + input_definition` for each tool. Literal descriptions are joined and dynamic template fragments are counted as written. The longest item metric is the maximum input-definition character count. Output schemas, handler implementations, protocol wrappers, and runtime feature resolution are outside this measurement.
-- **Skills.** Count `name + "\n" + description` and the Markdown body separately. The parser supports scalar frontmatter and common literal or folded descriptions. Compare each description to 1,536 characters. `hooks.json` and inline Claude plugin hook graphs supply event names. Hook payload tokens remain unmeasured.
-- **CLI.** Read the nearest `package.json` or `pyproject.toml` and count direct runtime dependencies. In a monorepo, inspect tracked source across packages for config paths, default-port declarations, and manifest references. The aggregated report distinguishes verified listeners from other port references. Config paths describe what the code would use, and the audit modified none of them.
-- **Networks.** Hostname references are source hints. The Context7 API dependency and the optional HTTP listener defaults were checked directly in the pinned source. The probe did not contact any of the audited services or use credentials.
+- **Listing size.** For each tool, count the characters and tokens of `name + "\n" + description + "\n" + input_definition`, then sum the per-tool results. `max_item_chars` retains BETA1 semantics and records the longest input definition for MCP. It uses the longest description for skills. SDK serialization, protocol wrappers, output schemas, and handler bodies are outside the metric.
+- **TypeScript and JavaScript.** Recognize `registerTool`, `tool`, inline `ListToolsRequestSchema` arrays and object declarations in `defineTool`, `defineTabTool` and `declareTool`. Count normalized schema lexemes and referenced unambiguous Zod declarations, including `inputSchema` property shorthand. Playwright's module export arrays and `browserTools` registry were checked directly. The audit excludes its 11 skill-only definitions and measures the input definitions before the runtime selector rewrite.
+- **Go.** Read static `mcp.NewTool` and `NewToolWithRawSchema` calls, their description and parameter options, and named `mcp.Tool` composites passed to toolset registration helpers. Recognize statically named factory calls through literal arguments, grouped string constants and the pinned comment visibility target composites. Prefer the fallback string in translation calls. Count input expressions and statically resolvable bindings and structs, including typed input parameters in supported factories. Helper calls, conditionals, post-construction schema mutations, and SDK inference can change the emitted schema. The pinned GitHub `AllTools` registry has 152 entries and 151 unique names because two toolsets share `get_label`. Deprecated selection aliases and hosted-only tools are outside the inventory.
+- **Python.** Parse the AST without importing the project. Read literal `types.Tool` declarations within `list_tools` and `@server.tool` declarations. Resolve literal module constants and enum member values for names and descriptions. The pinned Fetch and Git servers use decorators, so their input definitions are normalized source signatures, with SDK-generated schemas outside the measurement. For Serena, follow subclasses of `Tool` within the scoped sources and count concrete classes declaring `apply`, including indirect bases. Use Serena's class-to-snake-case rule or a literal name override, the cleaned `apply` docstring and its signature excluding `self` or `cls`. Serena's runtime can extract or override descriptions, apply context and mode rules, and generate or rewrite schemas.
+- **Skills and CLI.** BETA1 retains its frontmatter, body, hook-event and CLI source logic. Skill listings count `name + "\n" + description` and compare descriptions with the 1,536-character cap. CLI mode reports manifest, dependency, config and port declarations. The probe leaves unmeasured metrics null.
+- **Network and ports.** Source references and declared ports describe configuration. The audit collected upstream sources, package metadata and tokenizer data. It used no audited service credentials, launched no browsers or servers, and opened no listeners.
 
 ## Results
 
 | Target | Version | Declared tools | Listing chars / cl100k_base tokens | Input-definition chars / tokens | Longest input definition |
-|---|---:|---:|---:|---:|---:|
+|---|---|---:|---:|---:|---:|
 | Context7 MCP | 4.9.6 | 8 | 16,952 / 4,327 | 8,813 / 2,503 | 2,198 |
 | MCP Filesystem | 2.4.2 | 16 | 11,483 / 2,651 | 5,723 / 1,515 | 916 |
 | MCP Memory | 2.2.3 | 9 | 7,036 / 1,624 | 4,471 / 1,119 | 951 |
 | MCP Sequential Thinking | 2.2.1 | 1 | 2,435 / 606 | 1,406 / 404 | 1,406 |
 | Claude Code Router | 3.1.6 | — | — | — | — |
+| Playwright MCP | 0.0.86 | 72 | 28,801 / 7,138 | 22,485 / 5,884 | 1,315 |
+| GitHub MCP Server | vcs-0f01201313c2858dd127010aa04262747054463c | 151 | 175,726 / 45,135 | 150,888 / 40,164 | 6,730 |
+| Serena MCP | 2.1.1.dev0 | 53 | 42,094 / 9,200 | 4,012 / 1,067 | 280 |
+| MCP Fetch | 2026.12.5 | 1 | 1,131 / 252 | 817 / 190 | 817 |
+| MCP Git | 2026.12.5 | 14 | 4,076 / 921 | 2,695 / 622 | 507 |
+| Repomix | 1.19.0 | 8 | 12,717 / 2,938 | 9,495 / 2,301 | 2,980 |
 
-Context7’s eight declarations include six experimental tools. Anonymous stdio without experimental features has two base tools, measured at 5,184 characters and 1,167 tokens on the same source basis. MCP Filesystem’s read-only mode retains ten of its 16 registrations. Claude Code Router declares five direct CLI runtime dependencies, with default gateway and management listeners on 3456 and 3458. Its current Windows configuration uses `%APPDATA%/claude-code-router/config.sqlite`.
+Context7's eight declarations include six experimental tools. The anonymous stdio base subset measures 5,184 characters and 1,167 tokens. MCP Filesystem read-only mode retains 10 of 16 registrations. Claude Code Router declares five direct CLI runtime dependencies and port defaults 3456 and 3458.
 
-The probe script is MIT-licensed. The projects under audit carry their own licenses, recorded separately in the results.
+- **Playwright MCP** has 25 default core tools (15,059 source characters and 3,645 tokens). Other capabilities include six vision and one PDF tool. It defaults to stdio, without a port. `--port` enables HTTP `/mcp` and legacy `/sse`. The wrapper and implementation are Apache-2.0. [Browser registry](https://github.com/microsoft/playwright/blob/8124fc39233c4c349b9dbebd4abc4103738eae81/packages/playwright-core/src/tools/backend/tools.ts)
+- **GitHub MCP Server** declares Go 1.27.4 and module `github.com/github/github-mcp-server/v2`. The pin has no release tag, so the reported version follows the upstream `vcs-<sha>` convention. Source metadata marks `context`, `copilot`, `issues`, `pull_requests`, `repos` and `users` as default. `--toolsets` selects groups, and `--read-only` also applies to explicitly selected tools. Calls depend on the GitHub API, with visibility and permissions affected by features, host and credential scopes. The server is MIT-licensed. [Toolset metadata and inventory](https://github.com/github/github-mcp-server/blob/0f01201313c2858dd127010aa04262747054463c/pkg/github/tools.go)
+- **Serena MCP** declares 24 optional classes among 53. Read-only projects filter editing tools. Context, mode and language backend further shape availability. The default LSP backend uses local language-server processes. The configurable dashboard is enabled in stock settings and searches for a free port starting at 24282 on `127.0.0.1`. The application and combined package are GPL-3.0-or-later, and SolidLSP separately is MIT. [Registry](https://github.com/oraios/serena/blob/ea2578fd3a9e4c6e4ecd6ecabca5b303a5621950/src/serena/tools/tools_base.py) · [License terms](https://github.com/oraios/serena/blob/ea2578fd3a9e4c6e4ecd6ecabca5b303a5621950/LICENSE)
+- **MCP Fetch** declares `fetch`. It needs network access and checks robots.txt by default for the original request and redirects. The CLI exposes `--ignore-robots-txt`. The package license is MIT. [Fetch registration](https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/fetch/src/mcp_server_fetch/server.py)
+- **MCP Git** declares `git_status`, `git_diff_unstaged`, `git_diff_staged`, `git_diff`, `git_commit`, `git_add`, `git_reset`, `git_log`, `git_create_branch`, `git_checkout`, `git_merge`, `git_show`, `git_branch` and `git_remote`. `--repository` constrains calls to the configured repository tree, and omitting it allows repositories accessible to the process. The package license is MIT. [Tracked listing snapshot](https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/git/tests/snapshots/list_tools.json)
+- **Repomix** registers six tools by default and five with `--sandbox`, with three shared. It supports local packing and optional remote GitHub packing. Local and remote packing enable Secretlint and exclude files flagged by the scan. Repomix is MIT-licensed. [Registration paths](https://github.com/yamadashy/repomix/blob/597d8773d6e8dd21203df1da02b9f17b957a4dd9/src/mcp/mcpServer.ts)
+
+The probe script is MIT-licensed.

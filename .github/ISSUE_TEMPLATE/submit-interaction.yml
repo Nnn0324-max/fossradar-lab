@@ -1,0 +1,91 @@
+name: "Submit Tool Interaction / 提交工具组合实测（冲突或共存）"
+description: "Report a real-world conflict or coexistence between two AI coding tools to grow the compatibility matrix."
+title: "[Interaction] "
+labels: ["interaction-contribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome real-world **pairwise interaction** reports (conflict, caution, or clean coexistence) between two tools.
+        Verified contributions are credited and merged into the compatibility matrix on **https://fossradar.com**.
+        Browse current tools and presets first on the Workbench: https://fossradar.com/workbench/
+  - type: input
+    id: tool_a
+    attributes:
+      label: "Tool A (repo URL) / 工具 A（仓库链接）"
+      placeholder: "https://github.com/kenryu42/cc-safety-net"
+    validations:
+      required: true
+  - type: input
+    id: tool_b
+    attributes:
+      label: "Tool B (repo URL) / 工具 B（仓库链接）"
+      placeholder: "https://github.com/affaan-m/ECC"
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: "Host / 宿主"
+      options:
+        - "Claude Code"
+        - "Codex"
+        - "Cursor"
+        - "Antigravity"
+        - "OpenCode"
+        - "Gemini CLI"
+        - "Other / 其他"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: "Interaction Status / 交互状态"
+      options:
+        - "conflict — they cannot be used together / 冲突：无法同时使用"
+        - "caution — usable with mitigation / 警告：需缓解措施才能共存"
+        - "compatible — clean coexistence / 兼容：干净共存"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Category / 类别"
+      options:
+        - "hook_overlap — overlapping hooks or guards / 钩子或守卫重叠"
+        - "config_contention — fighting over the same config / 争抢同一配置"
+        - "listing_budget_squeeze — context/token budget pressure / 上下文预算挤压"
+        - "naming_collision — similarly named different projects / 同名不同项目"
+        - "port_collision — same local port / 本地端口冲突"
+        - "clean_coexistence — orthogonal responsibilities / 职责正交"
+        - "Other / 其他"
+    validations:
+      required: true
+  - type: textarea
+    id: observed_behavior
+    attributes:
+      label: "Observed Behavior / 真实观察到的现象"
+      placeholder: "What actually happened when both tools were installed and used together? Exact symptoms (duplicate blocks, config overwrites, token counts, error messages)."
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: "Mitigation / Workaround / 缓解或规避方法"
+      placeholder: "How did you make them coexist (or work around the conflict)? Exact flags, config snippets, or uninstall steps."
+    validations:
+      required: true
+  - type: input
+    id: evidence_link
+    attributes:
+      label: "Evidence Link / 证据链接"
+      placeholder: "A public URL backing your report (official doc, pinned source file, or your public write-up)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: "Verification Pledge / 诚实确认"
+      options:
+        - label: "I personally ran both tools together and the report contains no fabricated numbers or secrets / 以上为本人同时安装并真实使用两工具的结果，无编造数据且已脱敏"
+          required: true
