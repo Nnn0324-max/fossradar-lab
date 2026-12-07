@@ -1,0 +1,243 @@
+{
+  "checked_on": "2026-12-07",
+  "environment": {
+    "os": "Windows 11 Pro 26H2 (10.0.26300, x64)",
+    "python": "3.12.10",
+    "tokenizer": "tiktoken cl100k_base"
+  },
+  "method": "static_source",
+  "results": [
+    {
+      "tool_id": "impeccable",
+      "mode": "skill",
+      "scope": ".claude/skills",
+      "pinned_commit": "d94baf8aebc4a470f0e81cddcb0795d7bf4b76a8",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "impeccable",
+      "version": "4.13.1",
+      "license": "Apache-2.0",
+      "runtime_dependency_count": 0,
+      "metrics": {
+        "startup_tokens": 49,
+        "startup_chars": 199,
+        "body_tokens": 2769,
+        "skill_or_tool_count": 1,
+        "max_item_chars": 188,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "items": [
+        {
+          "name": "impeccable",
+          "source": ".claude/skills/impeccable/SKILL.md",
+          "description_chars": 188,
+          "schema_chars": null,
+          "schema_tokens": null,
+          "startup_chars": 199,
+          "startup_tokens": 49
+        }
+      ],
+      "description_cap_chars": 1536,
+      "descriptions_over_cap": 0,
+      "repo_full_name": "pbakaus/impeccable",
+      "network_dependency": "none",
+      "evidence_url": "https://github.com/pbakaus/impeccable/blob/d94baf8aebc4a470f0e81cddcb0795d7bf4b76a8/.claude/skills/impeccable/SKILL.md",
+      "tool_names": "impeccable"
+    },
+    {
+      "tool_id": "shadcn-mcp",
+      "mode": "mcp",
+      "scope": "packages/shadcn/src/mcp",
+      "pinned_commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "packages/shadcn/package.json",
+      "package_name": "shadcn",
+      "version": "4.24.1",
+      "license": "MIT",
+      "runtime_dependency_count": 32,
+      "metrics": {
+        "startup_tokens": 32435,
+        "startup_chars": 133412,
+        "body_tokens": null,
+        "skill_or_tool_count": 7,
+        "max_item_chars": 44010,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [],
+      "items": [
+        {
+          "name": "get_add_command_for_items",
+          "source": "packages/shadcn/src/mcp/index.ts",
+          "description_chars": 130,
+          "schema_chars": 191,
+          "schema_tokens": 57,
+          "startup_chars": 348,
+          "startup_tokens": 91
+        },
+        {
+          "name": "get_audit_checklist",
+          "source": "packages/shadcn/src/mcp/index.ts",
+          "description_chars": 217,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 256,
+          "startup_tokens": 52
+        },
+        {
+          "name": "get_item_examples_from_registries",
+          "source": "packages/shadcn/src/mcp/index.ts",
+          "description_chars": 186,
+          "schema_chars": 44010,
+          "schema_tokens": 10715,
+          "startup_chars": 44231,
+          "startup_tokens": 10758
+        },
+        {
+          "name": "get_project_registries",
+          "source": "packages/shadcn/src/mcp/index.ts",
+          "description_chars": 128,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 170,
+          "startup_tokens": 36
+        },
+        {
+          "name": "list_items_in_registries",
+          "source": "packages/shadcn/src/mcp/index.ts",
+          "description_chars": 83,
+          "schema_chars": 43810,
+          "schema_tokens": 10661,
+          "startup_chars": 43919,
+          "startup_tokens": 10684
+        },
+        {
+          "name": "search_items_in_registries",
+          "source": "packages/shadcn/src/mcp/index.ts",
+          "description_chars": 168,
+          "schema_chars": 43929,
+          "schema_tokens": 10686,
+          "startup_chars": 44125,
+          "startup_tokens": 10725
+        },
+        {
+          "name": "view_items_in_registries",
+          "source": "packages/shadcn/src/mcp/index.ts",
+          "description_chars": 179,
+          "schema_chars": 158,
+          "schema_tokens": 50,
+          "startup_chars": 363,
+          "startup_tokens": 89
+        }
+      ],
+      "input_schema_chars": 132134,
+      "input_schema_tokens": 32183,
+      "repo_full_name": "shadcn-ui/ui",
+      "network_dependency": "optional_remote",
+      "evidence_url": "https://github.com/shadcn-ui/ui/blob/e4734c7c1a09272e5fad0713cee2b35979eedad4/packages/shadcn/src/mcp/index.ts",
+      "tool_names": "get_add_command_for_items, get_audit_checklist, get_item_examples_from_registries, get_project_registries, list_items_in_registries, search_items_in_registries, view_items_in_registries"
+    },
+    {
+      "tool_id": "figma-context-mcp",
+      "mode": "mcp",
+      "scope": ".",
+      "pinned_commit": "c083d65c7e002923e7cb98f4e3bdafb105e90f6d",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "figma-developer-mcp",
+      "version": "0.13.2",
+      "license": "MIT",
+      "runtime_dependency_count": 16,
+      "metrics": {
+        "startup_tokens": 1019,
+        "startup_chars": 3753,
+        "body_tokens": null,
+        "skill_or_tool_count": 2,
+        "max_item_chars": 2635,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "api.figma.com",
+        "consoledonottrack.com",
+        "developers.figma.com",
+        "proxy",
+        "us.i.posthog.com",
+        "www.framelink.ai"
+      ],
+      "items": [
+        {
+          "name": "download_figma_images",
+          "source": "src/mcp/tools/download-figma-images-tool.ts",
+          "description_chars": 0,
+          "schema_chars": 2635,
+          "schema_tokens": 703,
+          "startup_chars": 2658,
+          "startup_tokens": 708
+        },
+        {
+          "name": "get_figma_data",
+          "source": "src/mcp/tools/get-figma-data-tool.ts",
+          "description_chars": 95,
+          "schema_chars": 984,
+          "schema_tokens": 289,
+          "startup_chars": 1095,
+          "startup_tokens": 311
+        }
+      ],
+      "input_schema_chars": 3619,
+      "input_schema_tokens": 992,
+      "repo_full_name": "GLips/Figma-Context-MCP",
+      "network_dependency": "remote_api",
+      "evidence_url": "https://github.com/GLips/Figma-Context-MCP/blob/c083d65c7e002923e7cb98f4e3bdafb105e90f6d/src/mcp/index.ts",
+      "tool_names": "download_figma_images, get_figma_data"
+    },
+    {
+      "tool_id": "magic-mcp",
+      "mode": "cli",
+      "scope": "src",
+      "pinned_commit": "6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "@21st-dev/magic",
+      "version": "0.2.3",
+      "license": "ISC",
+      "runtime_dependency_count": 0,
+      "metrics": {
+        "startup_tokens": null,
+        "startup_chars": null,
+        "body_tokens": null,
+        "skill_or_tool_count": null,
+        "max_item_chars": null,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {
+        ".claude-plugin/plugin.json": []
+      },
+      "hook_events": [],
+      "config_path_references": [],
+      "joined_config_declarations": [],
+      "port_references": [],
+      "default_port_declarations": [],
+      "plugin_manifest_files": [
+        ".agents/plugins/marketplace.json",
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json"
+      ],
+      "repo_full_name": "21st-dev/magic-mcp",
+      "network_dependency": "remote_api",
+      "evidence_url": "https://github.com/21st-dev/magic-mcp/blob/6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55/src/index.ts",
+      "tool_names": "local proxy; no declared tools (legacy names forwarded to the remote endpoint)"
+    }
+  ]
+}

@@ -758,6 +758,36 @@ def _goal_terms(goal: Any) -> list[str]:
     return [term for term in re.findall(r"[a-z0-9]+", goal.casefold()) if term]
 
 
+_GOAL_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "ui": ("ui", "ux", "design", "figma", "shadcn", "impeccable", "frontend", "aesthetics", "css"),
+    "ux": ("ui", "ux", "design", "figma", "shadcn", "impeccable", "frontend", "aesthetics"),
+    "design": ("ui", "ux", "design", "figma", "shadcn", "impeccable", "frontend", "aesthetics"),
+    "aesthetics": ("ui", "ux", "design", "figma", "shadcn", "impeccable", "frontend", "aesthetics"),
+    "frontend": ("ui", "ux", "design", "figma", "shadcn", "impeccable", "frontend", "playwright"),
+    "审美": ("ui", "ux", "design", "figma", "shadcn", "impeccable", "frontend", "aesthetics"),
+    "界面": ("ui", "ux", "design", "figma", "shadcn", "impeccable", "frontend", "aesthetics"),
+    "设计": ("ui", "ux", "design", "figma", "shadcn", "impeccable", "frontend", "aesthetics"),
+}
+
+
+def _expand_goal_terms(goal: Any) -> list[str]:
+    """Union deterministic UI/aesthetics synonyms into the goal token set."""
+
+    terms = _goal_terms(goal)
+    if not isinstance(goal, str):
+        return terms
+    folded = goal.casefold()
+    expanded = set(terms)
+    for key, synonyms in _GOAL_SYNONYMS.items():
+        if key.isascii():
+            matched = re.search(rf"\b{re.escape(key)}\b", folded) is not None
+        else:
+            matched = key in folded
+        if matched:
+            expanded.update(synonyms)
+    return sorted(expanded)
+
+
 def _preset_keyword_hits(preset: dict[str, Any], tools: list[dict[str, Any]], terms: list[str]) -> int:
     parts: list[Any] = [
         preset.get("id"),
@@ -792,7 +822,7 @@ def recommend_stack(
     if isinstance(max_startup_tokens, bool) or not isinstance(max_startup_tokens, int) or max_startup_tokens < 0:
         max_startup_tokens = 2000
     context_tokens = _clamp_context_tokens(context_tokens)
-    terms = _goal_terms(goal)
+    terms = _expand_goal_terms(goal)
     by_id = _tools_by_id(kb)
 
     raw_presets = kb.get("presets")

@@ -181,8 +181,10 @@ def definitions(sources):
             keyword, name, equals, first = tokens[i:i + 4]
             if keyword != "const" or equals != "=" or not ID.fullmatch(name):
                 continue
+            end = expression_end(tokens, i + 3, {";", ",", "}"})
             if name.lower().endswith("schema") or tokens[i + 3:i + 5] == ["z", "."]:
-                end = expression_end(tokens, i + 3, {";", ",", "}"})
+                schemas[name][file] = tokens[i + 3:end]
+            elif tokens[i + 3] == "{" and "z" in tokens[i + 3:end] and "." in tokens[i + 3:end]:
                 schemas[name][file] = tokens[i + 3:end]
             elif literal(first) is not None and tokens[i + 4:i + 5] in ([";"], ["as"], []):
                 strings[name][file] = literal(first)
@@ -396,11 +398,15 @@ def js_object_tools(sources, strings):
                 i >= 5 and tokens[i - 1] == "=" and tokens[i - 2] == ":"
                 and tokens[i - 3] == "const" and ID.fullmatch(tokens[i - 4])
                 and re.fullmatch(r"[A-Za-z_]\w*Tool", tokens[i - 5] or "")
+            ) or (
+                i >= 3 and tokens[i - 1] == "=" and tokens[i - 3] == "const"
+                and ID.fullmatch(tokens[i - 2])
+                and re.fullmatch(r"[A-Za-z_]\w*Tool", tokens[i - 2])
             )
             if not (call_argument or declared):
                 continue
             fields = object_fields(tokens[i:matching(tokens, i) + 1])
-            key = next((name for name in ("inputSchema", "parameters") if name in fields), None)
+            key = next((name for name in ("inputSchema", "parameters", "parametersSchema") if name in fields), None)
             if key is None or "name" not in fields:
                 continue
             name = static_name(fields["name"], strings, file)
