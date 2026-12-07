@@ -82,6 +82,50 @@ class MethodNotFound(Exception):
 # JSON Schema tool definitions
 # ---------------------------------------------------------------------------
 
+VALID_SCENARIOS = ("ui_aesthetics", "browser_qa", "safety", "ultra_light")
+
+_UI_AESTHETICS_IDS = frozenset(
+    {
+        "impeccable",
+        "ui-ux-pro-max",
+        "shadcn-mcp",
+        "figma-context-mcp",
+        "magic-mcp",
+        "anthropic-skills",
+    }
+)
+_BROWSER_QA_IDS = frozenset(
+    {"playwright-mcp", "chrome-devtools-mcp", "firecrawl-mcp", "mcp-fetch"}
+)
+_UI_AESTHETICS_PATTERN = re.compile(
+    r"\b(?:ui|ux|design|figma|shadcn|impeccable|frontend|aesthetics|chart)\b"
+    r"|审美|设计|界面|图表",
+    re.IGNORECASE,
+)
+
+
+def _matches_scenario(tool: dict[str, Any], scenario: str) -> bool:
+    """Apply the canonical scenario rule shared with ``worker.js``/``workbench.js``."""
+
+    if scenario == "safety":
+        return tool.get("role") == "guardrail"
+    identifier = tool.get("id") if isinstance(tool.get("id"), str) else ""
+    if scenario == "browser_qa":
+        return identifier in _BROWSER_QA_IDS
+    if scenario == "ultra_light":
+        tokens = _metric(tool, "startup_tokens")
+        return tokens is not None and tokens <= 1000
+    if scenario == "ui_aesthetics":
+        if identifier in _UI_AESTHETICS_IDS:
+            return True
+        for field in ("name", "summary_zh", "summary_en"):
+            value = tool.get(field)
+            if isinstance(value, str) and _UI_AESTHETICS_PATTERN.search(value):
+                return True
+        return False
+    raise InvalidParams(f"Unknown scenario: {scenario}")
+
+
 TOOL_DEFINITIONS: list[dict[str, Any]] = [
     {
         "name": "search_toolchain",
@@ -123,6 +167,14 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
                 "hands_on_only": {
                     "type": "boolean",
                     "description": "Keep only evidence_tier == 'hands_on' tools.",
+                },
+                "scenario": {
+                    "type": "string",
+                    "enum": list(VALID_SCENARIOS),
+                    "description": (
+                        "Preset capability filter: ui_aesthetics, browser_qa, "
+                        "safety, or ultra_light."
+                    ),
                 },
             },
             "additionalProperties": False,
@@ -531,8 +583,12 @@ def search_toolchain(
     os: str | None = None,
     max_startup_tokens: int | None = None,
     hands_on_only: bool = False,
+    scenario: str | None = None,
 ) -> dict[str, Any]:
     """Filter and sort compact tool summaries."""
+
+    if scenario is not None and scenario not in VALID_SCENARIOS:
+        raise InvalidParams(f"Unknown scenario: {scenario}")
 
     needle = query.casefold() if isinstance(query, str) and query else None
     host_folded = host.casefold() if isinstance(host, str) and host else None
@@ -563,6 +619,8 @@ def search_toolchain(
             if startup_tokens is None or startup_tokens > max_startup_tokens:
                 continue
         if hands_on_only and tool.get("evidence_tier") != "hands_on":
+            continue
+        if scenario is not None and not _matches_scenario(tool, scenario):
             continue
         matches.append(tool)
 
@@ -1231,6 +1289,14 @@ class FossRadarServer:
         hands_on_only = arguments.get("hands_on_only", False)
         if not isinstance(hands_on_only, bool):
             raise InvalidParams("hands_on_only must be a boolean")
+        scenario = arguments.get("scenario")
+        if scenario is not None:
+            if not isinstance(scenario, str):
+                raise InvalidParams("scenario must be a string")
+            if scenario not in VALID_SCENARIOS:
+                raise InvalidParams(
+                    "scenario must be one of: " + ", ".join(VALID_SCENARIOS)
+                )
         return search_toolchain(
             kb,
             query=query,
@@ -1239,6 +1305,7 @@ class FossRadarServer:
             os=os_name,
             max_startup_tokens=max_startup_tokens,
             hands_on_only=hands_on_only,
+            scenario=scenario,
         )
 
     def _check(self, arguments: dict[str, Any], kb: dict[str, Any]) -> dict[str, Any]:

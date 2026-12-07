@@ -8,12 +8,32 @@ toolchain knowledge base assembled from `kb.json` and optional `replaces.json`.
 
 | Tool | Input | Returns |
 | --- | --- | --- |
-| `search_toolchain` | `query?`, `host?`, `role?`, `os?`, `max_startup_tokens?`, `hands_on_only?` | Compact matching tools, hands-on first, then lowest startup cost |
+| `search_toolchain` | `query?`, `host?`, `role?`, `os?`, `max_startup_tokens?`, `hands_on_only?`, `scenario?` | Compact matching tools, hands-on first, then lowest startup cost |
 | `check_stack_conflicts` | `tool_ids` (1-8), `host?`, `context_tokens?` | Listing-budget math, shared hooks, pairwise interactions, overall status, and a pre-filled `workbench_url` |
 | `recommend_stack` | `goal?`, `host?`, `max_startup_tokens?`, `context_tokens?` | Deterministic preset ranking (conflict, budget, goal keywords) plus a minimal hands-on fallback stack |
 | `compare_token_leaderboard` | `role?`, `host?`, `order?`, `limit?`, `context_tokens?` | Rank measured tools by startup tokens and their share of the 1% listing budget |
 | `get_tool_dossier` | `tool_id` | Full tool entry + interactions + presets + benchmark runs |
 | `list_replaces` | `target?` | Commercial-to-open-source replacement mappings |
+
+
+### Scenario presets (`v0.4.0`)
+
+`search_toolchain` accepts an optional `scenario` filter matching the website
+and Worker semantics exactly:
+
+| Scenario | Keeps |
+| --- | --- |
+| `ui_aesthetics` | Design/UI tooling (impeccable, ui-ux-pro-max, shadcn-mcp, figma-context-mcp, magic-mcp, anthropic-skills) plus design-language matches |
+| `browser_qa` | playwright-mcp, chrome-devtools-mcp, firecrawl-mcp, mcp-fetch |
+| `safety` | Tools whose role is `guardrail` |
+| `ultra_light` | Tools with measured `startup_tokens <= 1000` |
+
+Example call:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+  "name":"search_toolchain","arguments":{"scenario":"ui_aesthetics","host":"claude-code"}}}
+```
 
 ## Install
 
