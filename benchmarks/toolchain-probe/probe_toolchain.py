@@ -186,6 +186,28 @@ def definitions(sources):
                 schemas[name][file] = tokens[i + 3:end]
             elif literal(first) is not None and tokens[i + 4:i + 5] in ([";"], ["as"], []):
                 strings[name][file] = literal(first)
+    for file, tokens in sources.items():
+        for i in range(len(tokens) - 5):
+            keyword, name, equals = tokens[i:i + 3]
+            if keyword != "const" or equals != "=" or not ID.fullmatch(name):
+                continue
+            depth = 0
+            end = i + 3
+            for end in range(i + 3, len(tokens)):
+                token = tokens[end]
+                if token in PAIRS:
+                    depth += 1
+                elif token in PAIRS.values():
+                    if not depth:
+                        break
+                    depth -= 1
+                elif token == ";" and not depth:
+                    break
+            value = tokens[i + 3:end]
+            if "||" in value:
+                fallback = static_name(value, strings, file)
+                if fallback:
+                    strings[name].setdefault(file, fallback)
     return strings, schemas
 
 
@@ -224,11 +246,126 @@ def tool_name(tokens, strings, file):
     raise ValueError(f"{file}: unresolved static tool name: {' '.join(tokens)}")
 
 
+def static_name(tokens, strings, file):
+    """Resolve a literal name, a bound constant, or a ``name || "fallback"`` default."""
+    name = literal(tokens[0]) if len(tokens) == 1 else None
+    if name:
+        return name
+    if len(tokens) == 1:
+        return local_definition(strings, tokens[0], file)
+    if "||" in tokens:
+        for part in split_top(tokens, {"||"}):
+            if len(part) == 1:
+                value = literal(part[0]) or local_definition(strings, part[0], file)
+                if value:
+                    return value
+    return None
+
+
+def split_top(tokens, separators):
+    """Split tokens on separators that sit outside brackets."""
+    parts, current, depth = [], [], 0
+    for token in tokens:
+        if token in PAIRS:
+            depth += 1
+        elif token in PAIRS.values():
+            depth -= 1
+        if depth == 0 and token in separators:
+            parts.append(current)
+            current = []
+        else:
+            current.append(token)
+    parts.append(current)
+    return parts
+
+
+def matching(tokens, opening):
+    """Index of the bracket that closes ``tokens[opening]``."""
+    closing = PAIRS[tokens[opening]]
+    depth = 0
+    for i in range(opening, len(tokens)):
+        if tokens[i] == tokens[opening]:
+            depth += 1
+        elif tokens[i] == closing:
+            depth -= 1
+            if not depth:
+                return i
+    return len(tokens) - 1
+
+
+def factory_object(tokens, opening):
+    """Return the declaration object of a ``defineTool(...)``-style factory call.
+
+    Handles a direct object, an arrow body wrapped in parentheses and an arrow
+    block that returns one object literal.
+    """
+    end = matching(tokens, opening)
+    body = tokens[opening + 1:end]
+    while body and body[-1] == ",":
+        body = body[:-1]
+    if body[:1] == ["{"] and matching(body, 0) == len(body) - 1:
+        return body if object_fields(body) else None
+    parts = split_top(body, {"=>"})
+    if len(parts) < 2:
+        return None
+    value = [token for part in parts[1:] for token in part]
+    while value and value[-1] == ",":
+        value = value[:-1]
+    if value[:1] == ["("] and matching(value, 0) == len(value) - 1:
+        value = value[1:-1]
+    if value[:1] != ["{"]:
+        return None
+    for i in range(1, len(value) - 1):
+        if value[i] == "return" and value[i + 1] == "{":
+            return value[i + 1:matching(value, i + 1) + 1]
+    return value if object_fields(value) else None
+
+
+def js_object_tools(sources, strings):
+    """Read tool objects registered through ``addTool`` or typed tool constants.
+
+    Some TypeScript servers declare one ``RegisteredTool``/``Tool`` object per
+    tool and hand the object to a registry later. Others call ``addTool`` with
+    an inline object. Entries of a static table keyed by a string constant
+    supply the name through the key.
+    """
+    for file, tokens in sources.items():
+        for i in range(1, len(tokens) - 1):
+            if tokens[i] != "{":
+                continue
+            call_argument = tokens[i - 3:i] == [".", "addTool", "("]
+            declared = (
+                i >= 5 and tokens[i - 1] == "=" and tokens[i - 2] == ":"
+                and tokens[i - 3] == "const" and ID.fullmatch(tokens[i - 4])
+                and re.fullmatch(r"[A-Za-z_]\w*Tool", tokens[i - 5] or "")
+            )
+            if not (call_argument or declared):
+                continue
+            fields = object_fields(tokens[i:matching(tokens, i) + 1])
+            key = next((name for name in ("inputSchema", "parameters") if name in fields), None)
+            if key is None or "name" not in fields:
+                continue
+            name = static_name(fields["name"], strings, file)
+            if name:
+                yield name, description_text(fields.get("description", [])), fields[key], file
+        for i in range(4, len(tokens) - 1):
+            if not (tokens[i] == "{" and tokens[i - 1] == ":" and tokens[i - 2] == "]" and tokens[i - 4] == "["):
+                continue
+            if not ID.fullmatch(tokens[i - 3]):
+                continue
+            fields = object_fields(tokens[i:matching(tokens, i) + 1])
+            name = local_definition(strings, tokens[i - 3], file)
+            if name and "inputSchema" in fields:
+                yield name, description_text(fields.get("description", [])), fields["inputSchema"], file
+
+
+
+
 def js_mcp_tools(sources):
     strings, schemas = definitions(sources)
     for file, tokens in sources.items():
         has_list_handler = "ListToolsRequestSchema" in tokens
-        defined = {"defineTool", "defineTabTool", "declareTool"}
+        defined = {"defineTool", "definePageTool", "defineTabTool", "declareTool"}
         browser_exports = any(
             tokens[i:i + 3] == ["export", "default", "["] for i in range(len(tokens))
         )
@@ -237,22 +374,31 @@ def js_mcp_tools(sources):
             exported = set(tokens[start:expression_end(tokens, start, {"]"})])
         for i in range(1, len(tokens) - 3):
             opening = tokens[i:i + 3]
-            if tokens[i] in defined and tokens[i + 1:i + 3] == ["(", "{"]:
+            if tokens[i] in defined and tokens[i + 1] == "(":
                 if browser_exports and tokens[i - 1] == "=" and tokens[i - 2] not in exported:
                     continue
-                end = expression_end(tokens, i + 2, {")", ","})
-                outer = object_fields(tokens[i + 2:end])
+                declaration = factory_object(tokens, i + 1)
+                if declaration is None:
+                    continue
+                outer = object_fields(declaration)
                 if outer.get("skillOnly") == ["true"]:
                     continue
-                fields = object_fields(outer.get("schema", [])) or outer
-                if "name" in fields and "inputSchema" in fields:
-                    name = tool_name(fields["name"], strings, file)
-                    schema = schema_text(fields["inputSchema"], schemas, file)
-                    yield name, description_text(fields.get("description", [])), schema, file
+                # Some factories nest the declaration under ``schema``.
+                fields = outer if "name" in outer else object_fields(outer.get("schema", []))
+                schema_tokens = fields.get("inputSchema") or fields.get("schema") or []
+                name = static_name(fields["name"], strings, file) if "name" in fields else None
+                if name and schema_tokens:
+                    yield name, description_text(fields.get("description", [])), schema_text(
+                        schema_tokens, schemas, file
+                    ), file
 
             if opening in ([".", "registerTool", "("], [".", "tool", "("]) and tokens[i - 1] in RECEIVERS:
                 end = expression_end(tokens, i + 3, {","})
-                name = tool_name(tokens[i + 3:end], strings, file)
+                name = static_name(tokens[i + 3:end], strings, file)
+                # Dynamic registrations such as ``registerTool(tool.name, ...)``
+                # mirror declarations that the passes above already count.
+                if name is None:
+                    continue
                 meta_end = expression_end(tokens, end + 1, {",", ")"})
                 metadata = tokens[end + 1:meta_end]
                 if opening[1] == "registerTool":
@@ -268,6 +414,9 @@ def js_mcp_tools(sources):
                 else:
                     description, schema = [], metadata if metadata[:1] == ["{"] else []
                 yield name, description_text(description), schema_text(schema, schemas, file), file
+
+        for name, description, schema_tokens, source in js_object_tools({file: tokens}, strings):
+            yield name, description, schema_text(schema_tokens, schemas, file), source
 
             if has_list_handler and opening == ["tools", ":", "["]:
                 end = expression_end(tokens, i + 3, {"]"})

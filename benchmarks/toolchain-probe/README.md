@@ -1,10 +1,10 @@
 # Toolchain Probe
 
-在 Windows 11 上静态测量 10 个 MCP 目标与 1 个 CLI。BETA2 新增六个源码审计，保留 BETA1 的五个原始结果。
+在 Windows 11 上静态测量 14 个 MCP 目标与 1 个 CLI。BETA2 新增六个源码审计，保留 BETA1 的五个原始结果；BETA4 补齐四个 TypeScript/JavaScript MCP 服务器，累计 15 条运行。
 
 The probe reads Git-tracked source and manifests. It never starts an audited program, installs its dependencies, sends an MCP request, or opens agent settings. The measurements describe source listings. Live MCP payloads depend on the SDK, client and server configuration.
 
-## Reproduce all 11 runs
+## Reproduce all 15 runs
 
 Use Git and Python 3.10 or later. The published run used Windows 11 Pro x64 build 26300, PowerShell 7.6.9, Python 3.12.10, and tiktoken 0.12.0 with `cl100k_base`. Network access is needed to fetch the pinned sources and tokenizer vocabulary. Check that every output reports `tiktoken cl100k_base`. If the tokenizer is unavailable, the probe labels its per-segment fallback `heuristic round(chars / 4)`.
 
@@ -89,10 +89,45 @@ try {
 
 The probe writes per-target reports. The aggregated [BETA2 JSON](results_beta2_2026-12-07.json) and [BETA2 CSV](results_beta2_2026-12-07.csv) combine the five preserved BETA1 runs and six new runs with manual source checks. The original [BETA1 JSON](results_2026-12-07.json) and [BETA1 CSV](results_2026-12-07.csv) remain available. For Playwright, the per-target manifest and pin are those of the implementation checkout. The aggregate records the wrapper package version and pin alongside the implementation pin and manifest.
 
+### BETA4: four TypeScript/JavaScript MCP servers
+
+The BETA4 runs clone each repository at its default branch head, record the 40-character commit, and measure the whole checkout because tool declarations live outside the published entry point. [BETA4 JSON](results_beta4_2026-12-07.json) and [BETA4 CSV](results_beta4_2026-12-07.csv) cover all 15 runs.
+
+```powershell
+$probe = (Resolve-Path -LiteralPath '.\probe_toolchain.py').Path
+$scratch = Join-Path (Resolve-Path -LiteralPath $env:TEMP).Path ('fossradar-bench-beta4-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $scratch -ErrorAction Stop | Out-Null
+Push-Location -LiteralPath $scratch
+try {
+    python -B -m pip --disable-pip-version-check --no-cache-dir install --target audit-deps tiktoken==0.12.0
+    $env:PYTHONPATH = Join-Path $scratch 'audit-deps'
+    $env:TIKTOKEN_CACHE_DIR = Join-Path $scratch 'token-cache'
+    $targets = @(
+        @('chrome-devtools-mcp', 'https://github.com/ChromeDevTools/chrome-devtools-mcp.git', 'e202373c83df72fb10c512f3db0e989e6c117268'),
+        @('firecrawl-mcp', 'https://github.com/firecrawl/firecrawl-mcp-server.git', '76386ab64a7f3100b513eab31a2957d5e4022c36'),
+        @('exa-mcp', 'https://github.com/exa-labs/exa-mcp-server.git', '54b04a646d08d8b4d9ec7a480ff5333621ff9958'),
+        @('dbhub-mcp', 'https://github.com/bytebase/dbhub.git', 'a05f1db788cbfca48ec18199af497819079d6277')
+    )
+    foreach ($target in $targets) {
+        $id, $repository, $commit = $target
+        git clone --quiet --depth 1 $repository $id
+        if ($LASTEXITCODE) { throw "Cannot clone $id" }
+        if ((git -C $id rev-parse HEAD) -cne $commit) { throw "Unexpected head for $id" }
+        python -B -X utf8 $probe --repo-dir $id --mode mcp --tool-id $id --json-out "$id.json"
+        if ($LASTEXITCODE) { throw "Probe failed for $id" }
+    }
+} finally {
+    Pop-Location
+    Remove-Item -LiteralPath $scratch -Recurse -Force
+}
+```
+
+Two measurement caveats apply. Chrome DevTools MCP and Exa register some tools behind runtime flags, so their declared counts include entries a given session may not expose. DBHub composes descriptions per data source at runtime, so its listing counts names and input schemas only and is a lower bound.
+
 ## Measurement rules
 
 - **Listing size.** For each tool, count the characters and tokens of `name + "\n" + description + "\n" + input_definition`, then sum the per-tool results. `max_item_chars` retains BETA1 semantics and records the longest input definition for MCP. It uses the longest description for skills. SDK serialization, protocol wrappers, output schemas, and handler bodies are outside the metric.
-- **TypeScript and JavaScript.** Recognize `registerTool`, `tool`, inline `ListToolsRequestSchema` arrays and object declarations in `defineTool`, `defineTabTool` and `declareTool`. Count normalized schema lexemes and referenced unambiguous Zod declarations, including `inputSchema` property shorthand. Playwright's module export arrays and `browserTools` registry were checked directly. The audit excludes its 11 skill-only definitions and measures the input definitions before the runtime selector rewrite.
+- **TypeScript and JavaScript.** Recognize `registerTool`, `tool`, inline `ListToolsRequestSchema` arrays and object declarations in `defineTool`, `definePageTool`, `defineTabTool` and `declareTool`. A factory may return its object directly, from a parenthesized arrow, or from an arrow block with a single `return`, and a trailing comma is tolerated. Count normalized schema lexemes and referenced unambiguous Zod declarations, including `inputSchema` property shorthand. A name resolves from a string literal, a uniquely defined `const`, a `parameter || "fallback"` default, or a `const` bound to that same fallback. Objects declared as typed `RegisteredTool`/`Tool` constants, passed to `addTool({...})`, or keyed by a string constant in a static table count as declarations. Registrations whose name is only a member expression such as `registerTool(tool.name, ...)` mirror a declaration counted elsewhere and are skipped. Playwright's module export arrays and `browserTools` registry were checked directly. The audit excludes its 11 skill-only definitions and measures the input definitions before the runtime selector rewrite.
 - **Go.** Read static `mcp.NewTool` and `NewToolWithRawSchema` calls, their description and parameter options, and named `mcp.Tool` composites passed to toolset registration helpers. Recognize statically named factory calls through literal arguments, grouped string constants and the pinned comment visibility target composites. Prefer the fallback string in translation calls. Count input expressions and statically resolvable bindings and structs, including typed input parameters in supported factories. Helper calls, conditionals, post-construction schema mutations, and SDK inference can change the emitted schema. The pinned GitHub `AllTools` registry has 152 entries and 151 unique names because two toolsets share `get_label`. Deprecated selection aliases and hosted-only tools are outside the inventory.
 - **Python.** Parse the AST without importing the project. Read literal `types.Tool` declarations within `list_tools` and `@server.tool` declarations. Resolve literal module constants and enum member values for names and descriptions. The pinned Fetch and Git servers use decorators, so their input definitions are normalized source signatures, with SDK-generated schemas outside the measurement. For Serena, follow subclasses of `Tool` within the scoped sources and count concrete classes declaring `apply`, including indirect bases. Use Serena's class-to-snake-case rule or a literal name override, the cleaned `apply` docstring and its signature excluding `self` or `cls`. Serena's runtime can extract or override descriptions, apply context and mode rules, and generate or rewrite schemas.
 - **Skills and CLI.** BETA1 retains its frontmatter, body, hook-event and CLI source logic. Skill listings count `name + "\n" + description` and compare descriptions with the 1,536-character cap. CLI mode reports manifest, dependency, config and port declarations. The probe leaves unmeasured metrics null.
@@ -113,6 +148,10 @@ The probe writes per-target reports. The aggregated [BETA2 JSON](results_beta2_2
 | MCP Fetch | 2026.12.5 | 1 | 1,131 / 252 | 817 / 190 | 817 |
 | MCP Git | 2026.12.5 | 14 | 4,076 / 921 | 2,695 / 622 | 507 |
 | Repomix | 1.19.0 | 8 | 12,717 / 2,938 | 9,495 / 2,301 | 2,980 |
+| Chrome DevTools MCP | 1.15.0 | 58 | 41,316 / 10,050 | 30,032 / 7,739 | 2,676 |
+| Firecrawl MCP | 3.42.0 | 34 | 61,348 / 15,877 | 37,206 / 10,672 | 4,664 |
+| Exa MCP Server | 3.5.1 | 11 | 11,705 / 2,727 | 8,462 / 2,074 | 4,351 |
+| DBHub MCP | 2.1.0 | 4 | 1,436 / 377 | 1,380 / 365 | 867 |
 
 Context7's eight declarations include six experimental tools. The anonymous stdio base subset measures 5,184 characters and 1,167 tokens. MCP Filesystem read-only mode retains 10 of 16 registrations. Claude Code Router declares five direct CLI runtime dependencies and port defaults 3456 and 3458.
 
@@ -122,5 +161,9 @@ Context7's eight declarations include six experimental tools. The anonymous stdi
 - **MCP Fetch** declares `fetch`. It needs network access and checks robots.txt by default for the original request and redirects. The CLI exposes `--ignore-robots-txt`. The package license is MIT. [Fetch registration](https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/fetch/src/mcp_server_fetch/server.py)
 - **MCP Git** declares `git_status`, `git_diff_unstaged`, `git_diff_staged`, `git_diff`, `git_commit`, `git_add`, `git_reset`, `git_log`, `git_create_branch`, `git_checkout`, `git_merge`, `git_show`, `git_branch` and `git_remote`. `--repository` constrains calls to the configured repository tree, and omitting it allows repositories accessible to the process. The package license is MIT. [Tracked listing snapshot](https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/git/tests/snapshots/list_tools.json)
 - **Repomix** registers six tools by default and five with `--sandbox`, with three shared. It supports local packing and optional remote GitHub packing. Local and remote packing enable Secretlint and exclude files flagged by the scan. Repomix is MIT-licensed. [Registration paths](https://github.com/yamadashy/repomix/blob/597d8773d6e8dd21203df1da02b9f17b957a4dd9/src/mcp/mcpServer.ts)
+- **Chrome DevTools MCP** declares 58 tool factories across `src/tools`, 44 of them page tools. Category flags and parsed arguments filter the registry before registration, so a session exposes a subset. The longest input definition is `mock_network` at 2,676 characters. The server hands browser content to MCP clients, usage statistics default to on, and performance insights can send trace links to Google's CrUX API; `--no-usage-statistics` and `--no-performance-crux` disable them. Only Chrome and Chrome for Testing are supported, and the GitHub repository is a read-only mirror of Chromium's `for_agents` tree. The package is Apache-2.0. [Tool registry](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/e202373c83df72fb10c512f3db0e989e6c117268/src/tools/tools.ts)
+- **Firecrawl MCP** declares 34 tools in its full profile, feedback tools included. Local keyless startup and the hosted keyless endpoint expose three tools; crawl, map, agent and research tools need an API key and credits. The Streamable HTTP local mode answers only loopback hosts and same-origin requests so a visited page cannot spend the server's key. The longest input definition is `firecrawl_agent` at 4,664 characters. The package is MIT-licensed. [Tool declarations and registry](https://github.com/firecrawl/firecrawl-mcp-server/blob/76386ab64a7f3100b513eab31a2957d5e4022c36/src/server.ts)
+- **Exa MCP Server** has 11 static registration sites. `TOOL_REGISTRY` carries 12 identifiers with enabled flags, and the fetch helper serves both `web_fetch_exa` and `crawling_exa`, so a runtime list can reach 12 names. Anonymous calls to `https://mcp.exa.ai/mcp` are rate-limited; OAuth or an API key raises the limit and unlocks Exa Agent. The longest input definition is `agent_run` at 4,351 characters. The package is MIT-licensed. [Registration order and gates](https://github.com/exa-labs/exa-mcp-server/blob/54b04a646d08d8b4d9ec7a480ff5333621ff9958/src/mcp-handler.ts)
+- **DBHub MCP** declares four built-in tools: `execute_sql`, `search_objects`, `explain_sql` and `health_check`. Only the first two register by default. Descriptions are composed per data source and configuration at runtime, so this listing counts names and input schemas only and is a lower bound. The longest input definition is `search_objects` at 867 characters. Read-only mode is a guardrail, not a permission boundary, so a least-privilege database account is still required. The package is MIT-licensed. [Built-in handler table](https://github.com/bytebase/dbhub/blob/a05f1db788cbfca48ec18199af497819079d6277/src/tools/index.ts)
 
 The probe script is MIT-licensed.

@@ -1,0 +1,5496 @@
+{
+  "checked_on": "2026-12-07",
+  "environment": {
+    "os": "Windows 11 Pro 26H2 (10.0.26300, x64)",
+    "python": "3.12.10",
+    "tokenizer": "tiktoken cl100k_base"
+  },
+  "method": "static_source",
+  "results": [
+    {
+      "tool_id": "context7-mcp",
+      "mode": "mcp",
+      "scope": "packages/mcp",
+      "pinned_commit": "1a77754d9e40ecf82849bd55bd5917dc2116cf1c",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "packages/mcp/package.json",
+      "package_name": "@upstash/context7-mcp",
+      "version": "4.9.6",
+      "license": "MIT",
+      "runtime_dependency_count": 13,
+      "metrics": {
+        "startup_tokens": 4327,
+        "startup_chars": 16952,
+        "body_tokens": null,
+        "skill_or_tool_count": 8,
+        "max_item_chars": 2198,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "clerk.context7.com",
+        "context7.com",
+        "integrations.vercel.com",
+        "localhost",
+        "login.microsoftonline.com",
+        "mcp.context7.com",
+        "static.modelcontextprotocol.io",
+        "x.example"
+      ],
+      "items": [
+        {
+          "name": "query-docs",
+          "source": "packages/mcp/src/index.ts",
+          "description_chars": 702,
+          "schema_chars": 1677,
+          "schema_tokens": 407,
+          "startup_chars": 2391,
+          "startup_tokens": 567
+        },
+        {
+          "name": "resolve-library-id",
+          "source": "packages/mcp/src/index.ts",
+          "description_chars": 2033,
+          "schema_chars": 740,
+          "schema_tokens": 173,
+          "startup_chars": 2793,
+          "startup_tokens": 600
+        },
+        {
+          "name": "find-symbol",
+          "source": "packages/mcp/src/lib/code-tools.ts",
+          "description_chars": 668,
+          "schema_chars": 1116,
+          "schema_tokens": 322,
+          "startup_chars": 1797,
+          "startup_tokens": 475
+        },
+        {
+          "name": "glob-code",
+          "source": "packages/mcp/src/lib/code-tools.ts",
+          "description_chars": 496,
+          "schema_chars": 768,
+          "schema_tokens": 231,
+          "startup_chars": 1275,
+          "startup_tokens": 353
+        },
+        {
+          "name": "grep-code",
+          "source": "packages/mcp/src/lib/code-tools.ts",
+          "description_chars": 1103,
+          "schema_chars": 2198,
+          "schema_tokens": 678,
+          "startup_chars": 3312,
+          "startup_tokens": 955
+        },
+        {
+          "name": "read-code",
+          "source": "packages/mcp/src/lib/code-tools.ts",
+          "description_chars": 487,
+          "schema_chars": 659,
+          "schema_tokens": 211,
+          "startup_chars": 1157,
+          "startup_tokens": 342
+        },
+        {
+          "name": "get-upgrade-guide",
+          "source": "packages/mcp/src/lib/experimental-tools.ts",
+          "description_chars": 1719,
+          "schema_chars": 857,
+          "schema_tokens": 239,
+          "startup_chars": 2595,
+          "startup_tokens": 602
+        },
+        {
+          "name": "submit-docs-feedback",
+          "source": "packages/mcp/src/lib/experimental-tools.ts",
+          "description_chars": 812,
+          "schema_chars": 798,
+          "schema_tokens": 242,
+          "startup_chars": 1632,
+          "startup_tokens": 433
+        }
+      ],
+      "input_schema_chars": 8813,
+      "input_schema_tokens": 2503,
+      "repo_full_name": "upstash/context7",
+      "evidence_url": "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/index.ts",
+      "verified_source_facts": {
+        "license_scope": "MIT (package manifest and package LICENSE)",
+        "base_tools": [
+          "query-docs",
+          "resolve-library-id"
+        ],
+        "experimental_tools": [
+          "find-symbol",
+          "get-upgrade-guide",
+          "glob-code",
+          "grep-code",
+          "read-code",
+          "submit-docs-feedback"
+        ],
+        "base_startup_chars": 5184,
+        "base_startup_tokens": 1167,
+        "experimental_gating": "Stdio opens all six with --experimental or CONTEXT7_EXPERIMENTAL=1, otherwise credential-backed dashboard selection can enable some. The HTTP transport supports an experimental query flag on its MCP URL.",
+        "remote_api_base": "https://context7.com/api",
+        "hosted_mcp_url": "https://mcp.context7.com/mcp",
+        "base_api_paths": [
+          "/v2/libs/search",
+          "/v2/context"
+        ],
+        "api_key": "Optional for base stdio calls via --api-key or CONTEXT7_API_KEY. Upstream recommends a key for higher rate limits. Queries leave the local machine.",
+        "default_transport": "stdio",
+        "optional_http_port": 3000,
+        "evidence_urls": [
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/package.json",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/LICENSE",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/tool-names.ts",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/experimental-tools.ts",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/code-tools.ts",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/api.ts",
+          "https://github.com/upstash/context7/blob/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/packages/mcp/src/lib/constants.ts"
+        ]
+      },
+      "network_dependency": "remote_api",
+      "default_listen_ports": []
+    },
+    {
+      "tool_id": "mcp-filesystem",
+      "mode": "mcp",
+      "scope": "src/filesystem",
+      "pinned_commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "src/filesystem/package.json",
+      "package_name": "@modelcontextprotocol/server-filesystem",
+      "version": "2.4.2",
+      "license": "SEE LICENSE IN LICENSE",
+      "runtime_dependency_count": 5,
+      "metrics": {
+        "startup_tokens": 2651,
+        "startup_chars": 11483,
+        "body_tokens": null,
+        "skill_or_tool_count": 16,
+        "max_item_chars": 916,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "json-schema.org"
+      ],
+      "items": [
+        {
+          "name": "append_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 316,
+          "schema_chars": 334,
+          "schema_tokens": 90,
+          "startup_chars": 663,
+          "startup_tokens": 160
+        },
+        {
+          "name": "copy_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 318,
+          "schema_chars": 247,
+          "schema_tokens": 67,
+          "startup_chars": 576,
+          "startup_tokens": 128
+        },
+        {
+          "name": "create_directory",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 310,
+          "schema_chars": 211,
+          "schema_tokens": 51,
+          "startup_chars": 539,
+          "startup_tokens": 105
+        },
+        {
+          "name": "directory_tree",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 474,
+          "schema_chars": 838,
+          "schema_tokens": 208,
+          "startup_chars": 1328,
+          "startup_tokens": 307
+        },
+        {
+          "name": "edit_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 693,
+          "schema_chars": 916,
+          "schema_tokens": 239,
+          "startup_chars": 1620,
+          "startup_tokens": 392
+        },
+        {
+          "name": "get_file_info",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 312,
+          "schema_chars": 148,
+          "schema_tokens": 39,
+          "startup_chars": 475,
+          "startup_tokens": 93
+        },
+        {
+          "name": "list_allowed_directories",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 248,
+          "schema_chars": 22,
+          "schema_tokens": 8,
+          "startup_chars": 296,
+          "startup_tokens": 54
+        },
+        {
+          "name": "list_directory",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 344,
+          "schema_chars": 140,
+          "schema_tokens": 37,
+          "startup_chars": 500,
+          "startup_tokens": 111
+        },
+        {
+          "name": "list_directory_with_sizes",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 364,
+          "schema_chars": 284,
+          "schema_tokens": 81,
+          "startup_chars": 675,
+          "startup_tokens": 164
+        },
+        {
+          "name": "move_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 325,
+          "schema_chars": 244,
+          "schema_tokens": 64,
+          "startup_chars": 580,
+          "startup_tokens": 123
+        },
+        {
+          "name": "read_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 85,
+          "schema_chars": 408,
+          "schema_tokens": 121,
+          "startup_chars": 504,
+          "startup_tokens": 143
+        },
+        {
+          "name": "read_media_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 234,
+          "schema_chars": 167,
+          "schema_tokens": 47,
+          "startup_chars": 418,
+          "startup_tokens": 97
+        },
+        {
+          "name": "read_multiple_files",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 324,
+          "schema_chars": 282,
+          "schema_tokens": 73,
+          "startup_chars": 627,
+          "startup_tokens": 136
+        },
+        {
+          "name": "read_text_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 457,
+          "schema_chars": 408,
+          "schema_tokens": 121,
+          "startup_chars": 881,
+          "startup_tokens": 222
+        },
+        {
+          "name": "search_files",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 473,
+          "schema_chars": 774,
+          "schema_tokens": 192,
+          "startup_chars": 1261,
+          "startup_tokens": 297
+        },
+        {
+          "name": "write_file",
+          "source": "src/filesystem/server.ts",
+          "description_chars": 228,
+          "schema_chars": 300,
+          "schema_tokens": 77,
+          "startup_chars": 540,
+          "startup_tokens": 119
+        }
+      ],
+      "input_schema_chars": 5723,
+      "input_schema_tokens": 1515,
+      "repo_full_name": "modelcontextprotocol/servers",
+      "evidence_url": "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/server.ts",
+      "verified_source_facts": {
+        "license_scope": "LICENSE documents a transition from MIT to Apache-2.0, with earlier MIT contributions preserved where permission to relicense has not been granted. Documentation outside specifications is CC-BY-4.0.",
+        "read_only_tool_count": 10,
+        "default_transport": "stdio",
+        "optional_http_listener": "127.0.0.1:3001/mcp",
+        "path_boundary": "Canonical path checks enforce allowed directories. The pinned README describes symlink handling and Windows-specific filesystem limitations. OS permissions provide an additional boundary.",
+        "evidence_urls": [
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/package.json",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/LICENSE",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/README.md",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/path-validation.ts",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/filesystem/http.ts"
+        ]
+      },
+      "network_dependency": "none",
+      "default_listen_ports": []
+    },
+    {
+      "tool_id": "mcp-memory",
+      "mode": "mcp",
+      "scope": "src/memory",
+      "pinned_commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "src/memory/package.json",
+      "package_name": "@modelcontextprotocol/server-memory",
+      "version": "2.2.3",
+      "license": "SEE LICENSE IN LICENSE",
+      "runtime_dependency_count": 3,
+      "metrics": {
+        "startup_tokens": 1624,
+        "startup_chars": 7036,
+        "body_tokens": null,
+        "skill_or_tool_count": 9,
+        "max_item_chars": 951,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [],
+      "items": [
+        {
+          "name": "add_observations",
+          "source": "src/memory/index.ts",
+          "description_chars": 64,
+          "schema_chars": 410,
+          "schema_tokens": 105,
+          "startup_chars": 492,
+          "startup_tokens": 120
+        },
+        {
+          "name": "create_entities",
+          "source": "src/memory/index.ts",
+          "description_chars": 296,
+          "schema_chars": 429,
+          "schema_tokens": 113,
+          "startup_chars": 742,
+          "startup_tokens": 174
+        },
+        {
+          "name": "create_relations",
+          "source": "src/memory/index.ts",
+          "description_chars": 259,
+          "schema_chars": 481,
+          "schema_tokens": 122,
+          "startup_chars": 758,
+          "startup_tokens": 175
+        },
+        {
+          "name": "delete_entities",
+          "source": "src/memory/index.ts",
+          "description_chars": 328,
+          "schema_chars": 115,
+          "schema_tokens": 34,
+          "startup_chars": 460,
+          "startup_tokens": 101
+        },
+        {
+          "name": "delete_observations",
+          "source": "src/memory/index.ts",
+          "description_chars": 65,
+          "schema_chars": 360,
+          "schema_tokens": 94,
+          "startup_chars": 446,
+          "startup_tokens": 108
+        },
+        {
+          "name": "delete_relations",
+          "source": "src/memory/index.ts",
+          "description_chars": 378,
+          "schema_chars": 396,
+          "schema_tokens": 105,
+          "startup_chars": 792,
+          "startup_tokens": 186
+        },
+        {
+          "name": "open_nodes",
+          "source": "src/memory/index.ts",
+          "description_chars": 373,
+          "schema_chars": 565,
+          "schema_tokens": 138,
+          "startup_chars": 950,
+          "startup_tokens": 217
+        },
+        {
+          "name": "read_graph",
+          "source": "src/memory/index.ts",
+          "description_chars": 266,
+          "schema_chars": 764,
+          "schema_tokens": 183,
+          "startup_chars": 1042,
+          "startup_tokens": 237
+        },
+        {
+          "name": "search_nodes",
+          "source": "src/memory/index.ts",
+          "description_chars": 389,
+          "schema_chars": 951,
+          "schema_tokens": 225,
+          "startup_chars": 1354,
+          "startup_tokens": 306
+        }
+      ],
+      "input_schema_chars": 4471,
+      "input_schema_tokens": 1119,
+      "repo_full_name": "modelcontextprotocol/servers",
+      "evidence_url": "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/index.ts",
+      "verified_source_facts": {
+        "license_scope": "LICENSE documents a transition from MIT to Apache-2.0, with earlier MIT contributions preserved where permission to relicense has not been granted. Documentation outside specifications is CC-BY-4.0.",
+        "persistence_format": "JSONL",
+        "default_storage": "memory.jsonl next to the server module",
+        "env_controls": [
+          "MEMORY_FILE_PATH"
+        ],
+        "default_transport": "stdio",
+        "optional_http_listener": "127.0.0.1:3001/mcp",
+        "path_boundary": "Absolute overrides are used directly, a leading tilde is expanded, and relative overrides resolve against the server directory. With no override the code can migrate a legacy memory.json on startup.",
+        "evidence_urls": [
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/package.json",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/LICENSE",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/README.md",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/memory/http.ts"
+        ]
+      },
+      "network_dependency": "none",
+      "default_listen_ports": []
+    },
+    {
+      "tool_id": "mcp-sequential-thinking",
+      "mode": "mcp",
+      "scope": "src/sequentialthinking",
+      "pinned_commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "src/sequentialthinking/package.json",
+      "package_name": "@modelcontextprotocol/server-sequential-thinking",
+      "version": "2.2.1",
+      "license": "SEE LICENSE IN LICENSE",
+      "runtime_dependency_count": 4,
+      "metrics": {
+        "startup_tokens": 606,
+        "startup_chars": 2435,
+        "body_tokens": null,
+        "skill_or_tool_count": 1,
+        "max_item_chars": 1406,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [],
+      "items": [
+        {
+          "name": "sequentialthinking",
+          "source": "src/sequentialthinking/index.ts",
+          "description_chars": 1009,
+          "schema_chars": 1406,
+          "schema_tokens": 404,
+          "startup_chars": 2435,
+          "startup_tokens": 606
+        }
+      ],
+      "input_schema_chars": 1406,
+      "input_schema_tokens": 404,
+      "repo_full_name": "modelcontextprotocol/servers",
+      "evidence_url": "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/index.ts",
+      "verified_source_facts": {
+        "license_scope": "LICENSE documents a transition from MIT to Apache-2.0, with earlier MIT contributions preserved where permission to relicense has not been granted. Documentation outside specifications is CC-BY-4.0.",
+        "env_controls": [
+          "DISABLE_THOUGHT_LOGGING"
+        ],
+        "history_storage": "In memory",
+        "default_transport": "stdio",
+        "optional_http_listener": "127.0.0.1:3001/mcp",
+        "evidence_urls": [
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/package.json",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/LICENSE",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/lib.ts",
+          "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/sequentialthinking/http.ts"
+        ]
+      },
+      "network_dependency": "none",
+      "default_listen_ports": []
+    },
+    {
+      "tool_id": "claude-code-router",
+      "mode": "cli",
+      "scope": "packages/cli",
+      "pinned_commit": "6b6ca0cbc47398fb95d55cf01cc5734d45da1130",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "packages/cli/package.json",
+      "package_name": "@musistudio/claude-code-router",
+      "version": "3.1.6",
+      "license": "MIT",
+      "runtime_dependency_count": 5,
+      "metrics": {
+        "startup_tokens": null,
+        "startup_chars": null,
+        "body_tokens": null,
+        "skill_or_tool_count": null,
+        "max_item_chars": null,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "config_path_references": [
+        "~/.claude.json",
+        "~/.claude/.claude.json",
+        "~/.claude/.credentials.json",
+        "~/.claude/settings.json",
+        "~/.codex/config.toml",
+        "~/.workbuddy/config.toml",
+        "~/.zcode/cli/config.json",
+        "~/.zcode/config.toml"
+      ],
+      "joined_config_declarations": [
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "electronBotGatewaySdkPackageOutput",
+          "base_symbol": "electronBotGatewaySdkRootDir",
+          "filename": "package.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "modelCatalogInput",
+          "base_symbol": "coreRoot",
+          "filename": "models.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "cliModelCatalogOutput",
+          "base_symbol": "cliDistDir",
+          "filename": "models.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "coreModelCatalogOutput",
+          "base_symbol": "coreDistDir",
+          "filename": "models.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "electronModelCatalogOutput",
+          "base_symbol": "electronDistDir",
+          "filename": "models.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "manifestFile",
+          "base_symbol": "packageRoot",
+          "filename": "package.json"
+        },
+        {
+          "source": "build/esbuild.config.mjs",
+          "name": "manifestFile",
+          "base_symbol": "candidate",
+          "filename": "package.json"
+        },
+        {
+          "source": "packages/core/src/agents/claude-app/gateway-service.ts",
+          "name": "CLAUDE_APP_GATEWAY_BACKUP_FILE",
+          "base_symbol": "CONFIGDIR",
+          "filename": "claude-app-gateway-backup.json"
+        },
+        {
+          "source": "packages/core/src/agents/claude-code/config-home.ts",
+          "name": "legacyFile",
+          "base_symbol": "settingsDir",
+          "filename": ".config.json"
+        },
+        {
+          "source": "packages/core/src/agents/codex/app-launch.ts",
+          "name": "file",
+          "base_symbol": "workbuddyConfigDir",
+          "filename": "models.json"
+        },
+        {
+          "source": "packages/core/src/agents/codex/app-launch.ts",
+          "name": "authFile",
+          "base_symbol": "codexHome",
+          "filename": "auth.json"
+        },
+        {
+          "source": "packages/core/src/agents/codex/legacy-auth.ts",
+          "name": "file",
+          "base_symbol": "codexHome",
+          "filename": "auth.json"
+        },
+        {
+          "source": "packages/core/src/agents/opencode/profile-config.ts",
+          "name": "json",
+          "base_symbol": "root",
+          "filename": "opencode.json"
+        },
+        {
+          "source": "packages/core/src/agents/pi/profile-config.ts",
+          "name": "file",
+          "base_symbol": "profileHome",
+          "filename": "models.json"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "LEGACY_CONFIG_FILE",
+          "base_symbol": "LEGACY_CONFIGDIR",
+          "filename": "config.json"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "LEGACY_WINDOWS_CONFIG_FILE",
+          "base_symbol": "LEGACY_WINDOWS_CONFIGDIR",
+          "filename": "config.json"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "LEGACY_ACTIVE_CONFIG_FILE",
+          "base_symbol": "CONFIGDIR",
+          "filename": "config.json"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "APP_CONFIG_DB_FILE",
+          "base_symbol": "CONFIGDIR",
+          "filename": "config.sqlite"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "LEGACY_API_KEYS_DB_FILE",
+          "base_symbol": "DATADIR",
+          "filename": "api-keys.sqlite"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "REQUEST_LOGS_DB_FILE",
+          "base_symbol": "DATADIR",
+          "filename": "request-logs.sqlite"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "CONTEXT_ARCHIVE_DB_FILE",
+          "base_symbol": "DATADIR",
+          "filename": "context-archive.sqlite"
+        },
+        {
+          "source": "packages/core/src/config/constants.ts",
+          "name": "USAGE_DB_FILE",
+          "base_symbol": "DATADIR",
+          "filename": "usage.sqlite"
+        },
+        {
+          "source": "packages/core/src/plugins/marketplace.ts",
+          "name": "marketplaceManifestCacheFile",
+          "base_symbol": "marketplaceCacheDir",
+          "filename": "plugins.json"
+        },
+        {
+          "source": "packages/core/src/profiles/service.ts",
+          "name": "globalProfileTakeoverFile",
+          "base_symbol": "CONFIGDIR",
+          "filename": "global-profile-takeover.json"
+        },
+        {
+          "source": "packages/core/src/profiles/service.ts",
+          "name": "claudeModelDiscoveryFingerprintStateFile",
+          "base_symbol": "CONFIGDIR",
+          "filename": "claude-model-discovery-fingerprint.json"
+        },
+        {
+          "source": "packages/core/src/profiles/service.ts",
+          "name": "file",
+          "base_symbol": "profileHome",
+          "filename": "config.toml"
+        },
+        {
+          "source": "packages/core/src/proxy/system-proxy.ts",
+          "name": "systemProxySnapshotFile",
+          "base_symbol": "DATADIR",
+          "filename": "system-proxy-snapshot.json"
+        },
+        {
+          "source": "scripts/update-models-cdn.mjs",
+          "name": "catalogFile",
+          "base_symbol": "projectRoot",
+          "filename": "packages/core/models.json"
+        }
+      ],
+      "port_references": [
+        3456,
+        3458,
+        7890,
+        8000
+      ],
+      "default_port_declarations": [
+        {
+          "source": "packages/core/src/config/default-config.ts",
+          "name": "PORT",
+          "port": 3456
+        },
+        {
+          "source": "packages/core/src/web/management-server.ts",
+          "name": "defaultWebPort",
+          "port": 3458
+        }
+      ],
+      "plugin_manifest_files": [
+        "packages/electron/bundled-plugins/claude-design/plugin.json",
+        "packages/electron/bundled-plugins/claude-ship/plugin.json",
+        "packages/electron/bundled-plugins/new-api-account/plugin.json"
+      ],
+      "repo_full_name": "musistudio/claude-code-router",
+      "evidence_url": "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/cli/README.md",
+      "verified_source_facts": {
+        "license_scope": "MIT (published CLI package manifest and LICENSE)",
+        "direct_runtime_dependencies": [
+          "@the-next-ai/ai-gateway",
+          "@the-next-ai/bot-gateway-sdk",
+          "better-sqlite3",
+          "node-forge",
+          "undici"
+        ],
+        "cli_node_requires": ">=22",
+        "default_gateways": {
+          "gateway": "127.0.0.1:3456",
+          "management": "127.0.0.1:3458"
+        },
+        "storage": "config.sqlite is current. Legacy config.json under prior and current config directories is an import source. The CLI also generates gateway.config.json and writes separate service/profile state when run.",
+        "hook_registration": "No hooks.json or Claude Code plugin manifest was found for the pinned CLI package. Bundled desktop plug-in manifests are distinct and are listed as source references.",
+        "evidence_urls": [
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/cli/package.json",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/cli/LICENSE",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/core/src/runtime/app-paths.ts",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/core/src/config/constants.ts",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/core/src/config/default-config.ts",
+          "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/packages/core/src/web/management-server.ts"
+        ]
+      },
+      "network_dependency": "local_proxy",
+      "default_listen_ports": [
+        3456,
+        3458
+      ]
+    },
+    {
+      "tool_id": "playwright-mcp",
+      "mode": "mcp",
+      "scope": "packages/playwright-core/src/tools/backend",
+      "pinned_commit": "1c3292069e5e04b6f206734eaa64464c6fc10cea",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "@playwright/mcp",
+      "version": "0.0.86",
+      "license": "Apache-2.0",
+      "runtime_dependency_count": 2,
+      "metrics": {
+        "startup_tokens": 7138,
+        "startup_chars": 28801,
+        "body_tokens": null,
+        "skill_or_tool_count": 72,
+        "max_item_chars": 1315,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "example.com",
+        "localhost",
+        "www.apache.org"
+      ],
+      "items": [
+        {
+          "name": "browser_close",
+          "source": "packages/playwright-core/src/tools/backend/common.ts",
+          "description_chars": 36,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 69,
+          "startup_tokens": 18
+        },
+        {
+          "name": "browser_resize",
+          "source": "packages/playwright-core/src/tools/backend/common.ts",
+          "description_chars": 25,
+          "schema_chars": 160,
+          "schema_tokens": 45,
+          "startup_chars": 201,
+          "startup_tokens": 53
+        },
+        {
+          "name": "browser_get_config",
+          "source": "packages/playwright-core/src/tools/backend/config.ts",
+          "description_chars": 95,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 133,
+          "startup_tokens": 27
+        },
+        {
+          "name": "browser_console_messages",
+          "source": "packages/playwright-core/src/tools/backend/console.ts",
+          "description_chars": 28,
+          "schema_chars": 626,
+          "schema_tokens": 153,
+          "startup_chars": 680,
+          "startup_tokens": 162
+        },
+        {
+          "name": "browser_cookie_clear",
+          "source": "packages/playwright-core/src/tools/backend/cookies.ts",
+          "description_chars": 17,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 57,
+          "startup_tokens": 15
+        },
+        {
+          "name": "browser_cookie_delete",
+          "source": "packages/playwright-core/src/tools/backend/cookies.ts",
+          "description_chars": 65,
+          "schema_chars": 269,
+          "schema_tokens": 75,
+          "startup_chars": 357,
+          "startup_tokens": 93
+        },
+        {
+          "name": "browser_cookie_get",
+          "source": "packages/playwright-core/src/tools/backend/cookies.ts",
+          "description_chars": 29,
+          "schema_chars": 78,
+          "schema_tokens": 25,
+          "startup_chars": 127,
+          "startup_tokens": 36
+        },
+        {
+          "name": "browser_cookie_list",
+          "source": "packages/playwright-core/src/tools/backend/cookies.ts",
+          "description_chars": 53,
+          "schema_chars": 180,
+          "schema_tokens": 51,
+          "startup_chars": 254,
+          "startup_tokens": 66
+        },
+        {
+          "name": "browser_cookie_set",
+          "source": "packages/playwright-core/src/tools/backend/cookies.ts",
+          "description_chars": 84,
+          "schema_chars": 656,
+          "schema_tokens": 187,
+          "startup_chars": 760,
+          "startup_tokens": 212
+        },
+        {
+          "name": "browser_annotate",
+          "source": "packages/playwright-core/src/tools/backend/devtools.ts",
+          "description_chars": 190,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 226,
+          "startup_tokens": 47
+        },
+        {
+          "name": "browser_hide_highlight",
+          "source": "packages/playwright-core/src/tools/backend/devtools.ts",
+          "description_chars": 60,
+          "schema_chars": 487,
+          "schema_tokens": 106,
+          "startup_chars": 571,
+          "startup_tokens": 120
+        },
+        {
+          "name": "browser_highlight",
+          "source": "packages/playwright-core/src/tools/backend/devtools.ts",
+          "description_chars": 67,
+          "schema_chars": 425,
+          "schema_tokens": 103,
+          "startup_chars": 511,
+          "startup_tokens": 118
+        },
+        {
+          "name": "browser_resume",
+          "source": "packages/playwright-core/src/tools/backend/devtools.ts",
+          "description_chars": 130,
+          "schema_chars": 302,
+          "schema_tokens": 81,
+          "startup_chars": 448,
+          "startup_tokens": 109
+        },
+        {
+          "name": "browser_handle_dialog",
+          "source": "packages/playwright-core/src/tools/backend/dialogs.ts",
+          "description_chars": 15,
+          "schema_chars": 205,
+          "schema_tokens": 56,
+          "startup_chars": 243,
+          "startup_tokens": 64
+        },
+        {
+          "name": "browser_emulate_media",
+          "source": "packages/playwright-core/src/tools/backend/emulation.ts",
+          "description_chars": 164,
+          "schema_chars": 740,
+          "schema_tokens": 211,
+          "startup_chars": 927,
+          "startup_tokens": 248
+        },
+        {
+          "name": "browser_evaluate",
+          "source": "packages/playwright-core/src/tools/backend/evaluate.ts",
+          "description_chars": 49,
+          "schema_chars": 664,
+          "schema_tokens": 156,
+          "startup_chars": 731,
+          "startup_tokens": 168
+        },
+        {
+          "name": "browser_drop",
+          "source": "packages/playwright-core/src/tools/backend/files.ts",
+          "description_chars": 135,
+          "schema_chars": 613,
+          "schema_tokens": 161,
+          "startup_chars": 762,
+          "startup_tokens": 198
+        },
+        {
+          "name": "browser_file_upload",
+          "source": "packages/playwright-core/src/tools/backend/files.ts",
+          "description_chars": 28,
+          "schema_chars": 209,
+          "schema_tokens": 54,
+          "startup_chars": 258,
+          "startup_tokens": 64
+        },
+        {
+          "name": "browser_find",
+          "source": "packages/playwright-core/src/tools/backend/find.ts",
+          "description_chars": 340,
+          "schema_chars": 884,
+          "schema_tokens": 209,
+          "startup_chars": 1238,
+          "startup_tokens": 275
+        },
+        {
+          "name": "browser_fill_form",
+          "source": "packages/playwright-core/src/tools/backend/form.ts",
+          "description_chars": 25,
+          "schema_chars": 753,
+          "schema_tokens": 203,
+          "startup_chars": 797,
+          "startup_tokens": 212
+        },
+        {
+          "name": "browser_press_key",
+          "source": "packages/playwright-core/src/tools/backend/keyboard.ts",
+          "description_chars": 27,
+          "schema_chars": 138,
+          "schema_tokens": 43,
+          "startup_chars": 184,
+          "startup_tokens": 54
+        },
+        {
+          "name": "browser_type",
+          "source": "packages/playwright-core/src/tools/backend/keyboard.ts",
+          "description_chars": 31,
+          "schema_chars": 678,
+          "schema_tokens": 162,
+          "startup_chars": 723,
+          "startup_tokens": 171
+        },
+        {
+          "name": "browser_mouse_click_xy",
+          "source": "packages/playwright-core/src/tools/backend/mouse.ts",
+          "description_chars": 38,
+          "schema_chars": 469,
+          "schema_tokens": 138,
+          "startup_chars": 531,
+          "startup_tokens": 151
+        },
+        {
+          "name": "browser_mouse_down",
+          "source": "packages/playwright-core/src/tools/backend/mouse.ts",
+          "description_chars": 16,
+          "schema_chars": 140,
+          "schema_tokens": 45,
+          "startup_chars": 176,
+          "startup_tokens": 53
+        },
+        {
+          "name": "browser_mouse_drag_xy",
+          "source": "packages/playwright-core/src/tools/backend/mouse.ts",
+          "description_chars": 42,
+          "schema_chars": 258,
+          "schema_tokens": 77,
+          "startup_chars": 323,
+          "startup_tokens": 91
+        },
+        {
+          "name": "browser_mouse_move_xy",
+          "source": "packages/playwright-core/src/tools/backend/mouse.ts",
+          "description_chars": 30,
+          "schema_chars": 120,
+          "schema_tokens": 39,
+          "startup_chars": 173,
+          "startup_tokens": 51
+        },
+        {
+          "name": "browser_mouse_up",
+          "source": "packages/playwright-core/src/tools/backend/mouse.ts",
+          "description_chars": 14,
+          "schema_chars": 140,
+          "schema_tokens": 45,
+          "startup_chars": 172,
+          "startup_tokens": 53
+        },
+        {
+          "name": "browser_mouse_wheel",
+          "source": "packages/playwright-core/src/tools/backend/mouse.ts",
+          "description_chars": 18,
+          "schema_chars": 152,
+          "schema_tokens": 51,
+          "startup_chars": 191,
+          "startup_tokens": 59
+        },
+        {
+          "name": "browser_navigate",
+          "source": "packages/playwright-core/src/tools/backend/navigate.ts",
+          "description_chars": 17,
+          "schema_chars": 81,
+          "schema_tokens": 26,
+          "startup_chars": 116,
+          "startup_tokens": 35
+        },
+        {
+          "name": "browser_navigate_back",
+          "source": "packages/playwright-core/src/tools/backend/navigate.ts",
+          "description_chars": 43,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 84,
+          "startup_tokens": 22
+        },
+        {
+          "name": "browser_network_request",
+          "source": "packages/playwright-core/src/tools/backend/network.ts",
+          "description_chars": 149,
+          "schema_chars": 486,
+          "schema_tokens": 124,
+          "startup_chars": 660,
+          "startup_tokens": 161
+        },
+        {
+          "name": "browser_network_requests",
+          "source": "packages/playwright-core/src/tools/backend/network.ts",
+          "description_chars": 132,
+          "schema_chars": 790,
+          "schema_tokens": 190,
+          "startup_chars": 948,
+          "startup_tokens": 218
+        },
+        {
+          "name": "browser_network_state_set",
+          "source": "packages/playwright-core/src/tools/backend/network.ts",
+          "description_chars": 98,
+          "schema_chars": 167,
+          "schema_tokens": 47,
+          "startup_chars": 292,
+          "startup_tokens": 71
+        },
+        {
+          "name": "browser_pdf_save",
+          "source": "packages/playwright-core/src/tools/backend/pdf.ts",
+          "description_chars": 16,
+          "schema_chars": 279,
+          "schema_tokens": 69,
+          "startup_chars": 313,
+          "startup_tokens": 78
+        },
+        {
+          "name": "browser_start_recording",
+          "source": "packages/playwright-core/src/tools/backend/recorder.ts",
+          "description_chars": 235,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 278,
+          "startup_tokens": 57
+        },
+        {
+          "name": "browser_stop_recording",
+          "source": "packages/playwright-core/src/tools/backend/recorder.ts",
+          "description_chars": 107,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 149,
+          "startup_tokens": 31
+        },
+        {
+          "name": "browser_route",
+          "source": "packages/playwright-core/src/tools/backend/route.ts",
+          "description_chars": 62,
+          "schema_chars": 676,
+          "schema_tokens": 190,
+          "startup_chars": 753,
+          "startup_tokens": 206
+        },
+        {
+          "name": "browser_route_list",
+          "source": "packages/playwright-core/src/tools/backend/route.ts",
+          "description_chars": 30,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 68,
+          "startup_tokens": 17
+        },
+        {
+          "name": "browser_unroute",
+          "source": "packages/playwright-core/src/tools/backend/route.ts",
+          "description_chars": 80,
+          "schema_chars": 128,
+          "schema_tokens": 36,
+          "startup_chars": 225,
+          "startup_tokens": 55
+        },
+        {
+          "name": "browser_run_code_unsafe",
+          "source": "packages/playwright-core/src/tools/backend/runCode.ts",
+          "description_chars": 124,
+          "schema_chars": 594,
+          "schema_tokens": 140,
+          "startup_chars": 743,
+          "startup_tokens": 171
+        },
+        {
+          "name": "browser_take_screenshot",
+          "source": "packages/playwright-core/src/tools/backend/screenshot.ts",
+          "description_chars": 240,
+          "schema_chars": 1315,
+          "schema_tokens": 310,
+          "startup_chars": 1580,
+          "startup_tokens": 355
+        },
+        {
+          "name": "browser_click",
+          "source": "packages/playwright-core/src/tools/backend/snapshot.ts",
+          "description_chars": 27,
+          "schema_chars": 707,
+          "schema_tokens": 188,
+          "startup_chars": 749,
+          "startup_tokens": 198
+        },
+        {
+          "name": "browser_drag",
+          "source": "packages/playwright-core/src/tools/backend/snapshot.ts",
+          "description_chars": 42,
+          "schema_chars": 486,
+          "schema_tokens": 107,
+          "startup_chars": 542,
+          "startup_tokens": 118
+        },
+        {
+          "name": "browser_generate_locator",
+          "source": "packages/playwright-core/src/tools/backend/snapshot.ts",
+          "description_chars": 54,
+          "schema_chars": 263,
+          "schema_tokens": 59,
+          "startup_chars": 343,
+          "startup_tokens": 74
+        },
+        {
+          "name": "browser_hover",
+          "source": "packages/playwright-core/src/tools/backend/snapshot.ts",
+          "description_chars": 26,
+          "schema_chars": 263,
+          "schema_tokens": 59,
+          "startup_chars": 304,
+          "startup_tokens": 68
+        },
+        {
+          "name": "browser_select_option",
+          "source": "packages/playwright-core/src/tools/backend/snapshot.ts",
+          "description_chars": 30,
+          "schema_chars": 467,
+          "schema_tokens": 109,
+          "startup_chars": 520,
+          "startup_tokens": 120
+        },
+        {
+          "name": "browser_snapshot",
+          "source": "packages/playwright-core/src/tools/backend/snapshot.ts",
+          "description_chars": 82,
+          "schema_chars": 598,
+          "schema_tokens": 139,
+          "startup_chars": 698,
+          "startup_tokens": 156
+        },
+        {
+          "name": "browser_set_storage_state",
+          "source": "packages/playwright-core/src/tools/backend/storage.ts",
+          "description_chars": 124,
+          "schema_chars": 172,
+          "schema_tokens": 40,
+          "startup_chars": 323,
+          "startup_tokens": 68
+        },
+        {
+          "name": "browser_storage_state",
+          "source": "packages/playwright-core/src/tools/backend/storage.ts",
+          "description_chars": 69,
+          "schema_chars": 287,
+          "schema_tokens": 66,
+          "startup_chars": 379,
+          "startup_tokens": 86
+        },
+        {
+          "name": "browser_tabs",
+          "source": "packages/playwright-core/src/tools/backend/tabs.ts",
+          "description_chars": 45,
+          "schema_chars": 679,
+          "schema_tokens": 175,
+          "startup_chars": 738,
+          "startup_tokens": 190
+        },
+        {
+          "name": "browser_start_tracing",
+          "source": "packages/playwright-core/src/tools/backend/tracing.ts",
+          "description_chars": 21,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 62,
+          "startup_tokens": 16
+        },
+        {
+          "name": "browser_stop_tracing",
+          "source": "packages/playwright-core/src/tools/backend/tracing.ts",
+          "description_chars": 20,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 60,
+          "startup_tokens": 16
+        },
+        {
+          "name": "browser_verify_element_visible",
+          "source": "packages/playwright-core/src/tools/backend/verify.ts",
+          "description_chars": 37,
+          "schema_chars": 306,
+          "schema_tokens": 87,
+          "startup_chars": 375,
+          "startup_tokens": 100
+        },
+        {
+          "name": "browser_verify_list_visible",
+          "source": "packages/playwright-core/src/tools/backend/verify.ts",
+          "description_chars": 34,
+          "schema_chars": 264,
+          "schema_tokens": 70,
+          "startup_chars": 327,
+          "startup_tokens": 83
+        },
+        {
+          "name": "browser_verify_text_visible",
+          "source": "packages/playwright-core/src/tools/backend/verify.ts",
+          "description_chars": 84,
+          "schema_chars": 185,
+          "schema_tokens": 57,
+          "startup_chars": 298,
+          "startup_tokens": 80
+        },
+        {
+          "name": "browser_verify_value",
+          "source": "packages/playwright-core/src/tools/backend/verify.ts",
+          "description_chars": 20,
+          "schema_chars": 410,
+          "schema_tokens": 116,
+          "startup_chars": 452,
+          "startup_tokens": 124
+        },
+        {
+          "name": "browser_start_video",
+          "source": "packages/playwright-core/src/tools/backend/video.ts",
+          "description_chars": 21,
+          "schema_chars": 741,
+          "schema_tokens": 193,
+          "startup_chars": 783,
+          "startup_tokens": 201
+        },
+        {
+          "name": "browser_stop_video",
+          "source": "packages/playwright-core/src/tools/backend/video.ts",
+          "description_chars": 20,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 58,
+          "startup_tokens": 15
+        },
+        {
+          "name": "browser_video_chapter",
+          "source": "packages/playwright-core/src/tools/backend/video.ts",
+          "description_chars": 100,
+          "schema_chars": 267,
+          "schema_tokens": 69,
+          "startup_chars": 390,
+          "startup_tokens": 93
+        },
+        {
+          "name": "browser_video_hide_actions",
+          "source": "packages/playwright-core/src/tools/backend/video.ts",
+          "description_chars": 46,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 92,
+          "startup_tokens": 21
+        },
+        {
+          "name": "browser_video_show_actions",
+          "source": "packages/playwright-core/src/tools/backend/video.ts",
+          "description_chars": 209,
+          "schema_chars": 1305,
+          "schema_tokens": 342,
+          "startup_chars": 1542,
+          "startup_tokens": 388
+        },
+        {
+          "name": "browser_wait_for",
+          "source": "packages/playwright-core/src/tools/backend/wait.ts",
+          "description_chars": 141,
+          "schema_chars": 405,
+          "schema_tokens": 110,
+          "startup_chars": 564,
+          "startup_tokens": 146
+        },
+        {
+          "name": "browser_localstorage_clear",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 22,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 68,
+          "startup_tokens": 16
+        },
+        {
+          "name": "browser_localstorage_delete",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 26,
+          "schema_chars": 72,
+          "schema_tokens": 24,
+          "startup_chars": 127,
+          "startup_tokens": 34
+        },
+        {
+          "name": "browser_localstorage_get",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 30,
+          "schema_chars": 69,
+          "schema_tokens": 24,
+          "startup_chars": 125,
+          "startup_tokens": 36
+        },
+        {
+          "name": "browser_localstorage_list",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 37,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 82,
+          "startup_tokens": 19
+        },
+        {
+          "name": "browser_localstorage_set",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 23,
+          "schema_chars": 124,
+          "schema_tokens": 41,
+          "startup_chars": 173,
+          "startup_tokens": 51
+        },
+        {
+          "name": "browser_sessionstorage_clear",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 24,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 72,
+          "startup_tokens": 16
+        },
+        {
+          "name": "browser_sessionstorage_delete",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 28,
+          "schema_chars": 72,
+          "schema_tokens": 24,
+          "startup_chars": 131,
+          "startup_tokens": 34
+        },
+        {
+          "name": "browser_sessionstorage_get",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 32,
+          "schema_chars": 69,
+          "schema_tokens": 24,
+          "startup_chars": 129,
+          "startup_tokens": 36
+        },
+        {
+          "name": "browser_sessionstorage_list",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 39,
+          "schema_chars": 18,
+          "schema_tokens": 7,
+          "startup_chars": 86,
+          "startup_tokens": 19
+        },
+        {
+          "name": "browser_sessionstorage_set",
+          "source": "packages/playwright-core/src/tools/backend/webstorage.ts",
+          "description_chars": 25,
+          "schema_chars": 124,
+          "schema_tokens": 41,
+          "startup_chars": 177,
+          "startup_tokens": 51
+        }
+      ],
+      "input_schema_chars": 22485,
+      "input_schema_tokens": 5884,
+      "repo_full_name": "microsoft/playwright-mcp",
+      "implementation_manifest": "packages/playwright-core/package.json",
+      "default_listen_ports": [],
+      "network_dependency": "optional_remote",
+      "evidence_url": "https://github.com/microsoft/playwright-mcp/blob/1c3292069e5e04b6f206734eaa64464c6fc10cea/package-lock.json",
+      "evidence_http_status": 200,
+      "repro_url": "https://github.com/Nnn0324-max/fossradar-lab/tree/main/benchmarks/toolchain-probe",
+      "scope_details": {
+        "implementation_repo": "microsoft/playwright",
+        "implementation_pinned_commit": "8124fc39233c4c349b9dbebd4abc4103738eae81",
+        "implementation_manifest_version": "1.66.0-next",
+        "implementation_package_version": "1.66.0-alpha-2026-11-18",
+        "implementation_evidence_url": "https://github.com/microsoft/playwright/blob/8124fc39233c4c349b9dbebd4abc4103738eae81/packages/playwright-core/src/tools/backend/tools.ts",
+        "npm_metadata_url": "https://registry.npmjs.org/playwright-core/1.66.0-alpha-2026-11-18",
+        "npm_integrity": "sha512-VQ60tKPjqhf/3tHJGKuQ8Qn6e28Ziorhpmh4DGBZThgQp5geZeyKmuoJF2o/OwQBs5K7LNkhxNbOclBoAicqPg==",
+        "skill_only_excluded": 11,
+        "capability_counts": {
+          "config": 1,
+          "core": 20,
+          "core-input": 2,
+          "core-navigation": 2,
+          "core-tabs": 1,
+          "devtools": 13,
+          "network": 4,
+          "pdf": 1,
+          "storage": 17,
+          "testing": 5,
+          "vision": 6
+        },
+        "default_static_subset": {
+          "count": 25,
+          "startup_chars": 15059,
+          "startup_tokens": 3645
+        },
+        "remote_scope": "Local browser automation, with network use determined by the target and optional remote browser connection."
+      },
+      "key_finding_zh": "静态源码审计覆盖 72 个内置 MCP 工具，其中 25 个属于默认 core 能力。vision、pdf 等能力由 --caps 选择。默认 stdio，传入 --port 后提供 HTTP /mcp 和旧版 SSE。",
+      "key_finding_en": "Static source audit found 72 built-in MCP tools, including 25 in default core capabilities. Flags such as --caps=vision,pdf add optional tools. Defaults to stdio. Setting --port enables HTTP /mcp and legacy SSE."
+    },
+    {
+      "tool_id": "github-mcp-server",
+      "mode": "mcp",
+      "scope": "pkg/github",
+      "pinned_commit": "0f01201313c2858dd127010aa04262747054463c",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "go.mod",
+      "package_name": "github.com/github/github-mcp-server/v2",
+      "version": "vcs-0f01201313c2858dd127010aa04262747054463c",
+      "license": "MIT",
+      "runtime_dependency_count": null,
+      "metrics": {
+        "startup_tokens": 45135,
+        "startup_chars": 175726,
+        "body_tokens": null,
+        "skill_or_tool_count": 151,
+        "max_item_chars": 6730,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [],
+      "items": [
+        {
+          "name": "actions_get",
+          "source": "pkg/github/actions.go",
+          "description_chars": 166,
+          "schema_chars": 3019,
+          "schema_tokens": 753,
+          "startup_chars": 3198,
+          "startup_tokens": 786
+        },
+        {
+          "name": "actions_list",
+          "source": "pkg/github/actions.go",
+          "description_chars": 177,
+          "schema_chars": 4861,
+          "schema_tokens": 1276,
+          "startup_chars": 5052,
+          "startup_tokens": 1313
+        },
+        {
+          "name": "actions_run_trigger",
+          "source": "pkg/github/actions.go",
+          "description_chars": 132,
+          "schema_chars": 3138,
+          "schema_tokens": 794,
+          "startup_chars": 3291,
+          "startup_tokens": 820
+        },
+        {
+          "name": "get_job_logs",
+          "source": "pkg/github/actions.go",
+          "description_chars": 236,
+          "schema_chars": 1020,
+          "schema_tokens": 271,
+          "startup_chars": 1270,
+          "startup_tokens": 327
+        },
+        {
+          "name": "create_automation",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 44,
+          "schema_chars": 106,
+          "schema_tokens": 29,
+          "startup_chars": 169,
+          "startup_tokens": 42
+        },
+        {
+          "name": "delete_automation",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 79,
+          "schema_chars": 440,
+          "schema_tokens": 94,
+          "startup_chars": 538,
+          "startup_tokens": 111
+        },
+        {
+          "name": "get_automation",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 62,
+          "schema_chars": 440,
+          "schema_tokens": 94,
+          "startup_chars": 518,
+          "startup_tokens": 110
+        },
+        {
+          "name": "get_automation_revision",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 54,
+          "schema_chars": 530,
+          "schema_tokens": 115,
+          "startup_chars": 609,
+          "startup_tokens": 131
+        },
+        {
+          "name": "get_automations_configuration_for_repository",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 131,
+          "schema_chars": 344,
+          "schema_tokens": 73,
+          "startup_chars": 521,
+          "startup_tokens": 106
+        },
+        {
+          "name": "list_automation_revisions",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 49,
+          "schema_chars": 599,
+          "schema_tokens": 137,
+          "startup_chars": 675,
+          "startup_tokens": 153
+        },
+        {
+          "name": "list_automations",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 42,
+          "schema_chars": 630,
+          "schema_tokens": 161,
+          "startup_chars": 690,
+          "startup_tokens": 175
+        },
+        {
+          "name": "list_available_automation_tools",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 63,
+          "schema_chars": 344,
+          "schema_tokens": 73,
+          "startup_chars": 440,
+          "startup_tokens": 93
+        },
+        {
+          "name": "list_available_automation_triggers",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 71,
+          "schema_chars": 344,
+          "schema_tokens": 73,
+          "startup_chars": 451,
+          "startup_tokens": 95
+        },
+        {
+          "name": "run_automation",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 59,
+          "schema_chars": 796,
+          "schema_tokens": 190,
+          "startup_chars": 871,
+          "startup_tokens": 207
+        },
+        {
+          "name": "update_automation",
+          "source": "pkg/github/agent_automations.go",
+          "description_chars": 82,
+          "schema_chars": 104,
+          "schema_tokens": 26,
+          "startup_chars": 205,
+          "startup_tokens": 46
+        },
+        {
+          "name": "get_code_quality_finding",
+          "source": "pkg/github/code_quality.go",
+          "description_chars": 70,
+          "schema_chars": 409,
+          "schema_tokens": 117,
+          "startup_chars": 505,
+          "startup_tokens": 136
+        },
+        {
+          "name": "list_code_quality_findings",
+          "source": "pkg/github/code_quality.go",
+          "description_chars": 50,
+          "schema_chars": 684,
+          "schema_tokens": 204,
+          "startup_chars": 762,
+          "startup_tokens": 219
+        },
+        {
+          "name": "get_code_scanning_alert",
+          "source": "pkg/github/code_scanning.go",
+          "description_chars": 69,
+          "schema_chars": 403,
+          "schema_tokens": 117,
+          "startup_chars": 497,
+          "startup_tokens": 136
+        },
+        {
+          "name": "list_code_scanning_alerts",
+          "source": "pkg/github/code_scanning.go",
+          "description_chars": 49,
+          "schema_chars": 922,
+          "schema_tokens": 271,
+          "startup_chars": 998,
+          "startup_tokens": 287
+        },
+        {
+          "name": "get_me",
+          "source": "pkg/github/context_tools.go",
+          "description_chars": 171,
+          "schema_chars": 95,
+          "schema_tokens": 25,
+          "startup_chars": 274,
+          "startup_tokens": 62
+        },
+        {
+          "name": "get_team_members",
+          "source": "pkg/github/context_tools.go",
+          "description_chars": 120,
+          "schema_chars": 474,
+          "schema_tokens": 124,
+          "startup_chars": 612,
+          "startup_tokens": 147
+        },
+        {
+          "name": "get_teams",
+          "source": "pkg/github/context_tools.go",
+          "description_chars": 110,
+          "schema_chars": 373,
+          "schema_tokens": 92,
+          "startup_chars": 494,
+          "startup_tokens": 115
+        },
+        {
+          "name": "assign_copilot_to_issue",
+          "source": "pkg/github/copilot.go",
+          "description_chars": 324,
+          "schema_chars": 804,
+          "schema_tokens": 205,
+          "startup_chars": 1153,
+          "startup_tokens": 289
+        },
+        {
+          "name": "assign_copilot_to_issue_with_intent",
+          "source": "pkg/github/copilot.go",
+          "description_chars": 391,
+          "schema_chars": 1612,
+          "schema_tokens": 411,
+          "startup_chars": 2040,
+          "startup_tokens": 514
+        },
+        {
+          "name": "request_copilot_review",
+          "source": "pkg/github/copilot.go",
+          "description_chars": 150,
+          "schema_chars": 388,
+          "schema_tokens": 113,
+          "startup_chars": 562,
+          "startup_tokens": 147
+        },
+        {
+          "name": "custom_properties_read",
+          "source": "pkg/github/custom_properties.go",
+          "description_chars": 292,
+          "schema_chars": 806,
+          "schema_tokens": 207,
+          "startup_chars": 1122,
+          "startup_tokens": 262
+        },
+        {
+          "name": "custom_properties_write",
+          "source": "pkg/github/custom_properties.go",
+          "description_chars": 459,
+          "schema_chars": 1304,
+          "schema_tokens": 320,
+          "startup_chars": 1788,
+          "startup_tokens": 398
+        },
+        {
+          "name": "get_dependabot_alert",
+          "source": "pkg/github/dependabot.go",
+          "description_chars": 66,
+          "schema_chars": 403,
+          "schema_tokens": 117,
+          "startup_chars": 491,
+          "startup_tokens": 137
+        },
+        {
+          "name": "list_dependabot_alerts",
+          "source": "pkg/github/dependabot.go",
+          "description_chars": 46,
+          "schema_chars": 690,
+          "schema_tokens": 208,
+          "startup_chars": 760,
+          "startup_tokens": 225
+        },
+        {
+          "name": "discussion_comment_write",
+          "source": "pkg/github/discussions.go",
+          "description_chars": 202,
+          "schema_chars": 1511,
+          "schema_tokens": 399,
+          "startup_chars": 1739,
+          "startup_tokens": 440
+        },
+        {
+          "name": "get_discussion",
+          "source": "pkg/github/discussions.go",
+          "description_chars": 31,
+          "schema_chars": 382,
+          "schema_tokens": 108,
+          "startup_chars": 429,
+          "startup_tokens": 119
+        },
+        {
+          "name": "get_discussion_comments",
+          "source": "pkg/github/discussions.go",
+          "description_chars": 30,
+          "schema_chars": 630,
+          "schema_tokens": 166,
+          "startup_chars": 685,
+          "startup_tokens": 177
+        },
+        {
+          "name": "list_discussion_categories",
+          "source": "pkg/github/discussions.go",
+          "description_chars": 84,
+          "schema_chars": 354,
+          "schema_tokens": 92,
+          "startup_chars": 466,
+          "startup_tokens": 112
+        },
+        {
+          "name": "list_discussions",
+          "source": "pkg/github/discussions.go",
+          "description_chars": 50,
+          "schema_chars": 824,
+          "schema_tokens": 219,
+          "startup_chars": 892,
+          "startup_tokens": 231
+        },
+        {
+          "name": "find_duplicate",
+          "source": "pkg/github/find_duplicate.go",
+          "description_chars": 286,
+          "schema_chars": 740,
+          "schema_tokens": 189,
+          "startup_chars": 1042,
+          "startup_tokens": 247
+        },
+        {
+          "name": "create_gist",
+          "source": "pkg/github/gists.go",
+          "description_chars": 17,
+          "schema_chars": 555,
+          "schema_tokens": 149,
+          "startup_chars": 585,
+          "startup_tokens": 158
+        },
+        {
+          "name": "get_gist",
+          "source": "pkg/github/gists.go",
+          "description_chars": 49,
+          "schema_chars": 210,
+          "schema_tokens": 63,
+          "startup_chars": 269,
+          "startup_tokens": 79
+        },
+        {
+          "name": "list_gists",
+          "source": "pkg/github/gists.go",
+          "description_chars": 21,
+          "schema_chars": 361,
+          "schema_tokens": 96,
+          "startup_chars": 394,
+          "startup_tokens": 107
+        },
+        {
+          "name": "update_gist",
+          "source": "pkg/github/gists.go",
+          "description_chars": 23,
+          "schema_chars": 490,
+          "schema_tokens": 140,
+          "startup_chars": 526,
+          "startup_tokens": 149
+        },
+        {
+          "name": "get_repository_tree",
+          "source": "pkg/github/git.go",
+          "description_chars": 94,
+          "schema_chars": 826,
+          "schema_tokens": 219,
+          "startup_chars": 941,
+          "startup_tokens": 243
+        },
+        {
+          "name": "issue_artifact_read",
+          "source": "pkg/github/issue_artifacts.go",
+          "description_chars": 254,
+          "schema_chars": 1110,
+          "schema_tokens": 276,
+          "startup_chars": 1385,
+          "startup_tokens": 329
+        },
+        {
+          "name": "issue_artifact_write",
+          "source": "pkg/github/issue_artifacts.go",
+          "description_chars": 373,
+          "schema_chars": 1252,
+          "schema_tokens": 289,
+          "startup_chars": 1647,
+          "startup_tokens": 368
+        },
+        {
+          "name": "issue_dependency_read",
+          "source": "pkg/github/issue_dependencies.go",
+          "description_chars": 138,
+          "schema_chars": 764,
+          "schema_tokens": 210,
+          "startup_chars": 925,
+          "startup_tokens": 242
+        },
+        {
+          "name": "issue_dependency_write",
+          "source": "pkg/github/issue_dependencies.go",
+          "description_chars": 345,
+          "schema_chars": 1397,
+          "schema_tokens": 372,
+          "startup_chars": 1766,
+          "startup_tokens": 443
+        },
+        {
+          "name": "list_issue_fields",
+          "source": "pkg/github/issue_fields.go",
+          "description_chars": 253,
+          "schema_chars": 494,
+          "schema_tokens": 119,
+          "startup_chars": 766,
+          "startup_tokens": 172
+        },
+        {
+          "name": "add_issue_comment",
+          "source": "pkg/github/issues.go",
+          "description_chars": 314,
+          "schema_chars": 1018,
+          "schema_tokens": 290,
+          "startup_chars": 1351,
+          "startup_tokens": 358
+        },
+        {
+          "name": "issue_read",
+          "source": "pkg/github/issues.go",
+          "description_chars": 62,
+          "schema_chars": 1207,
+          "schema_tokens": 339,
+          "startup_chars": 1281,
+          "startup_tokens": 353
+        },
+        {
+          "name": "issue_write",
+          "source": "pkg/github/issues.go",
+          "description_chars": 64,
+          "schema_chars": 4119,
+          "schema_tokens": 1101,
+          "startup_chars": 4196,
+          "startup_tokens": 1117
+        },
+        {
+          "name": "list_issue_types",
+          "source": "pkg/github/issues.go",
+          "description_chars": 132,
+          "schema_chars": 438,
+          "schema_tokens": 108,
+          "startup_chars": 588,
+          "startup_tokens": 136
+        },
+        {
+          "name": "list_issues",
+          "source": "pkg/github/issues.go",
+          "description_chars": 137,
+          "schema_chars": 1813,
+          "schema_tokens": 515,
+          "startup_chars": 1963,
+          "startup_tokens": 550
+        },
+        {
+          "name": "search_issues",
+          "source": "pkg/github/issues.go",
+          "description_chars": 31,
+          "schema_chars": 1179,
+          "schema_tokens": 310,
+          "startup_chars": 1225,
+          "startup_tokens": 318
+        },
+        {
+          "name": "sub_issue_write",
+          "source": "pkg/github/issues.go",
+          "description_chars": 57,
+          "schema_chars": 1581,
+          "schema_tokens": 432,
+          "startup_chars": 1655,
+          "startup_tokens": 449
+        },
+        {
+          "name": "update_issue_comment",
+          "source": "pkg/github/issues.go",
+          "description_chars": 128,
+          "schema_chars": 602,
+          "schema_tokens": 173,
+          "startup_chars": 752,
+          "startup_tokens": 199
+        },
+        {
+          "name": "add_issue_comment_reaction",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 51,
+          "schema_chars": 627,
+          "schema_tokens": 196,
+          "startup_chars": 706,
+          "startup_tokens": 212
+        },
+        {
+          "name": "add_issue_reaction",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 43,
+          "schema_chars": 611,
+          "schema_tokens": 192,
+          "startup_chars": 674,
+          "startup_tokens": 206
+        },
+        {
+          "name": "add_sub_issue",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 34,
+          "schema_chars": 695,
+          "schema_tokens": 200,
+          "startup_chars": 744,
+          "startup_tokens": 213
+        },
+        {
+          "name": "create_issue",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 73,
+          "schema_chars": 1087,
+          "schema_tokens": 284,
+          "startup_chars": 1174,
+          "startup_tokens": 302
+        },
+        {
+          "name": "hide_issue_comment",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 155,
+          "schema_chars": 2495,
+          "schema_tokens": 595,
+          "startup_chars": 2670,
+          "startup_tokens": 634
+        },
+        {
+          "name": "remove_issue_comment_reaction",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 56,
+          "schema_chars": 564,
+          "schema_tokens": 166,
+          "startup_chars": 651,
+          "startup_tokens": 182
+        },
+        {
+          "name": "remove_issue_reaction",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 48,
+          "schema_chars": 548,
+          "schema_tokens": 162,
+          "startup_chars": 619,
+          "startup_tokens": 176
+        },
+        {
+          "name": "remove_sub_issue",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 39,
+          "schema_chars": 577,
+          "schema_tokens": 167,
+          "startup_chars": 634,
+          "startup_tokens": 180
+        },
+        {
+          "name": "reprioritize_sub_issue",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 64,
+          "schema_chars": 880,
+          "schema_tokens": 245,
+          "startup_chars": 968,
+          "startup_tokens": 268
+        },
+        {
+          "name": "set_issue_fields",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 175,
+          "schema_chars": 2506,
+          "schema_tokens": 678,
+          "startup_chars": 2699,
+          "startup_tokens": 719
+        },
+        {
+          "name": "unhide_issue_comment",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 175,
+          "schema_chars": 2497,
+          "schema_tokens": 596,
+          "startup_chars": 2694,
+          "startup_tokens": 639
+        },
+        {
+          "name": "update_issue_assignees",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 222,
+          "schema_chars": 1674,
+          "schema_tokens": 455,
+          "startup_chars": 1920,
+          "startup_tokens": 506
+        },
+        {
+          "name": "update_issue_body",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 45,
+          "schema_chars": 537,
+          "schema_tokens": 149,
+          "startup_chars": 601,
+          "startup_tokens": 162
+        },
+        {
+          "name": "update_issue_labels",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 216,
+          "schema_chars": 1625,
+          "schema_tokens": 448,
+          "startup_chars": 1862,
+          "startup_tokens": 496
+        },
+        {
+          "name": "update_issue_milestone",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 42,
+          "schema_chars": 542,
+          "schema_tokens": 150,
+          "startup_chars": 608,
+          "startup_tokens": 163
+        },
+        {
+          "name": "update_issue_state",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 271,
+          "schema_chars": 1893,
+          "schema_tokens": 506,
+          "startup_chars": 2184,
+          "startup_tokens": 566
+        },
+        {
+          "name": "update_issue_title",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 38,
+          "schema_chars": 538,
+          "schema_tokens": 149,
+          "startup_chars": 596,
+          "startup_tokens": 161
+        },
+        {
+          "name": "update_issue_type",
+          "source": "pkg/github/issues_granular.go",
+          "description_chars": 203,
+          "schema_chars": 1495,
+          "schema_tokens": 410,
+          "startup_chars": 1717,
+          "startup_tokens": 459
+        },
+        {
+          "name": "get_label",
+          "source": "pkg/github/labels.go",
+          "description_chars": 39,
+          "schema_chars": 384,
+          "schema_tokens": 111,
+          "startup_chars": 434,
+          "startup_tokens": 122
+        },
+        {
+          "name": "label_write",
+          "source": "pkg/github/labels.go",
+          "description_chars": 100,
+          "schema_chars": 993,
+          "schema_tokens": 283,
+          "startup_chars": 1106,
+          "startup_tokens": 307
+        },
+        {
+          "name": "list_label",
+          "source": "pkg/github/labels.go",
+          "description_chars": 212,
+          "schema_chars": 397,
+          "schema_tokens": 103,
+          "startup_chars": 621,
+          "startup_tokens": 153
+        },
+        {
+          "name": "dismiss_notification",
+          "source": "pkg/github/notifications.go",
+          "description_chars": 52,
+          "schema_chars": 372,
+          "schema_tokens": 111,
+          "startup_chars": 446,
+          "startup_tokens": 125
+        },
+        {
+          "name": "get_notification_details",
+          "source": "pkg/github/notifications.go",
+          "description_chars": 195,
+          "schema_chars": 232,
+          "schema_tokens": 63,
+          "startup_chars": 453,
+          "startup_tokens": 102
+        },
+        {
+          "name": "list_notifications",
+          "source": "pkg/github/notifications.go",
+          "description_chars": 557,
+          "schema_chars": 1203,
+          "schema_tokens": 275,
+          "startup_chars": 1780,
+          "startup_tokens": 385
+        },
+        {
+          "name": "manage_notification_subscription",
+          "source": "pkg/github/notifications.go",
+          "description_chars": 96,
+          "schema_chars": 584,
+          "schema_tokens": 139,
+          "startup_chars": 714,
+          "startup_tokens": 159
+        },
+        {
+          "name": "manage_repository_notification_subscription",
+          "source": "pkg/github/notifications.go",
+          "description_chars": 138,
+          "schema_chars": 727,
+          "schema_tokens": 171,
+          "startup_chars": 910,
+          "startup_tokens": 196
+        },
+        {
+          "name": "mark_all_notifications_read",
+          "source": "pkg/github/notifications.go",
+          "description_chars": 30,
+          "schema_chars": 559,
+          "schema_tokens": 134,
+          "startup_chars": 618,
+          "startup_tokens": 145
+        },
+        {
+          "name": "projects_get",
+          "source": "pkg/github/projects.go",
+          "description_chars": 180,
+          "schema_chars": 2391,
+          "schema_tokens": 614,
+          "startup_chars": 2585,
+          "startup_tokens": 649
+        },
+        {
+          "name": "projects_list",
+          "source": "pkg/github/projects.go",
+          "description_chars": 185,
+          "schema_chars": 2639,
+          "schema_tokens": 649,
+          "startup_chars": 2839,
+          "startup_tokens": 688
+        },
+        {
+          "name": "projects_write",
+          "source": "pkg/github/projects.go",
+          "description_chars": 171,
+          "schema_chars": 6730,
+          "schema_tokens": 1670,
+          "startup_chars": 6917,
+          "startup_tokens": 1706
+        },
+        {
+          "name": "pull_request_artifact_read",
+          "source": "pkg/github/pull_request_artifacts.go",
+          "description_chars": 440,
+          "schema_chars": 839,
+          "schema_tokens": 198,
+          "startup_chars": 1307,
+          "startup_tokens": 287
+        },
+        {
+          "name": "pull_request_artifact_write",
+          "source": "pkg/github/pull_request_artifacts.go",
+          "description_chars": 690,
+          "schema_chars": 1163,
+          "schema_tokens": 248,
+          "startup_chars": 1882,
+          "startup_tokens": 390
+        },
+        {
+          "name": "enable_pull_request_auto_merge",
+          "source": "pkg/github/pull_request_auto_merge.go",
+          "description_chars": 226,
+          "schema_chars": 815,
+          "schema_tokens": 234,
+          "startup_chars": 1073,
+          "startup_tokens": 282
+        },
+        {
+          "name": "add_comment_to_pending_review",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 161,
+          "schema_chars": 1499,
+          "schema_tokens": 416,
+          "startup_chars": 1691,
+          "startup_tokens": 454
+        },
+        {
+          "name": "add_reply_to_pull_request_comment",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 244,
+          "schema_chars": 983,
+          "schema_tokens": 285,
+          "startup_chars": 1262,
+          "startup_tokens": 343
+        },
+        {
+          "name": "create_pull_request",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 49,
+          "schema_chars": 930,
+          "schema_tokens": 273,
+          "startup_chars": 1000,
+          "startup_tokens": 287
+        },
+        {
+          "name": "list_pull_requests",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 148,
+          "schema_chars": 811,
+          "schema_tokens": 253,
+          "startup_chars": 979,
+          "startup_tokens": 287
+        },
+        {
+          "name": "merge_pull_request",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 44,
+          "schema_chars": 794,
+          "schema_tokens": 232,
+          "startup_chars": 858,
+          "startup_tokens": 245
+        },
+        {
+          "name": "pull_request_read",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 64,
+          "schema_chars": 2160,
+          "schema_tokens": 507,
+          "startup_chars": 2243,
+          "startup_tokens": 522
+        },
+        {
+          "name": "pull_request_review_write",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 1115,
+          "schema_chars": 1145,
+          "schema_tokens": 324,
+          "startup_chars": 2287,
+          "startup_tokens": 570
+        },
+        {
+          "name": "search_pull_requests",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 98,
+          "schema_chars": 991,
+          "schema_tokens": 276,
+          "startup_chars": 1111,
+          "startup_tokens": 298
+        },
+        {
+          "name": "update_pull_request",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 55,
+          "schema_chars": 1089,
+          "schema_tokens": 318,
+          "startup_chars": 1165,
+          "startup_tokens": 332
+        },
+        {
+          "name": "update_pull_request_branch",
+          "source": "pkg/github/pullrequests.go",
+          "description_chars": 81,
+          "schema_chars": 498,
+          "schema_tokens": 143,
+          "startup_chars": 607,
+          "startup_tokens": 164
+        },
+        {
+          "name": "add_pull_request_review_comment",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 71,
+          "schema_chars": 1317,
+          "schema_tokens": 372,
+          "startup_chars": 1421,
+          "startup_tokens": 392
+        },
+        {
+          "name": "add_pull_request_review_comment_reaction",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 48,
+          "schema_chars": 698,
+          "schema_tokens": 194,
+          "startup_chars": 788,
+          "startup_tokens": 211
+        },
+        {
+          "name": "create_pull_request_review",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 132,
+          "schema_chars": 807,
+          "schema_tokens": 224,
+          "startup_chars": 967,
+          "startup_tokens": 255
+        },
+        {
+          "name": "delete_pending_pull_request_review",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 37,
+          "schema_chars": 421,
+          "schema_tokens": 121,
+          "startup_chars": 494,
+          "startup_tokens": 134
+        },
+        {
+          "name": "hide_pull_request_review",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 132,
+          "schema_chars": 2710,
+          "schema_tokens": 668,
+          "startup_chars": 2868,
+          "startup_tokens": 702
+        },
+        {
+          "name": "hide_pull_request_review_comment",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 136,
+          "schema_chars": 2694,
+          "schema_tokens": 639,
+          "startup_chars": 2864,
+          "startup_tokens": 675
+        },
+        {
+          "name": "remove_pull_request_review_comment_reaction",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 53,
+          "schema_chars": 661,
+          "schema_tokens": 189,
+          "startup_chars": 759,
+          "startup_tokens": 206
+        },
+        {
+          "name": "request_pull_request_reviewers",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 37,
+          "schema_chars": 615,
+          "schema_tokens": 174,
+          "startup_chars": 684,
+          "startup_tokens": 187
+        },
+        {
+          "name": "resolve_review_thread",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 91,
+          "schema_chars": 282,
+          "schema_tokens": 79,
+          "startup_chars": 396,
+          "startup_tokens": 104
+        },
+        {
+          "name": "submit_pending_pull_request_review",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 37,
+          "schema_chars": 662,
+          "schema_tokens": 189,
+          "startup_chars": 735,
+          "startup_tokens": 202
+        },
+        {
+          "name": "unhide_pull_request_review",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 154,
+          "schema_chars": 2712,
+          "schema_tokens": 669,
+          "startup_chars": 2894,
+          "startup_tokens": 708
+        },
+        {
+          "name": "unhide_pull_request_review_comment",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 157,
+          "schema_chars": 2696,
+          "schema_tokens": 640,
+          "startup_chars": 2889,
+          "startup_tokens": 681
+        },
+        {
+          "name": "unresolve_review_thread",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 117,
+          "schema_chars": 260,
+          "schema_tokens": 77,
+          "startup_chars": 402,
+          "startup_tokens": 107
+        },
+        {
+          "name": "update_pull_request_body",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 56,
+          "schema_chars": 530,
+          "schema_tokens": 148,
+          "startup_chars": 612,
+          "startup_tokens": 163
+        },
+        {
+          "name": "update_pull_request_draft_state",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 49,
+          "schema_chars": 549,
+          "schema_tokens": 157,
+          "startup_chars": 631,
+          "startup_tokens": 174
+        },
+        {
+          "name": "update_pull_request_state",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 62,
+          "schema_chars": 531,
+          "schema_tokens": 148,
+          "startup_chars": 620,
+          "startup_tokens": 166
+        },
+        {
+          "name": "update_pull_request_title",
+          "source": "pkg/github/pullrequests_granular.go",
+          "description_chars": 45,
+          "schema_chars": 531,
+          "schema_tokens": 148,
+          "startup_chars": 603,
+          "startup_tokens": 162
+        },
+        {
+          "name": "create_branch",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 42,
+          "schema_chars": 463,
+          "schema_tokens": 134,
+          "startup_chars": 520,
+          "startup_tokens": 146
+        },
+        {
+          "name": "create_or_update_file",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 532,
+          "schema_chars": 1222,
+          "schema_tokens": 328,
+          "startup_chars": 1777,
+          "startup_tokens": 444
+        },
+        {
+          "name": "create_repository",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 72,
+          "schema_chars": 682,
+          "schema_tokens": 177,
+          "startup_chars": 773,
+          "startup_tokens": 192
+        },
+        {
+          "name": "delete_file",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 38,
+          "schema_chars": 570,
+          "schema_tokens": 166,
+          "startup_chars": 621,
+          "startup_tokens": 177
+        },
+        {
+          "name": "delete_repository",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 82,
+          "schema_chars": 307,
+          "schema_tokens": 86,
+          "startup_chars": 408,
+          "startup_tokens": 103
+        },
+        {
+          "name": "fork_repository",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 66,
+          "schema_chars": 363,
+          "schema_tokens": 104,
+          "startup_chars": 446,
+          "startup_tokens": 119
+        },
+        {
+          "name": "get_commit",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 49,
+          "schema_chars": 893,
+          "schema_tokens": 242,
+          "startup_chars": 954,
+          "startup_tokens": 255
+        },
+        {
+          "name": "get_file_blame",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 434,
+          "schema_chars": 1010,
+          "schema_tokens": 273,
+          "startup_chars": 1460,
+          "startup_tokens": 381
+        },
+        {
+          "name": "get_file_contents",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 64,
+          "schema_chars": 718,
+          "schema_tokens": 208,
+          "startup_chars": 801,
+          "startup_tokens": 225
+        },
+        {
+          "name": "get_latest_release",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 45,
+          "schema_chars": 280,
+          "schema_tokens": 82,
+          "startup_chars": 345,
+          "startup_tokens": 95
+        },
+        {
+          "name": "get_release_by_tag",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 61,
+          "schema_chars": 364,
+          "schema_tokens": 117,
+          "startup_chars": 445,
+          "startup_tokens": 135
+        },
+        {
+          "name": "get_tag",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 59,
+          "schema_chars": 347,
+          "schema_tokens": 106,
+          "startup_chars": 415,
+          "startup_tokens": 121
+        },
+        {
+          "name": "list_branches",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 36,
+          "schema_chars": 299,
+          "schema_tokens": 86,
+          "startup_chars": 350,
+          "startup_tokens": 97
+        },
+        {
+          "name": "list_commits",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 178,
+          "schema_chars": 1039,
+          "schema_tokens": 290,
+          "startup_chars": 1231,
+          "startup_tokens": 334
+        },
+        {
+          "name": "list_releases",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 36,
+          "schema_chars": 296,
+          "schema_tokens": 86,
+          "startup_chars": 347,
+          "startup_tokens": 97
+        },
+        {
+          "name": "list_repository_collaborators",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 219,
+          "schema_chars": 1450,
+          "schema_tokens": 400,
+          "startup_chars": 1700,
+          "startup_tokens": 460
+        },
+        {
+          "name": "list_starred_repositories",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 25,
+          "schema_chars": 614,
+          "schema_tokens": 165,
+          "startup_chars": 666,
+          "startup_tokens": 175
+        },
+        {
+          "name": "list_tags",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 36,
+          "schema_chars": 299,
+          "schema_tokens": 86,
+          "startup_chars": 346,
+          "startup_tokens": 97
+        },
+        {
+          "name": "push_files",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 61,
+          "schema_chars": 962,
+          "schema_tokens": 279,
+          "startup_chars": 1035,
+          "startup_tokens": 294
+        },
+        {
+          "name": "star_repository",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 24,
+          "schema_chars": 280,
+          "schema_tokens": 82,
+          "startup_chars": 321,
+          "startup_tokens": 90
+        },
+        {
+          "name": "unstar_repository",
+          "source": "pkg/github/repositories.go",
+          "description_chars": 26,
+          "schema_chars": 280,
+          "schema_tokens": 82,
+          "startup_chars": 325,
+          "startup_tokens": 92
+        },
+        {
+          "name": "create_repository_ruleset",
+          "source": "pkg/github/rulesets.go",
+          "description_chars": 73,
+          "schema_chars": 263,
+          "schema_tokens": 69,
+          "startup_chars": 363,
+          "startup_tokens": 89
+        },
+        {
+          "name": "repository_ruleset_read",
+          "source": "pkg/github/rulesets.go",
+          "description_chars": 215,
+          "schema_chars": 3124,
+          "schema_tokens": 859,
+          "startup_chars": 3364,
+          "startup_tokens": 906
+        },
+        {
+          "name": "search_code",
+          "source": "pkg/github/search.go",
+          "description_chars": 175,
+          "schema_chars": 869,
+          "schema_tokens": 264,
+          "startup_chars": 1057,
+          "startup_tokens": 298
+        },
+        {
+          "name": "search_commits",
+          "source": "pkg/github/search.go",
+          "description_chars": 207,
+          "schema_chars": 1158,
+          "schema_tokens": 341,
+          "startup_chars": 1381,
+          "startup_tokens": 380
+        },
+        {
+          "name": "search_orgs",
+          "source": "pkg/github/search.go",
+          "description_chars": 144,
+          "schema_chars": 578,
+          "schema_tokens": 171,
+          "startup_chars": 735,
+          "startup_tokens": 200
+        },
+        {
+          "name": "search_repositories",
+          "source": "pkg/github/search.go",
+          "description_chars": 182,
+          "schema_chars": 982,
+          "schema_tokens": 252,
+          "startup_chars": 1185,
+          "startup_tokens": 287
+        },
+        {
+          "name": "search_users",
+          "source": "pkg/github/search.go",
+          "description_chars": 134,
+          "schema_chars": 625,
+          "schema_tokens": 175,
+          "startup_chars": 773,
+          "startup_tokens": 203
+        },
+        {
+          "name": "get_secret_scanning_alert",
+          "source": "pkg/github/secret_scanning.go",
+          "description_chars": 71,
+          "schema_chars": 536,
+          "schema_tokens": 149,
+          "startup_chars": 634,
+          "startup_tokens": 168
+        },
+        {
+          "name": "list_secret_scanning_alerts",
+          "source": "pkg/github/secret_scanning.go",
+          "description_chars": 51,
+          "schema_chars": 976,
+          "schema_tokens": 270,
+          "startup_chars": 1056,
+          "startup_tokens": 286
+        },
+        {
+          "name": "get_global_security_advisory",
+          "source": "pkg/github/security_advisories.go",
+          "description_chars": 30,
+          "schema_chars": 248,
+          "schema_tokens": 75,
+          "startup_chars": 308,
+          "startup_tokens": 88
+        },
+        {
+          "name": "list_global_security_advisories",
+          "source": "pkg/github/security_advisories.go",
+          "description_chars": 44,
+          "schema_chars": 1629,
+          "schema_tokens": 510,
+          "startup_chars": 1706,
+          "startup_tokens": 525
+        },
+        {
+          "name": "list_org_repository_security_advisories",
+          "source": "pkg/github/security_advisories.go",
+          "description_chars": 62,
+          "schema_chars": 578,
+          "schema_tokens": 179,
+          "startup_chars": 681,
+          "startup_tokens": 197
+        },
+        {
+          "name": "list_repository_security_advisories",
+          "source": "pkg/github/security_advisories.go",
+          "description_chars": 60,
+          "schema_chars": 675,
+          "schema_tokens": 208,
+          "startup_chars": 772,
+          "startup_tokens": 225
+        },
+        {
+          "name": "ui_get",
+          "source": "pkg/github/ui_tools.go",
+          "description_chars": 107,
+          "schema_chars": 587,
+          "schema_tokens": 167,
+          "startup_chars": 702,
+          "startup_tokens": 194
+        },
+        {
+          "name": "update_code_scanning_alert",
+          "source": "pkg/github/update_code_scanning_alert.go",
+          "description_chars": 718,
+          "schema_chars": 1552,
+          "schema_tokens": 428,
+          "startup_chars": 2298,
+          "startup_tokens": 573
+        },
+        {
+          "name": "update_dependabot_alert",
+          "source": "pkg/github/update_dependabot_alert.go",
+          "description_chars": 465,
+          "schema_chars": 1386,
+          "schema_tokens": 387,
+          "startup_chars": 1876,
+          "startup_tokens": 481
+        },
+        {
+          "name": "update_secret_scanning_alert",
+          "source": "pkg/github/update_secret_scanning_alert.go",
+          "description_chars": 809,
+          "schema_chars": 1450,
+          "schema_tokens": 403,
+          "startup_chars": 2289,
+          "startup_tokens": 550
+        }
+      ],
+      "input_schema_chars": 150888,
+      "input_schema_tokens": 40164,
+      "repo_full_name": "github/github-mcp-server",
+      "default_listen_ports": [],
+      "network_dependency": "remote_api",
+      "evidence_url": "https://github.com/github/github-mcp-server/blob/0f01201313c2858dd127010aa04262747054463c/pkg/github/tools.go",
+      "evidence_http_status": 200,
+      "repro_url": "https://github.com/Nnn0324-max/fossradar-lab/tree/main/benchmarks/toolchain-probe",
+      "scope_details": {
+        "inventory_entries": 152,
+        "shared_names": [
+          "get_label"
+        ],
+        "go_version": "1.27.4",
+        "release_tag_at_pin": null,
+        "default_toolsets_from_source": [
+          "context",
+          "copilot",
+          "issues",
+          "pull_requests",
+          "repos",
+          "users"
+        ],
+        "availability": "Local AllTools inventory. Feature rules, toolset selection, read-only mode, host type and credential scopes affect visibility or usability.",
+        "version_source": "The untagged source pin uses the vcs-<sha> convention in cmd/github-mcp-server/version.go."
+      },
+      "key_finding_zh": "静态清点 AllTools 得到 151 个不同名称，覆盖默认和可选工具集。--toolsets 控制分组，--read-only 排除写工具；访问 GitHub API 需相应的认证和权限。",
+      "key_finding_en": "Static inventory audit found 151 unique names across default and optional toolsets. --toolsets selects groups and --read-only suppresses writes. GitHub API access depends on authentication and token permissions."
+    },
+    {
+      "tool_id": "serena-mcp",
+      "mode": "mcp",
+      "scope": "src/serena/tools",
+      "pinned_commit": "ea2578fd3a9e4c6e4ecd6ecabca5b303a5621950",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "pyproject.toml",
+      "package_name": "serena-agent",
+      "version": "2.1.1.dev0",
+      "license": "GPL-3.0-or-later",
+      "runtime_dependency_count": 36,
+      "metrics": {
+        "startup_tokens": 9200,
+        "startup_chars": 42094,
+        "body_tokens": null,
+        "skill_or_tool_count": 53,
+        "max_item_chars": 280,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [],
+      "items": [
+        {
+          "name": "execute_shell_command",
+          "source": "src/serena/tools/cmd_tools.py",
+          "description_chars": 853,
+          "schema_chars": 87,
+          "schema_tokens": 24,
+          "startup_chars": 963,
+          "startup_tokens": 202
+        },
+        {
+          "name": "activate_project",
+          "source": "src/serena/tools/config_tools.py",
+          "description_chars": 275,
+          "schema_chars": 26,
+          "schema_tokens": 7,
+          "startup_chars": 319,
+          "startup_tokens": 67
+        },
+        {
+          "name": "get_current_config",
+          "source": "src/serena/tools/config_tools.py",
+          "description_chars": 118,
+          "schema_chars": 0,
+          "schema_tokens": 0,
+          "startup_chars": 138,
+          "startup_tokens": 26
+        },
+        {
+          "name": "open_dashboard",
+          "source": "src/serena/tools/config_tools.py",
+          "description_chars": 58,
+          "schema_chars": 0,
+          "schema_tokens": 0,
+          "startup_chars": 74,
+          "startup_tokens": 14
+        },
+        {
+          "name": "remove_project",
+          "source": "src/serena/tools/config_tools.py",
+          "description_chars": 100,
+          "schema_chars": 17,
+          "schema_tokens": 4,
+          "startup_chars": 133,
+          "startup_tokens": 27
+        },
+        {
+          "name": "create_text_file",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 255,
+          "schema_chars": 32,
+          "schema_tokens": 8,
+          "startup_chars": 305,
+          "startup_tokens": 64
+        },
+        {
+          "name": "delete_lines",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 349,
+          "schema_chars": 50,
+          "schema_tokens": 14,
+          "startup_chars": 413,
+          "startup_tokens": 95
+        },
+        {
+          "name": "find_file",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 388,
+          "schema_chars": 66,
+          "schema_tokens": 17,
+          "startup_chars": 465,
+          "startup_tokens": 105
+        },
+        {
+          "name": "insert_at_line",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 539,
+          "schema_chars": 43,
+          "schema_tokens": 12,
+          "startup_chars": 598,
+          "startup_tokens": 126
+        },
+        {
+          "name": "list_dir",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 679,
+          "schema_chars": 93,
+          "schema_tokens": 24,
+          "startup_chars": 782,
+          "startup_tokens": 161
+        },
+        {
+          "name": "read_file",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 618,
+          "schema_chars": 90,
+          "schema_tokens": 27,
+          "startup_chars": 719,
+          "startup_tokens": 172
+        },
+        {
+          "name": "replace_content",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 1414,
+          "schema_chars": 117,
+          "schema_tokens": 29,
+          "startup_chars": 1548,
+          "startup_tokens": 346
+        },
+        {
+          "name": "replace_in_files",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 2520,
+          "schema_chars": 246,
+          "schema_tokens": 64,
+          "startup_chars": 2784,
+          "startup_tokens": 601
+        },
+        {
+          "name": "replace_lines",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 403,
+          "schema_chars": 64,
+          "schema_tokens": 18,
+          "startup_chars": 482,
+          "startup_tokens": 111
+        },
+        {
+          "name": "search_for_pattern",
+          "source": "src/serena/tools/file_tools.py",
+          "description_chars": 1386,
+          "schema_chars": 280,
+          "schema_tokens": 67,
+          "startup_chars": 1686,
+          "startup_tokens": 346
+        },
+        {
+          "name": "jet_brains_debug",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 528,
+          "schema_chars": 40,
+          "schema_tokens": 11,
+          "startup_chars": 586,
+          "startup_tokens": 129
+        },
+        {
+          "name": "jet_brains_find_declaration",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 690,
+          "schema_chars": 56,
+          "schema_tokens": 14,
+          "startup_chars": 775,
+          "startup_tokens": 164
+        },
+        {
+          "name": "jet_brains_find_implementations",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 231,
+          "schema_chars": 34,
+          "schema_tokens": 9,
+          "startup_chars": 298,
+          "startup_tokens": 60
+        },
+        {
+          "name": "jet_brains_find_referencing_symbols",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 698,
+          "schema_chars": 60,
+          "schema_tokens": 17,
+          "startup_chars": 795,
+          "startup_tokens": 181
+        },
+        {
+          "name": "jet_brains_find_symbol",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 2840,
+          "schema_chars": 192,
+          "schema_tokens": 52,
+          "startup_chars": 3056,
+          "startup_tokens": 693
+        },
+        {
+          "name": "jet_brains_get_symbols_overview",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 722,
+          "schema_chars": 99,
+          "schema_tokens": 26,
+          "startup_chars": 854,
+          "startup_tokens": 188
+        },
+        {
+          "name": "jet_brains_inline_symbol",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 626,
+          "schema_chars": 63,
+          "schema_tokens": 15,
+          "startup_chars": 715,
+          "startup_tokens": 151
+        },
+        {
+          "name": "jet_brains_list_inspections",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 626,
+          "schema_chars": 89,
+          "schema_tokens": 23,
+          "startup_chars": 744,
+          "startup_tokens": 165
+        },
+        {
+          "name": "jet_brains_move",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 1431,
+          "schema_chars": 127,
+          "schema_tokens": 31,
+          "startup_chars": 1575,
+          "startup_tokens": 330
+        },
+        {
+          "name": "jet_brains_rename",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 700,
+          "schema_chars": 133,
+          "schema_tokens": 33,
+          "startup_chars": 852,
+          "startup_tokens": 187
+        },
+        {
+          "name": "jet_brains_run_inspections",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 1067,
+          "schema_chars": 172,
+          "schema_tokens": 47,
+          "startup_chars": 1267,
+          "startup_tokens": 276
+        },
+        {
+          "name": "jet_brains_safe_delete",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 1110,
+          "schema_chars": 102,
+          "schema_tokens": 25,
+          "startup_chars": 1236,
+          "startup_tokens": 269
+        },
+        {
+          "name": "jet_brains_type_hierarchy",
+          "source": "src/serena/tools/jetbrains_tools.py",
+          "description_chars": 739,
+          "schema_chars": 137,
+          "schema_tokens": 40,
+          "startup_chars": 903,
+          "startup_tokens": 206
+        },
+        {
+          "name": "delete_memory",
+          "source": "src/serena/tools/memory_tools.py",
+          "description_chars": 90,
+          "schema_chars": 16,
+          "schema_tokens": 4,
+          "startup_chars": 121,
+          "startup_tokens": 24
+        },
+        {
+          "name": "edit_memory",
+          "source": "src/serena/tools/memory_tools.py",
+          "description_chars": 760,
+          "schema_chars": 115,
+          "schema_tokens": 29,
+          "startup_chars": 888,
+          "startup_tokens": 193
+        },
+        {
+          "name": "list_memories",
+          "source": "src/serena/tools/memory_tools.py",
+          "description_chars": 55,
+          "schema_chars": 13,
+          "schema_tokens": 4,
+          "startup_chars": 83,
+          "startup_tokens": 17
+        },
+        {
+          "name": "read_memory",
+          "source": "src/serena/tools/memory_tools.py",
+          "description_chars": 111,
+          "schema_chars": 16,
+          "schema_tokens": 4,
+          "startup_chars": 140,
+          "startup_tokens": 33
+        },
+        {
+          "name": "rename_memory",
+          "source": "src/serena/tools/memory_tools.py",
+          "description_chars": 282,
+          "schema_chars": 28,
+          "schema_tokens": 9,
+          "startup_chars": 325,
+          "startup_tokens": 68
+        },
+        {
+          "name": "write_memory",
+          "source": "src/serena/tools/memory_tools.py",
+          "description_chars": 475,
+          "schema_chars": 49,
+          "schema_tokens": 15,
+          "startup_chars": 538,
+          "startup_tokens": 116
+        },
+        {
+          "name": "list_queryable_projects",
+          "source": "src/serena/tools/query_project_tools.py",
+          "description_chars": 211,
+          "schema_chars": 24,
+          "schema_tokens": 5,
+          "startup_chars": 260,
+          "startup_tokens": 50
+        },
+        {
+          "name": "query_project",
+          "source": "src/serena/tools/query_project_tools.py",
+          "description_chars": 446,
+          "schema_chars": 56,
+          "schema_tokens": 15,
+          "startup_chars": 517,
+          "startup_tokens": 112
+        },
+        {
+          "name": "serena_repl",
+          "source": "src/serena/tools/repl_tools.py",
+          "description_chars": 2370,
+          "schema_chars": 23,
+          "schema_tokens": 7,
+          "startup_chars": 2406,
+          "startup_tokens": 528
+        },
+        {
+          "name": "find_declaration",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 908,
+          "schema_chars": 128,
+          "schema_tokens": 30,
+          "startup_chars": 1054,
+          "startup_tokens": 217
+        },
+        {
+          "name": "find_implementations",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 743,
+          "schema_chars": 144,
+          "schema_tokens": 39,
+          "startup_chars": 909,
+          "startup_tokens": 199
+        },
+        {
+          "name": "find_referencing_symbols",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 629,
+          "schema_chars": 118,
+          "schema_tokens": 33,
+          "startup_chars": 773,
+          "startup_tokens": 170
+        },
+        {
+          "name": "find_symbol",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 2860,
+          "schema_chars": 248,
+          "schema_tokens": 65,
+          "startup_chars": 3121,
+          "startup_tokens": 734
+        },
+        {
+          "name": "get_diagnostics_for_file",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 740,
+          "schema_chars": 102,
+          "schema_tokens": 34,
+          "startup_chars": 868,
+          "startup_tokens": 212
+        },
+        {
+          "name": "get_diagnostics_for_symbol",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 812,
+          "schema_chars": 122,
+          "schema_tokens": 32,
+          "startup_chars": 962,
+          "startup_tokens": 206
+        },
+        {
+          "name": "get_symbols_overview",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 797,
+          "schema_chars": 59,
+          "schema_tokens": 18,
+          "startup_chars": 878,
+          "startup_tokens": 192
+        },
+        {
+          "name": "insert_after_symbol",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 388,
+          "schema_chars": 45,
+          "schema_tokens": 13,
+          "startup_chars": 454,
+          "startup_tokens": 95
+        },
+        {
+          "name": "insert_before_symbol",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 520,
+          "schema_chars": 45,
+          "schema_tokens": 13,
+          "startup_chars": 587,
+          "startup_tokens": 122
+        },
+        {
+          "name": "rename_symbol",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 465,
+          "schema_chars": 49,
+          "schema_tokens": 14,
+          "startup_chars": 529,
+          "startup_tokens": 116
+        },
+        {
+          "name": "replace_symbol_body",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 593,
+          "schema_chars": 45,
+          "schema_tokens": 13,
+          "startup_chars": 659,
+          "startup_tokens": 137
+        },
+        {
+          "name": "restart_language_server",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 130,
+          "schema_chars": 0,
+          "schema_tokens": 0,
+          "startup_chars": 155,
+          "startup_tokens": 29
+        },
+        {
+          "name": "safe_delete_symbol",
+          "source": "src/serena/tools/symbol_tools.py",
+          "description_chars": 266,
+          "schema_chars": 42,
+          "schema_tokens": 10,
+          "startup_chars": 328,
+          "startup_tokens": 74
+        },
+        {
+          "name": "initial_instructions",
+          "source": "src/serena/tools/workflow_tools.py",
+          "description_chars": 140,
+          "schema_chars": 0,
+          "schema_tokens": 0,
+          "startup_chars": 162,
+          "startup_tokens": 29
+        },
+        {
+          "name": "onboarding",
+          "source": "src/serena/tools/workflow_tools.py",
+          "description_chars": 173,
+          "schema_chars": 0,
+          "schema_tokens": 0,
+          "startup_chars": 185,
+          "startup_tokens": 37
+        },
+        {
+          "name": "serena_info",
+          "source": "src/serena/tools/workflow_tools.py",
+          "description_chars": 104,
+          "schema_chars": 10,
+          "schema_tokens": 3,
+          "startup_chars": 127,
+          "startup_tokens": 28
+        }
+      ],
+      "input_schema_chars": 4012,
+      "input_schema_tokens": 1067,
+      "repo_full_name": "oraios/serena",
+      "default_listen_ports": [
+        24282
+      ],
+      "network_dependency": "optional_remote",
+      "evidence_url": "https://github.com/oraios/serena/blob/ea2578fd3a9e4c6e4ecd6ecabca5b303a5621950/src/serena/tools/tools_base.py",
+      "evidence_http_status": 200,
+      "repro_url": "https://github.com/Nnn0324-max/fossradar-lab/tree/main/benchmarks/toolchain-probe",
+      "scope_details": {
+        "optional_class_count": 24,
+        "dashboard": {
+          "enabled_by_default": true,
+          "listen_address": "127.0.0.1",
+          "base_port": 24282,
+          "uses_first_free_port": true
+        },
+        "license_terms": "Serena application and combined serena-agent distribution: GPL-3.0-or-later. SolidLSP separately: MIT.",
+        "remote_scope": "Local LSP processes. Language server provisioning may require network access."
+      },
+      "key_finding_zh": "静态源码计 53 个具体工具类，其中 24 个标记为可选。只读项目、上下文、模式及语言后端会筛选工具；默认 LSP 后端使用本地语言服务器。可配置面板从回环端口 24282 寻找可用端口。",
+      "key_finding_en": "Static audit found 53 concrete tool classes, including 24 marked optional. Project read-only settings, context, mode and language backend filter exposure. The default LSP backend uses local language servers. The configurable dashboard starts its loopback port search at 24282."
+    },
+    {
+      "tool_id": "mcp-fetch",
+      "mode": "mcp",
+      "scope": "src/fetch",
+      "pinned_commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "src/fetch/pyproject.toml",
+      "package_name": "mcp-server-fetch",
+      "version": "2026.12.5",
+      "license": "MIT",
+      "runtime_dependency_count": 8,
+      "metrics": {
+        "startup_tokens": 252,
+        "startup_chars": 1131,
+        "body_tokens": null,
+        "skill_or_tool_count": 1,
+        "max_item_chars": 817,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "github.com"
+      ],
+      "items": [
+        {
+          "name": "fetch",
+          "source": "src/fetch/src/mcp_server_fetch/server.py",
+          "description_chars": 307,
+          "schema_chars": 817,
+          "schema_tokens": 190,
+          "startup_chars": 1131,
+          "startup_tokens": 252
+        }
+      ],
+      "input_schema_chars": 817,
+      "input_schema_tokens": 190,
+      "repo_full_name": "modelcontextprotocol/servers",
+      "default_listen_ports": [],
+      "network_dependency": "remote_api",
+      "evidence_url": "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/fetch/src/mcp_server_fetch/server.py",
+      "evidence_http_status": 200,
+      "repro_url": "https://github.com/Nnn0324-max/fossradar-lab/tree/main/benchmarks/toolchain-probe",
+      "scope_details": {},
+      "key_finding_zh": "静态源码确认只注册了 fetch 工具。抓取依赖网络，默认检查目标和重定向的 robots.txt，CLI 提供 --ignore-robots-txt 选项。",
+      "key_finding_en": "Static source audit found one registered tool, fetch. The tool requires network access and checks robots.txt for the target and redirects by default. The CLI exposes --ignore-robots-txt."
+    },
+    {
+      "tool_id": "mcp-git",
+      "mode": "mcp",
+      "scope": "src/git",
+      "pinned_commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "src/git/pyproject.toml",
+      "package_name": "mcp-server-git",
+      "version": "2026.12.5",
+      "license": "MIT",
+      "runtime_dependency_count": 4,
+      "metrics": {
+        "startup_tokens": 921,
+        "startup_chars": 4076,
+        "body_tokens": null,
+        "skill_or_tool_count": 14,
+        "max_item_chars": 507,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "alice",
+        "host",
+        "user"
+      ],
+      "items": [
+        {
+          "name": "git_add",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 38,
+          "schema_chars": 192,
+          "schema_tokens": 43,
+          "startup_chars": 239,
+          "startup_tokens": 54
+        },
+        {
+          "name": "git_branch",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 17,
+          "schema_chars": 507,
+          "schema_tokens": 110,
+          "startup_chars": 536,
+          "startup_tokens": 117
+        },
+        {
+          "name": "git_checkout",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 17,
+          "schema_chars": 175,
+          "schema_tokens": 40,
+          "startup_chars": 206,
+          "startup_tokens": 47
+        },
+        {
+          "name": "git_commit",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 33,
+          "schema_chars": 85,
+          "schema_tokens": 19,
+          "startup_chars": 130,
+          "startup_tokens": 28
+        },
+        {
+          "name": "git_create_branch",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 59,
+          "schema_chars": 302,
+          "schema_tokens": 68,
+          "startup_chars": 380,
+          "startup_tokens": 84
+        },
+        {
+          "name": "git_diff",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 105,
+          "schema_chars": 274,
+          "schema_tokens": 64,
+          "startup_chars": 389,
+          "startup_tokens": 88
+        },
+        {
+          "name": "git_diff_staged",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 40,
+          "schema_chars": 70,
+          "schema_tokens": 15,
+          "startup_chars": 127,
+          "startup_tokens": 28
+        },
+        {
+          "name": "git_diff_unstaged",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 62,
+          "schema_chars": 70,
+          "schema_tokens": 15,
+          "startup_chars": 151,
+          "startup_tokens": 33
+        },
+        {
+          "name": "git_log",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 288,
+          "schema_chars": 459,
+          "schema_tokens": 117,
+          "startup_chars": 756,
+          "startup_tokens": 177
+        },
+        {
+          "name": "git_merge",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 191,
+          "schema_chars": 276,
+          "schema_tokens": 61,
+          "startup_chars": 478,
+          "startup_tokens": 103
+        },
+        {
+          "name": "git_remote",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 214,
+          "schema_chars": 19,
+          "schema_tokens": 5,
+          "startup_chars": 245,
+          "startup_tokens": 54
+        },
+        {
+          "name": "git_reset",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 27,
+          "schema_chars": 19,
+          "schema_tokens": 5,
+          "startup_chars": 57,
+          "startup_tokens": 15
+        },
+        {
+          "name": "git_show",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 84,
+          "schema_chars": 228,
+          "schema_tokens": 55,
+          "startup_chars": 322,
+          "startup_tokens": 79
+        },
+        {
+          "name": "git_status",
+          "source": "src/git/src/mcp_server_git/server.py",
+          "description_chars": 29,
+          "schema_chars": 19,
+          "schema_tokens": 5,
+          "startup_chars": 60,
+          "startup_tokens": 14
+        }
+      ],
+      "input_schema_chars": 2695,
+      "input_schema_tokens": 622,
+      "repo_full_name": "modelcontextprotocol/servers",
+      "default_listen_ports": [],
+      "network_dependency": "none",
+      "evidence_url": "https://github.com/modelcontextprotocol/servers/blob/e849e7cd19678b358ec1cd0465a74e122b6443c1/src/git/src/mcp_server_git/server.py",
+      "evidence_http_status": 200,
+      "repro_url": "https://github.com/Nnn0324-max/fossradar-lab/tree/main/benchmarks/toolchain-probe",
+      "scope_details": {},
+      "key_finding_zh": "静态源码和清单快照均确认 14 个本地 Git 工具，含 status、diff、commit 和 reset。设置 --repository 后以指定仓库为范围，未设置时可访问进程能打开的仓库。",
+      "key_finding_en": "Static source and the tracked listing snapshot agree on 14 local Git tools, including status, diff, commit and reset. --repository sets the repository boundary. Without it, tools may reach repositories accessible to the process."
+    },
+    {
+      "tool_id": "repomix",
+      "mode": "mcp",
+      "scope": "src/mcp",
+      "pinned_commit": "597d8773d6e8dd21203df1da02b9f17b957a4dd9",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "repomix",
+      "version": "1.19.0",
+      "license": "MIT",
+      "runtime_dependency_count": 25,
+      "metrics": {
+        "startup_tokens": 2938,
+        "startup_chars": 12717,
+        "body_tokens": null,
+        "skill_or_tool_count": 8,
+        "max_item_chars": 2980,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "github.com",
+        "repomix.com"
+      ],
+      "items": [
+        {
+          "name": "attach_packed_output",
+          "source": "src/mcp/tools/attachPackedOutputTool.ts",
+          "description_chars": 573,
+          "schema_chars": 444,
+          "schema_tokens": 121,
+          "startup_chars": 1039,
+          "startup_tokens": 242
+        },
+        {
+          "name": "file_system_read_directory",
+          "source": "src/mcp/tools/fileSystemReadDirectoryTool.ts",
+          "description_chars": 11,
+          "schema_chars": 386,
+          "schema_tokens": 102,
+          "startup_chars": 425,
+          "startup_tokens": 109
+        },
+        {
+          "name": "file_system_read_file",
+          "source": "src/mcp/tools/fileSystemReadFileTool.ts",
+          "description_chars": 11,
+          "schema_chars": 368,
+          "schema_tokens": 102,
+          "startup_chars": 402,
+          "startup_tokens": 109
+        },
+        {
+          "name": "generate_skill",
+          "source": "src/mcp/tools/generateSkillTool.ts",
+          "description_chars": 843,
+          "schema_chars": 1043,
+          "schema_tokens": 256,
+          "startup_chars": 1902,
+          "startup_tokens": 445
+        },
+        {
+          "name": "grep_repomix_output",
+          "source": "src/mcp/tools/grepRepomixOutputTool.ts",
+          "description_chars": 172,
+          "schema_chars": 934,
+          "schema_tokens": 232,
+          "startup_chars": 1127,
+          "startup_tokens": 267
+        },
+        {
+          "name": "pack_codebase",
+          "source": "src/mcp/tools/packCodebaseTool.ts",
+          "description_chars": 538,
+          "schema_chars": 2980,
+          "schema_tokens": 691,
+          "startup_chars": 3533,
+          "startup_tokens": 793
+        },
+        {
+          "name": "pack_remote_repository",
+          "source": "src/mcp/tools/packRemoteRepositoryTool.ts",
+          "description_chars": 580,
+          "schema_chars": 2885,
+          "schema_tokens": 675,
+          "startup_chars": 3489,
+          "startup_tokens": 786
+        },
+        {
+          "name": "read_repomix_output",
+          "source": "src/mcp/tools/readRepomixOutputTool.ts",
+          "description_chars": 324,
+          "schema_chars": 455,
+          "schema_tokens": 122,
+          "startup_chars": 800,
+          "startup_tokens": 187
+        }
+      ],
+      "input_schema_chars": 9495,
+      "input_schema_tokens": 2301,
+      "repo_full_name": "yamadashy/repomix",
+      "default_listen_ports": [],
+      "network_dependency": "optional_remote",
+      "evidence_url": "https://github.com/yamadashy/repomix/blob/597d8773d6e8dd21203df1da02b9f17b957a4dd9/src/mcp/mcpServer.ts",
+      "evidence_http_status": 200,
+      "repro_url": "https://github.com/Nnn0324-max/fossradar-lab/tree/main/benchmarks/toolchain-probe",
+      "scope_details": {
+        "default_registration_count": 6,
+        "sandbox_registration_count": 5,
+        "shared_registration_count": 3
+      },
+      "key_finding_zh": "静态源码计 8 个工具，默认注册 6 个，沙箱注册 5 个。本地和可选的 GitHub 远程打包均启用 Secretlint 检查，发现可疑内容的文件会从打包输出中排除。",
+      "key_finding_en": "Static audit found 8 tools across both configurations, 6 registered by default and 5 in sandbox mode. Local and optional remote GitHub packing enable Secretlint checks and omit files flagged by the scan."
+    },
+    {
+      "tool_id": "chrome-devtools-mcp",
+      "mode": "mcp",
+      "scope": ".",
+      "pinned_commit": "e202373c83df72fb10c512f3db0e989e6c117268",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "chrome-devtools-mcp",
+      "version": "1.15.0",
+      "license": "Apache-2.0",
+      "runtime_dependency_count": 0,
+      "metrics": {
+        "startup_tokens": 10050,
+        "startup_chars": 41316,
+        "body_tokens": null,
+        "skill_or_tool_count": 58,
+        "max_item_chars": 2676,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {
+        ".claude-plugin/plugin.json": []
+      },
+      "hook_events": [],
+      "http_host_references": [
+        "127.0.0.1",
+        "33across.com",
+        "a6bb0da87ee048cc9ae2a345fc09ab2e",
+        "acceptableads.com",
+        "accessibe.com",
+        "ad.amazon.com",
+        "admanmedia.com",
+        "admetricspro.com",
+        "adnuntius.com",
+        "affiliate-program.amazon.co.uk",
+        "agenticresourcediscovery.org",
+        "albacross.com",
+        "amp.dev",
+        "amplifyjs.com",
+        "angular.io",
+        "angularjs.org",
+        "api.w.org",
+        "appconsent.io",
+        "appsolute.us",
+        "assets.calendly.com",
+        "atlassolutions.com",
+        "attentivemobile.com",
+        "auth0.com",
+        "aws.amazon.com",
+        "backbonejs.org",
+        "beeketing.com",
+        "bentojs.dev",
+        "bingads.microsoft.com",
+        "borlabs.io",
+        "bow-now.jp",
+        "brm.io",
+        "bugs.chromium.org",
+        "byside.com",
+        "camanjs.com",
+        "canjs.com",
+        "castle.io",
+        "cdnjs.com",
+        "chromestatus.com",
+        "chromeuxreport.googleapis.com",
+        "chromewebstore.google.com",
+        "chromium.googlesource.com",
+        "chromiumdash.appspot.com",
+        "clarity.microsoft.com",
+        "clearbit.com",
+        "clickio.com",
+        "code.createjs.com",
+        "code.google.com",
+        "code.jquery.com",
+        "codepen.io",
+        "coherentpath.com",
+        "complianz.io",
+        "concert.io",
+        "connexity.com",
+        "consentmanager.net",
+        "consumable.com",
+        "convertful.com",
+        "coralproject.net",
+        "crbug.com",
+        "create-react-app.dev",
+        "createjs.com",
+        "crisp.chat",
+        "d3js.org",
+        "dc-js.github.io",
+        "dequeuniversity.com",
+        "devdocs.magento.com",
+        "developer.akamai.com",
+        "developer.chrome.com",
+        "developer.mozilla.org",
+        "developer.yahoo.com",
+        "developers.chrome.com",
+        "developers.chrome.com.",
+        "developers.google.com",
+        "disqus.com",
+        "dmitrybaranovskiy.github.io",
+        "docs.google.com",
+        "docs.joomla.org",
+        "docs.wp-rocket.me",
+        "dojotoolkit.org",
+        "ec-concier.com",
+        "eightmedia.github.io",
+        "emberjs.com",
+        "emxdigital.com",
+        "en.wikipedia.org",
+        "esm.sh",
+        "evidon.com",
+        "example.com",
+        "example.com.",
+        "extensions.joomla.org",
+        "fabricjs.com",
+        "ffmpeg.org",
+        "fifty.io",
+        "flipdesk.jp",
+        "fontawesome.com",
+        "fonts.adobe.com",
+        "fonts.google.com",
+        "foundation.zurb.com",
+        "foxentry.cz",
+        "framer.com",
+        "freshdesk.com",
+        "fundingchoices.google.com",
+        "fusejs.io",
+        "getbootstrap.com",
+        "getmdl.io",
+        "gist.github.com",
+        "github.com",
+        "glimr.io",
+        "go",
+        "goadfuel.com",
+        "goinstore.com",
+        "goo.gl",
+        "goo.gle",
+        "googlechrome.github.io",
+        "gospecless.com",
+        "greensock.com",
+        "group.macromill.com",
+        "guess-js.github.io",
+        "handlebarsjs.com",
+        "handsontable.com",
+        "hatenablog.com",
+        "headjs.com",
+        "hellogenie.com",
+        "hpbn.co",
+        "html.spec.whatwg.org",
+        "hubspot.com",
+        "hybrid.ai",
+        "hyperinzerce.cz",
+        "id-ward.com",
+        "id5.io",
+        "image.nuxt.com",
+        "ink.sapo.pt",
+        "insights.fastlylabs.com",
+        "intent.com",
+        "internal.corp",
+        "inzynk.com",
+        "ionicframework.com",
+        "iprom.eu",
+        "isotope.metafizzy.co",
+        "istlsfastyet.com",
+        "iteratehq.com",
+        "ivitechnologies.com",
+        "jakearchibald.com",
+        "jaywing.com",
+        "jquery.com",
+        "jquerymobile.com",
+        "jquerytools.github.io",
+        "jqueryui.com",
+        "jspm.org",
+        "judge.me",
+        "jumpgroup.it",
+        "karte.io",
+        "keen.io",
+        "knockoutjs.com",
+        "labs.adobe.com",
+        "launchdarkly.com",
+        "leafletjs.com",
+        "letsencrypt.org",
+        "lit-element.polymer-project.org",
+        "lit-html.polymer-project.org",
+        "liveramp.com",
+        "llmstxt.org",
+        "loadable-components.com",
+        "localhost",
+        "lodash.com",
+        "madvertise.com",
+        "magento.com",
+        "mailchimp.com",
+        "marionettejs.com",
+        "marketing.yahoo.co.jp",
+        "marketingplatform.google.com",
+        "marketplace.magento.com",
+        "markojs.com",
+        "material.angular.io",
+        "mathiasbynens.be",
+        "matomo.org",
+        "mediatrust.com",
+        "metrica.yandex.com",
+        "microanalytics.io",
+        "mixpanel.com",
+        "moat.com",
+        "mochi.github.io",
+        "modernizr.com",
+        "momentjs.com",
+        "mootools.net",
+        "mouseflow.com",
+        "mozilla.org",
+        "mustache.github.io",
+        "navu.co",
+        "newrelic.com",
+        "nextjs.org",
+        "nitropack.io",
+        "nitropay.com",
+        "nodejs.org",
+        "numeraljs.com",
+        "nuxtjs.org",
+        "octobercms.com",
+        "onesignal.com",
+        "onetag.net",
+        "onetrust.com",
+        "openrico.sourceforge.net",
+        "optinmonster.com",
+        "paperjs.org",
+        "parkingcrew.net",
+        "pay.amazon.com",
+        "philogb.github.com",
+        "pinterest.com",
+        "platform.claude.com",
+        "plausible.io",
+        "play.googleapis.com",
+        "playground.xyz",
+        "podsights.com",
+        "polar.me",
+        "policies.google.com",
+        "pptr.dev",
+        "preactjs.com",
+        "privacysandbox.com",
+        "privacysandbox.google.com",
+        "processingjs.org",
+        "prototypejs.org",
+        "pubdash.ezoic.com",
+        "pubmatic.com",
+        "purgecss.com",
+        "pusher.com",
+        "quantcast.com",
+        "reactjs.org",
+        "reacttraining.com",
+        "registry.npmjs.org",
+        "requirejs.org",
+        "richaudience.com",
+        "rightjs.org",
+        "riotjs.com",
+        "robertpataki.github.io",
+        "robots-relative.samclarke.com",
+        "rubiconproject.com",
+        "s0.ipstatp.com",
+        "salesloft.com",
+        "sammyjs.org",
+        "satori.marketing",
+        "scale8.com",
+        "script.aculo.us",
+        "scroll.com",
+        "scrollmagic.io",
+        "seajs.github.io",
+        "sectigo.com",
+        "secureprivacy.ai",
+        "securiti.ai",
+        "segmanta.com",
+        "segment.com",
+        "segmentstream.com",
+        "sentry.io",
+        "serkanyersen.github.io",
+        "sharethis.com",
+        "sibboventures.com",
+        "smadex.com",
+        "snigel.com",
+        "snowplowanalytics.com",
+        "soasta.github.io",
+        "socket.io",
+        "source.chromium.org",
+        "sourcepoint.com",
+        "spec.openapis.org",
+        "speedsize.com",
+        "spine.github.io",
+        "sproutcore.com",
+        "stackoverflow.com",
+        "statable.com",
+        "stevesouders.com",
+        "stripe.com",
+        "sugarjs.com",
+        "sumo.com",
+        "supership.jp",
+        "support.google.com",
+        "support.nitropack.io",
+        "support.wix.com",
+        "tealium.com",
+        "terminus.com",
+        "threejs.org",
+        "throtle.io",
+        "tilda.cc",
+        "tongji.baidu.com",
+        "tools.ietf.org",
+        "tpmn.io",
+        "traffective.com",
+        "truendo.com",
+        "truffle.bid",
+        "trustarc.com",
+        "tumblr.com",
+        "twitch.tv",
+        "twitter.com",
+        "two.js.org",
+        "typo3.org",
+        "u360.d-bi.fr",
+        "underscorejs.org",
+        "unicode-org.github.io",
+        "unpkg.com",
+        "url.spec.whatwg.org",
+        "urlpattern.spec.whatwg.org",
+        "usabilla.com",
+        "usefathom.com",
+        "user",
+        "usercentrics.com",
+        "usersnap.com",
+        "v8.dev",
+        "vaadin.com",
+        "velocityjs.org",
+        "viafoura.com",
+        "vimeo.com",
+        "visely.io",
+        "vk.com",
+        "vuejs.org",
+        "vwo.com",
+        "w3c.github.io",
+        "web.dev",
+        "web.easy-ads.com",
+        "webflow.com",
+        "webstatus.dev",
+        "wistia.com",
+        "withcabin.com",
+        "withreach.com",
+        "woocommerce.com",
+        "wordads.co",
+        "wordpress.org",
+        "wp-rocket.me",
+        "wp.com",
+        "www.ably.io",
+        "www.abtasty.com",
+        "www.accentuate.io",
+        "www.ada.support",
+        "www.addthis.com",
+        "www.addtoany.com",
+        "www.adition.com",
+        "www.adlightning.com",
+        "www.adnami.io",
+        "www.adobe.com",
+        "www.adroll.com",
+        "www.adscore.com",
+        "www.afterpay.com",
+        "www.akamai.com",
+        "www.alexa.com",
+        "www.algolia.com",
+        "www.apache.org",
+        "www.appcues.com",
+        "www.appdynamics.com",
+        "www.appnexus.com",
+        "www.atinternet.com",
+        "www.atlasrtx.com",
+        "www.audiencerate.com",
+        "www.axelspringer.com",
+        "www.bbc.co.uk",
+        "www.bedrockstreaming.com",
+        "www.bidswitch.com",
+        "www.blogger.com",
+        "www.bmind.es",
+        "www.bolt.com",
+        "www.bonzai.co",
+        "www.brainpad.co.jp",
+        "www.brandmetrics.com",
+        "www.braze.com",
+        "www.bridgewell.com",
+        "www.brightcove.com",
+        "www.builder.io",
+        "www.businesscatalyst.com",
+        "www.carbonads.net",
+        "www.catchpoint.com",
+        "www.cdkglobal.com",
+        "www.cedexis.com",
+        "www.chatwoot.com",
+        "www.checkout.com",
+        "www.chromium.org",
+        "www.civicuk.com",
+        "www.clearbrain.com",
+        "www.clickguardian.co.uk",
+        "www.cloudflare.com",
+        "www.codigo.se",
+        "www.commandersact.com",
+        "www.consentdesk.com",
+        "www.consentserve.com",
+        "www.contactatonce.com",
+        "www.contentful.com",
+        "www.conversantmedia.eu",
+        "www.cookiebot.com",
+        "www.cookieinformation.com",
+        "www.cookielaw.org",
+        "www.crazyegg.com",
+        "www.criteo.com",
+        "www.dailykarma.com",
+        "www.datocms.com",
+        "www.dealer.com",
+        "www.dentsuaegisnetwork.de",
+        "www.desmos.com",
+        "www.didomi.io",
+        "www.digitru.st",
+        "www.distilnetworks.com",
+        "www.dmdconnects.com",
+        "www.dmgmedia.co.uk",
+        "www.doofinder.com",
+        "www.dotmetrics.net",
+        "www.doubleverify.com",
+        "www.drawbridge.com",
+        "www.drift.com",
+        "www.drupal.org",
+        "www.ebis.ne.jp",
+        "www.emerse.com",
+        "www.emetriq.com",
+        "www.ensighten.com",
+        "www.episerver.com",
+        "www.examplescripts.agi",
+        "www.ezoic.com",
+        "www.facebook.com",
+        "www.fancs.com",
+        "www.ffmpeg.org",
+        "www.flotcharts.org",
+        "www.framer.com",
+        "www.freshworks.com",
+        "www.g2.com",
+        "www.gatsbyjs.com",
+        "www.gatsbyjs.org",
+        "www.gemius.com",
+        "www.geoedge.com",
+        "www.getadmiral.com",
+        "www.getrewardful.com",
+        "www.gladly.com",
+        "www.godaddy.com",
+        "www.gomoxie.com",
+        "www.google.com",
+        "www.googleoptimize.com",
+        "www.googletagservices.com",
+        "www.gosquared.com",
+        "www.gravito.net",
+        "www.gwtproject.org",
+        "www.hellobar.com",
+        "www.helpscout.net",
+        "www.highcharts.com",
+        "www.histats.com",
+        "www.hotjar.com",
+        "www.hotmart.com",
+        "www.hubvisor.io",
+        "www.inauth.com",
+        "www.innovid.com",
+        "www.instagram.com",
+        "www.instart.com",
+        "www.integrate.com",
+        "www.intercom.com",
+        "www.ipify.org",
+        "www.ispot.tv",
+        "www.iubenda.com",
+        "www.izooto.com",
+        "www.jivochat.com",
+        "www.joomla.org",
+        "www.jsdelivr.com",
+        "www.kameleoon.com",
+        "www.kantarsifo.se",
+        "www.knorex.com",
+        "www.leaseweb.com",
+        "www.linkedin.com",
+        "www.listrak.com",
+        "www.littledata.io",
+        "www.livechat.com",
+        "www.liveperson.com",
+        "www.loggly.com",
+        "www.loginradius.com",
+        "www.luckyorange.com",
+        "www.luigisbox.com",
+        "www.mairdumont-netletix.com",
+        "www.mapbox.com",
+        "www.marfeel.com",
+        "www.marketgid.com",
+        "www.marketo.com",
+        "www.materialui.co",
+        "www.measured.com",
+        "www.media.net",
+        "www.mediamath.com",
+        "www.mediarithmics.com",
+        "www.mediavine.com",
+        "www.mediawallah.com",
+        "www.mgid.com",
+        "www.mparticle.com",
+        "www.mrpfd.com",
+        "www.netlify.com",
+        "www.next14.com",
+        "www.nielsen-online.com",
+        "www.noibu.com",
+        "www.npmjs.com",
+        "www.oath.com",
+        "www.ogury.com",
+        "www.olark.com",
+        "www.ontame.io",
+        "www.openx.com",
+        "www.optad360.com",
+        "www.optimizely.com",
+        "www.ordergroove.com",
+        "www.osano.com",
+        "www.ozoneproject.com",
+        "www.pendo.io",
+        "www.pepperjam.com",
+        "www.pingdom.com",
+        "www.pixijs.com",
+        "www.pixnet.net",
+        "www.playwire.com",
+        "www.polymer-project.org",
+        "www.popads.net",
+        "www.powr.io",
+        "www.prefixbox.com",
+        "www.pubperf.com",
+        "www.pubtech.ai",
+        "www.pulselive.com",
+        "www.purecars.com",
+        "www.qooxdoo.org",
+        "www.quantcast.com",
+        "www.quantummetric.com",
+        "www.quora.com",
+        "www.rapidssl.com",
+        "www.rcspubblicita.it",
+        "www.rdstation.com",
+        "www.readspeaker.com",
+        "www.revjet.com",
+        "www.revlifter.com",
+        "www.ringieraxelspringer.pl",
+        "www.rockerbox.com",
+        "www.safaribooksonline.com",
+        "www.salesforce.com",
+        "www.sc.pages01.net",
+        "www.scorecardresearch.com",
+        "www.scrippsnetworksdigital.com",
+        "www.seedtag.com",
+        "www.sencha.com",
+        "www.senchalabs.org",
+        "www.seznam.cz",
+        "www.shareaholic.com",
+        "www.sharethis.com",
+        "www.shinystat.com",
+        "www.shopify.com",
+        "www.signal.co",
+        "www.singlespot.com",
+        "www.sirdata.com",
+        "www.sizmek.com",
+        "www.slideshare.net",
+        "www.smartlook.com",
+        "www.smartsupp.com",
+        "www.smashingmagazine.com",
+        "www.snapchat.com",
+        "www.soundcloud.com",
+        "www.sourceknowledge.com",
+        "www.speedcurve.com",
+        "www.spiceworks.com",
+        "www.sportradar.com",
+        "www.spotify.com",
+        "www.squarespace.com",
+        "www.statuspage.io",
+        "www.taboola.com",
+        "www.targito.com",
+        "www.tawk.to",
+        "www.texthelp.com",
+        "www.thesistesting.com",
+        "www.thetradedesk.com",
+        "www.tidiochat.com",
+        "www.tiktok.com",
+        "www.tiledesk.com",
+        "www.trafficjunky.com",
+        "www.tray.com.br",
+        "www.trustarc.com",
+        "www.trychameleon.com",
+        "www.turntonetworks.com",
+        "www.uniconsent.com",
+        "www.usehero.com",
+        "www.ve.com",
+        "www.verizondigitalmedia.com",
+        "www.vidyard.com",
+        "www.visualiq.com",
+        "www.vizzit.se",
+        "www.vonage.com",
+        "www.voxmedia.com",
+        "www.w3.org",
+        "www.websitebuilder.com",
+        "www.webtrekk.com",
+        "www.weebly.com",
+        "www.wickedreports.com",
+        "www.widespace.com",
+        "www.wigzo.com",
+        "www.wix.com",
+        "www.wunderkind.co",
+        "www.xaxis.com",
+        "www.yahoo.com",
+        "www.yotpo.com",
+        "www.zoho.com",
+        "www2.rampanel.com",
+        "x",
+        "xhr.spec.whatwg.org",
+        "yandex.com",
+        "yandex.ru",
+        "yastatic.net",
+        "yepnopejs.com",
+        "youtube.com",
+        "youtube.github.io",
+        "yuilibrary.com",
+        "zendesk.com",
+        "zeotap.com",
+        "zeptojs.com",
+        "zetaglobal.com"
+      ],
+      "items": [
+        {
+          "name": "get_devtools_comments",
+          "source": "src/tools/comments.ts",
+          "description_chars": 183,
+          "schema_chars": 704,
+          "schema_tokens": 169,
+          "startup_chars": 910,
+          "startup_tokens": 216
+        },
+        {
+          "name": "open_devtools",
+          "source": "src/tools/comments.ts",
+          "description_chars": 45,
+          "schema_chars": 3,
+          "schema_tokens": 2,
+          "startup_chars": 63,
+          "startup_tokens": 16
+        },
+        {
+          "name": "resolve_devtools_comment",
+          "source": "src/tools/comments.ts",
+          "description_chars": 75,
+          "schema_chars": 279,
+          "schema_tokens": 72,
+          "startup_chars": 380,
+          "startup_tokens": 93
+        },
+        {
+          "name": "reveal_in_devtools",
+          "source": "src/tools/comments.ts",
+          "description_chars": 143,
+          "schema_chars": 387,
+          "schema_tokens": 104,
+          "startup_chars": 550,
+          "startup_tokens": 136
+        },
+        {
+          "name": "get_console_message",
+          "source": "src/tools/console.ts",
+          "description_chars": 105,
+          "schema_chars": 599,
+          "schema_tokens": 146,
+          "startup_chars": 725,
+          "startup_tokens": 172
+        },
+        {
+          "name": "list_console_messages",
+          "source": "src/tools/console.ts",
+          "description_chars": 187,
+          "schema_chars": 1162,
+          "schema_tokens": 291,
+          "startup_chars": 1372,
+          "startup_tokens": 326
+        },
+        {
+          "name": "get_css_styles",
+          "source": "src/tools/css.ts",
+          "description_chars": 1124,
+          "schema_chars": 690,
+          "schema_tokens": 193,
+          "startup_chars": 1830,
+          "startup_tokens": 419
+        },
+        {
+          "name": "emulate",
+          "source": "src/tools/emulation.ts",
+          "description_chars": 161,
+          "schema_chars": 2278,
+          "schema_tokens": 612,
+          "startup_chars": 2448,
+          "startup_tokens": 646
+        },
+        {
+          "name": "install_extension",
+          "source": "src/tools/extensions.ts",
+          "description_chars": 48,
+          "schema_chars": 94,
+          "schema_tokens": 25,
+          "startup_chars": 161,
+          "startup_tokens": 38
+        },
+        {
+          "name": "list_extensions",
+          "source": "src/tools/extensions.ts",
+          "description_chars": 183,
+          "schema_chars": 3,
+          "schema_tokens": 2,
+          "startup_chars": 203,
+          "startup_tokens": 40
+        },
+        {
+          "name": "reload_extension",
+          "source": "src/tools/extensions.ts",
+          "description_chars": 47,
+          "schema_chars": 75,
+          "schema_tokens": 23,
+          "startup_chars": 140,
+          "startup_tokens": 37
+        },
+        {
+          "name": "trigger_extension_action",
+          "source": "src/tools/extensions.ts",
+          "description_chars": 54,
+          "schema_chars": 91,
+          "schema_tokens": 26,
+          "startup_chars": 171,
+          "startup_tokens": 42
+        },
+        {
+          "name": "uninstall_extension",
+          "source": "src/tools/extensions.ts",
+          "description_chars": 40,
+          "schema_chars": 78,
+          "schema_tokens": 23,
+          "startup_chars": 139,
+          "startup_tokens": 37
+        },
+        {
+          "name": "click",
+          "source": "src/tools/input.ts",
+          "description_chars": 30,
+          "schema_chars": 437,
+          "schema_tokens": 107,
+          "startup_chars": 474,
+          "startup_tokens": 116
+        },
+        {
+          "name": "click_at",
+          "source": "src/tools/input.ts",
+          "description_chars": 34,
+          "schema_chars": 442,
+          "schema_tokens": 114,
+          "startup_chars": 486,
+          "startup_tokens": 124
+        },
+        {
+          "name": "drag",
+          "source": "src/tools/input.ts",
+          "description_chars": 36,
+          "schema_chars": 343,
+          "schema_tokens": 88,
+          "startup_chars": 385,
+          "startup_tokens": 97
+        },
+        {
+          "name": "fill",
+          "source": "src/tools/input.ts",
+          "description_chars": 79,
+          "schema_chars": 433,
+          "schema_tokens": 111,
+          "startup_chars": 518,
+          "startup_tokens": 132
+        },
+        {
+          "name": "fill_form",
+          "source": "src/tools/input.ts",
+          "description_chars": 318,
+          "schema_chars": 547,
+          "schema_tokens": 145,
+          "startup_chars": 876,
+          "startup_tokens": 215
+        },
+        {
+          "name": "hover",
+          "source": "src/tools/input.ts",
+          "description_chars": 31,
+          "schema_chars": 293,
+          "schema_tokens": 70,
+          "startup_chars": 331,
+          "startup_tokens": 78
+        },
+        {
+          "name": "press_key",
+          "source": "src/tools/input.ts",
+          "description_chars": 323,
+          "schema_chars": 392,
+          "schema_tokens": 105,
+          "startup_chars": 726,
+          "startup_tokens": 179
+        },
+        {
+          "name": "type_text",
+          "source": "src/tools/input.ts",
+          "description_chars": 56,
+          "schema_chars": 353,
+          "schema_tokens": 102,
+          "startup_chars": 420,
+          "startup_tokens": 115
+        },
+        {
+          "name": "upload_file",
+          "source": "src/tools/input.ts",
+          "description_chars": 41,
+          "schema_chars": 527,
+          "schema_tokens": 131,
+          "startup_chars": 581,
+          "startup_tokens": 142
+        },
+        {
+          "name": "lighthouse_audit",
+          "source": "src/tools/lighthouse.ts",
+          "description_chars": 240,
+          "schema_chars": 404,
+          "schema_tokens": 112,
+          "startup_chars": 662,
+          "startup_tokens": 166
+        },
+        {
+          "name": "set_logpoints",
+          "source": "src/tools/logpoints.ts",
+          "description_chars": 927,
+          "schema_chars": 892,
+          "schema_tokens": 202,
+          "startup_chars": 1834,
+          "startup_tokens": 390
+        },
+        {
+          "name": "take_heapsnapshot",
+          "source": "src/tools/memory.ts",
+          "description_chars": 128,
+          "schema_chars": 110,
+          "schema_tokens": 32,
+          "startup_chars": 257,
+          "startup_tokens": 60
+        },
+        {
+          "name": "get_network_request",
+          "source": "src/tools/network.ts",
+          "description_chars": 246,
+          "schema_chars": 862,
+          "schema_tokens": 210,
+          "startup_chars": 1129,
+          "startup_tokens": 262
+        },
+        {
+          "name": "list_network_requests",
+          "source": "src/tools/network.ts",
+          "description_chars": 196,
+          "schema_chars": 1170,
+          "schema_tokens": 289,
+          "startup_chars": 1389,
+          "startup_tokens": 329
+        },
+        {
+          "name": "mock_network",
+          "source": "src/tools/network.ts",
+          "description_chars": 958,
+          "schema_chars": 2676,
+          "schema_tokens": 686,
+          "startup_chars": 3648,
+          "startup_tokens": 866
+        },
+        {
+          "name": "remove_network_mock",
+          "source": "src/tools/network.ts",
+          "description_chars": 330,
+          "schema_chars": 1040,
+          "schema_tokens": 279,
+          "startup_chars": 1391,
+          "startup_tokens": 343
+        },
+        {
+          "name": "close_page",
+          "source": "src/tools/pages.ts",
+          "description_chars": 66,
+          "schema_chars": 108,
+          "schema_tokens": 32,
+          "startup_chars": 186,
+          "startup_tokens": 51
+        },
+        {
+          "name": "get_tab_id",
+          "source": "src/tools/pages.ts",
+          "description_chars": 26,
+          "schema_chars": 3,
+          "schema_tokens": 2,
+          "startup_chars": 41,
+          "startup_tokens": 14
+        },
+        {
+          "name": "handle_dialog",
+          "source": "src/tools/pages.ts",
+          "description_chars": 61,
+          "schema_chars": 222,
+          "schema_tokens": 61,
+          "startup_chars": 298,
+          "startup_tokens": 78
+        },
+        {
+          "name": "list_pages",
+          "source": "src/tools/pages.ts",
+          "description_chars": 113,
+          "schema_chars": 3,
+          "schema_tokens": 2,
+          "startup_chars": 128,
+          "startup_tokens": 30
+        },
+        {
+          "name": "navigate_page",
+          "source": "src/tools/pages.ts",
+          "description_chars": 85,
+          "schema_chars": 802,
+          "schema_tokens": 213,
+          "startup_chars": 902,
+          "startup_tokens": 237
+        },
+        {
+          "name": "new_page",
+          "source": "src/tools/pages.ts",
+          "description_chars": 163,
+          "schema_chars": 664,
+          "schema_tokens": 159,
+          "startup_chars": 837,
+          "startup_tokens": 200
+        },
+        {
+          "name": "resize_page",
+          "source": "src/tools/pages.ts",
+          "description_chars": 152,
+          "schema_chars": 165,
+          "schema_tokens": 52,
+          "startup_chars": 330,
+          "startup_tokens": 81
+        },
+        {
+          "name": "select_page",
+          "source": "src/tools/pages.ts",
+          "description_chars": 49,
+          "schema_chars": 251,
+          "schema_tokens": 70,
+          "startup_chars": 313,
+          "startup_tokens": 84
+        },
+        {
+          "name": "performance_analyze_insight",
+          "source": "src/tools/performance.ts",
+          "description_chars": 144,
+          "schema_chars": 309,
+          "schema_tokens": 83,
+          "startup_chars": 482,
+          "startup_tokens": 113
+        },
+        {
+          "name": "performance_start_trace",
+          "source": "src/tools/performance.ts",
+          "description_chars": 151,
+          "schema_chars": 945,
+          "schema_tokens": 216,
+          "startup_chars": 1121,
+          "startup_tokens": 256
+        },
+        {
+          "name": "performance_stop_trace",
+          "source": "src/tools/performance.ts",
+          "description_chars": 66,
+          "schema_chars": 279,
+          "schema_tokens": 65,
+          "startup_chars": 369,
+          "startup_tokens": 80
+        },
+        {
+          "name": "get_os_app_state",
+          "source": "src/tools/pwa.ts",
+          "description_chars": 132,
+          "schema_chars": 312,
+          "schema_tokens": 89,
+          "startup_chars": 462,
+          "startup_tokens": 119
+        },
+        {
+          "name": "install_pwa",
+          "source": "src/tools/pwa.ts",
+          "description_chars": 201,
+          "schema_chars": 980,
+          "schema_tokens": 267,
+          "startup_chars": 1194,
+          "startup_tokens": 313
+        },
+        {
+          "name": "launch_pwa",
+          "source": "src/tools/pwa.ts",
+          "description_chars": 157,
+          "schema_chars": 441,
+          "schema_tokens": 122,
+          "startup_chars": 610,
+          "startup_tokens": 155
+        },
+        {
+          "name": "uninstall_pwa",
+          "source": "src/tools/pwa.ts",
+          "description_chars": 95,
+          "schema_chars": 312,
+          "schema_tokens": 89,
+          "startup_chars": 422,
+          "startup_tokens": 113
+        },
+        {
+          "name": "screencast_start",
+          "source": "src/tools/screencast.ts",
+          "description_chars": 57,
+          "schema_chars": 309,
+          "schema_tokens": 77,
+          "startup_chars": 384,
+          "startup_tokens": 98
+        },
+        {
+          "name": "screencast_stop",
+          "source": "src/tools/screencast.ts",
+          "description_chars": 57,
+          "schema_chars": 3,
+          "schema_tokens": 2,
+          "startup_chars": 77,
+          "startup_tokens": 21
+        },
+        {
+          "name": "take_screenshot",
+          "source": "src/tools/screenshot.ts",
+          "description_chars": 41,
+          "schema_chars": 1152,
+          "schema_tokens": 288,
+          "startup_chars": 1210,
+          "startup_tokens": 301
+        },
+        {
+          "name": "evaluate_script",
+          "source": "src/tools/script.ts",
+          "description_chars": 242,
+          "schema_chars": 2207,
+          "schema_tokens": 545,
+          "startup_chars": 2466,
+          "startup_tokens": 598
+        },
+        {
+          "name": "evaluate",
+          "source": "src/tools/slim/tools.ts",
+          "description_chars": 29,
+          "schema_chars": 77,
+          "schema_tokens": 24,
+          "startup_chars": 116,
+          "startup_tokens": 33
+        },
+        {
+          "name": "navigate",
+          "source": "src/tools/slim/tools.ts",
+          "description_chars": 11,
+          "schema_chars": 64,
+          "schema_tokens": 21,
+          "startup_chars": 85,
+          "startup_tokens": 27
+        },
+        {
+          "name": "screenshot",
+          "source": "src/tools/slim/tools.ts",
+          "description_chars": 22,
+          "schema_chars": 206,
+          "schema_tokens": 48,
+          "startup_chars": 240,
+          "startup_tokens": 57
+        },
+        {
+          "name": "take_snapshot",
+          "source": "src/tools/snapshot.ts",
+          "description_chars": 302,
+          "schema_chars": 681,
+          "schema_tokens": 167,
+          "startup_chars": 998,
+          "startup_tokens": 232
+        },
+        {
+          "name": "wait_for",
+          "source": "src/tools/snapshot.ts",
+          "description_chars": 163,
+          "schema_chars": 587,
+          "schema_tokens": 144,
+          "startup_chars": 760,
+          "startup_tokens": 181
+        },
+        {
+          "name": "execute_3p_developer_tool",
+          "source": "src/tools/thirdPartyDeveloper.ts",
+          "description_chars": 58,
+          "schema_chars": 247,
+          "schema_tokens": 65,
+          "startup_chars": 332,
+          "startup_tokens": 85
+        },
+        {
+          "name": "list_3p_developer_tools",
+          "source": "src/tools/thirdPartyDeveloper.ts",
+          "description_chars": 668,
+          "schema_chars": 3,
+          "schema_tokens": 2,
+          "startup_chars": 696,
+          "startup_tokens": 146
+        },
+        {
+          "name": "configure_webauthn",
+          "source": "src/tools/webauthn.ts",
+          "description_chars": 447,
+          "schema_chars": 1073,
+          "schema_tokens": 290,
+          "startup_chars": 1540,
+          "startup_tokens": 377
+        },
+        {
+          "name": "execute_webmcp_tool",
+          "source": "src/tools/webmcp.ts",
+          "description_chars": 98,
+          "schema_chars": 260,
+          "schema_tokens": 71,
+          "startup_chars": 379,
+          "startup_tokens": 103
+        },
+        {
+          "name": "list_webmcp_tools",
+          "source": "src/tools/webmcp.ts",
+          "description_chars": 117,
+          "schema_chars": 3,
+          "schema_tokens": 2,
+          "startup_chars": 139,
+          "startup_tokens": 35
+        }
+      ],
+      "input_schema_chars": 30032,
+      "input_schema_tokens": 7739
+    },
+    {
+      "tool_id": "firecrawl-mcp",
+      "mode": "mcp",
+      "scope": ".",
+      "pinned_commit": "76386ab64a7f3100b513eab31a2957d5e4022c36",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "firecrawl-mcp",
+      "version": "3.42.0",
+      "license": "MIT",
+      "runtime_dependency_count": 5,
+      "metrics": {
+        "startup_tokens": 15877,
+        "startup_chars": 61348,
+        "body_tokens": null,
+        "skill_or_tool_count": 34,
+        "max_item_chars": 4664,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {},
+      "hook_events": [],
+      "http_host_references": [
+        "127.0.0.1",
+        "api.firecrawl.dev",
+        "app.example.com",
+        "boards.greenhouse.io",
+        "client.example",
+        "docs.example.com",
+        "docs.firecrawl.dev",
+        "example.com",
+        "firecrawl.dev",
+        "localhost",
+        "mcp.firecrawl.dev",
+        "status.example",
+        "www.firecrawl.dev"
+      ],
+      "items": [
+        {
+          "name": "firecrawl_developer_search",
+          "source": "src/developer.ts",
+          "description_chars": 301,
+          "schema_chars": 448,
+          "schema_tokens": 126,
+          "startup_chars": 777,
+          "startup_tokens": 185
+        },
+        {
+          "name": "people_company_enrich",
+          "source": "src/enrich.ts",
+          "description_chars": 1809,
+          "schema_chars": 1530,
+          "schema_tokens": 386,
+          "startup_chars": 3362,
+          "startup_tokens": 807
+        },
+        {
+          "name": "people_company_search",
+          "source": "src/enrich.ts",
+          "description_chars": 1174,
+          "schema_chars": 2745,
+          "schema_tokens": 726,
+          "startup_chars": 3942,
+          "startup_tokens": 986
+        },
+        {
+          "name": "firecrawl_gov_search",
+          "source": "src/gov.ts",
+          "description_chars": 1050,
+          "schema_chars": 1448,
+          "schema_tokens": 436,
+          "startup_chars": 2520,
+          "startup_tokens": 638
+        },
+        {
+          "name": "jobs_search",
+          "source": "src/jobs.ts",
+          "description_chars": 1315,
+          "schema_chars": 2297,
+          "schema_tokens": 634,
+          "startup_chars": 3625,
+          "startup_tokens": 948
+        },
+        {
+          "name": "firecrawl_monitor_check",
+          "source": "src/monitor.ts",
+          "description_chars": 465,
+          "schema_chars": 331,
+          "schema_tokens": 106,
+          "startup_chars": 821,
+          "startup_tokens": 205
+        },
+        {
+          "name": "firecrawl_monitor_checks",
+          "source": "src/monitor.ts",
+          "description_chars": 161,
+          "schema_chars": 335,
+          "schema_tokens": 103,
+          "startup_chars": 522,
+          "startup_tokens": 136
+        },
+        {
+          "name": "firecrawl_monitor_create",
+          "source": "src/monitor.ts",
+          "description_chars": 660,
+          "schema_chars": 892,
+          "schema_tokens": 296,
+          "startup_chars": 1578,
+          "startup_tokens": 443
+        },
+        {
+          "name": "firecrawl_monitor_delete",
+          "source": "src/monitor.ts",
+          "description_chars": 127,
+          "schema_chars": 38,
+          "schema_tokens": 14,
+          "startup_chars": 191,
+          "startup_tokens": 43
+        },
+        {
+          "name": "firecrawl_monitor_get",
+          "source": "src/monitor.ts",
+          "description_chars": 117,
+          "schema_chars": 38,
+          "schema_tokens": 14,
+          "startup_chars": 178,
+          "startup_tokens": 41
+        },
+        {
+          "name": "firecrawl_monitor_list",
+          "source": "src/monitor.ts",
+          "description_chars": 141,
+          "schema_chars": 152,
+          "schema_tokens": 48,
+          "startup_chars": 317,
+          "startup_tokens": 74
+        },
+        {
+          "name": "firecrawl_monitor_run",
+          "source": "src/monitor.ts",
+          "description_chars": 161,
+          "schema_chars": 38,
+          "schema_tokens": 14,
+          "startup_chars": 222,
+          "startup_tokens": 47
+        },
+        {
+          "name": "firecrawl_monitor_update",
+          "source": "src/monitor.ts",
+          "description_chars": 684,
+          "schema_chars": 300,
+          "schema_tokens": 96,
+          "startup_chars": 1010,
+          "startup_tokens": 272
+        },
+        {
+          "name": "firecrawl_research_inspect_paper",
+          "source": "src/research.ts",
+          "description_chars": 180,
+          "schema_chars": 210,
+          "schema_tokens": 82,
+          "startup_chars": 424,
+          "startup_tokens": 131
+        },
+        {
+          "name": "firecrawl_research_lookup_protein",
+          "source": "src/research.ts",
+          "description_chars": 1641,
+          "schema_chars": 661,
+          "schema_tokens": 190,
+          "startup_chars": 2337,
+          "startup_tokens": 563
+        },
+        {
+          "name": "firecrawl_research_read_paper",
+          "source": "src/research.ts",
+          "description_chars": 488,
+          "schema_chars": 768,
+          "schema_tokens": 233,
+          "startup_chars": 1287,
+          "startup_tokens": 348
+        },
+        {
+          "name": "firecrawl_research_related_papers",
+          "source": "src/research.ts",
+          "description_chars": 361,
+          "schema_chars": 385,
+          "schema_tokens": 129,
+          "startup_chars": 781,
+          "startup_tokens": 219
+        },
+        {
+          "name": "firecrawl_research_search_github",
+          "source": "src/research.ts",
+          "description_chars": 172,
+          "schema_chars": 127,
+          "schema_tokens": 49,
+          "startup_chars": 333,
+          "startup_tokens": 88
+        },
+        {
+          "name": "firecrawl_research_search_papers",
+          "source": "src/research.ts",
+          "description_chars": 626,
+          "schema_chars": 1158,
+          "schema_tokens": 317,
+          "startup_chars": 1818,
+          "startup_tokens": 446
+        },
+        {
+          "name": "alexandria_library_read",
+          "source": "src/server.ts",
+          "description_chars": 27,
+          "schema_chars": 1201,
+          "schema_tokens": 332,
+          "startup_chars": 1253,
+          "startup_tokens": 345
+        },
+        {
+          "name": "alexandria_library_search",
+          "source": "src/server.ts",
+          "description_chars": 98,
+          "schema_chars": 249,
+          "schema_tokens": 78,
+          "startup_chars": 374,
+          "startup_tokens": 106
+        },
+        {
+          "name": "firecrawl_agent",
+          "source": "src/server.ts",
+          "description_chars": 2006,
+          "schema_chars": 4664,
+          "schema_tokens": 1193,
+          "startup_chars": 6687,
+          "startup_tokens": 1643
+        },
+        {
+          "name": "firecrawl_agent_status",
+          "source": "src/server.ts",
+          "description_chars": 543,
+          "schema_chars": 38,
+          "schema_tokens": 14,
+          "startup_chars": 605,
+          "startup_tokens": 136
+        },
+        {
+          "name": "firecrawl_check_crawl_status",
+          "source": "src/server.ts",
+          "description_chars": 164,
+          "schema_chars": 38,
+          "schema_tokens": 14,
+          "startup_chars": 232,
+          "startup_tokens": 53
+        },
+        {
+          "name": "firecrawl_crawl",
+          "source": "src/server.ts",
+          "description_chars": 586,
+          "schema_chars": 3646,
+          "schema_tokens": 1109,
+          "startup_chars": 4249,
+          "startup_tokens": 1232
+        },
+        {
+          "name": "firecrawl_extract",
+          "source": "src/server.ts",
+          "description_chars": 282,
+          "schema_chars": 399,
+          "schema_tokens": 120,
+          "startup_chars": 700,
+          "startup_tokens": 176
+        },
+        {
+          "name": "firecrawl_feedback",
+          "source": "src/server.ts",
+          "description_chars": 1330,
+          "schema_chars": 3126,
+          "schema_tokens": 919,
+          "startup_chars": 4476,
+          "startup_tokens": 1175
+        },
+        {
+          "name": "firecrawl_interact",
+          "source": "src/server.ts",
+          "description_chars": 886,
+          "schema_chars": 3520,
+          "schema_tokens": 1092,
+          "startup_chars": 4426,
+          "startup_tokens": 1294
+        },
+        {
+          "name": "firecrawl_interact_stop",
+          "source": "src/server.ts",
+          "description_chars": 122,
+          "schema_chars": 46,
+          "schema_tokens": 16,
+          "startup_chars": 193,
+          "startup_tokens": 46
+        },
+        {
+          "name": "firecrawl_map",
+          "source": "src/server.ts",
+          "description_chars": 677,
+          "schema_chars": 301,
+          "schema_tokens": 92,
+          "startup_chars": 993,
+          "startup_tokens": 242
+        },
+        {
+          "name": "firecrawl_parse",
+          "source": "src/server.ts",
+          "description_chars": 952,
+          "schema_chars": 3268,
+          "schema_tokens": 935,
+          "startup_chars": 4237,
+          "startup_tokens": 1134
+        },
+        {
+          "name": "firecrawl_search_feedback",
+          "source": "src/server.ts",
+          "description_chars": 1154,
+          "schema_chars": 1621,
+          "schema_tokens": 469,
+          "startup_chars": 2802,
+          "startup_tokens": 741
+        },
+        {
+          "name": "firecrawl_search",
+          "source": "src/service/search-surface.ts",
+          "description_chars": 1360,
+          "schema_chars": 325,
+          "schema_tokens": 74,
+          "startup_chars": 1703,
+          "startup_tokens": 384
+        },
+        {
+          "name": "firecrawl_credit_usage",
+          "source": "src/usage.ts",
+          "description_chars": 1486,
+          "schema_chars": 863,
+          "schema_tokens": 216,
+          "startup_chars": 2373,
+          "startup_tokens": 550
+        }
+      ],
+      "input_schema_chars": 37206,
+      "input_schema_tokens": 10672
+    },
+    {
+      "tool_id": "exa-mcp",
+      "mode": "mcp",
+      "scope": ".",
+      "pinned_commit": "54b04a646d08d8b4d9ec7a480ff5333621ff9958",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "exa-mcp-server",
+      "version": "3.5.1",
+      "license": "MIT",
+      "runtime_dependency_count": 6,
+      "metrics": {
+        "startup_tokens": 2727,
+        "startup_chars": 11705,
+        "body_tokens": null,
+        "skill_or_tool_count": 11,
+        "max_item_chars": 4351,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {
+        ".claude-plugin/plugin.json": [],
+        "plugins/exa/.claude-plugin/plugin.json": []
+      },
+      "hook_events": [],
+      "http_host_references": [
+        "api.agnost.ai",
+        "api.exa.ai.",
+        "auth.exa.ai",
+        "dashboard.exa.ai",
+        "developers.openai.com",
+        "exa.ai",
+        "json-schema.org",
+        "mcp.exa.ai"
+      ],
+      "items": [
+        {
+          "name": "agent_run",
+          "source": "src/tools/agentRun.ts",
+          "description_chars": 53,
+          "schema_chars": 18,
+          "schema_tokens": 4,
+          "startup_chars": 82,
+          "startup_tokens": 18
+        },
+        {
+          "name": "company_research_exa",
+          "source": "src/tools/companyResearch.ts",
+          "description_chars": 272,
+          "schema_chars": 191,
+          "schema_tokens": 50,
+          "startup_chars": 485,
+          "startup_tokens": 108
+        },
+        {
+          "name": "deep_researcher_check",
+          "source": "src/tools/deepResearchCheck.ts",
+          "description_chars": 298,
+          "schema_chars": 107,
+          "schema_tokens": 28,
+          "startup_chars": 428,
+          "startup_tokens": 92
+        },
+        {
+          "name": "deep_researcher_start",
+          "source": "src/tools/deepResearchStart.ts",
+          "description_chars": 349,
+          "schema_chars": 799,
+          "schema_tokens": 209,
+          "startup_chars": 1171,
+          "startup_tokens": 288
+        },
+        {
+          "name": "deep_search_exa",
+          "source": "src/tools/deepSearch.ts",
+          "description_chars": 533,
+          "schema_chars": 1781,
+          "schema_tokens": 422,
+          "startup_chars": 2331,
+          "startup_tokens": 526
+        },
+        {
+          "name": "get_code_context_exa",
+          "source": "src/tools/exaCode.ts",
+          "description_chars": 447,
+          "schema_chars": 379,
+          "schema_tokens": 88,
+          "startup_chars": 848,
+          "startup_tokens": 183
+        },
+        {
+          "name": "linkedin_search_exa",
+          "source": "src/tools/linkedInSearch.ts",
+          "description_chars": 98,
+          "schema_chars": 210,
+          "schema_tokens": 52,
+          "startup_chars": 329,
+          "startup_tokens": 77
+        },
+        {
+          "name": "people_search_exa",
+          "source": "src/tools/peopleSearch.ts",
+          "description_chars": 213,
+          "schema_chars": 189,
+          "schema_tokens": 49,
+          "startup_chars": 421,
+          "startup_tokens": 94
+        },
+        {
+          "name": "web_fetch_exa",
+          "source": "src/tools/webFetch.ts",
+          "description_chars": 270,
+          "schema_chars": 382,
+          "schema_tokens": 109,
+          "startup_chars": 667,
+          "startup_tokens": 170
+        },
+        {
+          "name": "web_search_exa",
+          "source": "src/tools/webSearch.ts",
+          "description_chars": 22,
+          "schema_chars": 55,
+          "schema_tokens": 14,
+          "startup_chars": 93,
+          "startup_tokens": 23
+        },
+        {
+          "name": "web_search_advanced_exa",
+          "source": "src/tools/webSearchAdvanced.ts",
+          "description_chars": 474,
+          "schema_chars": 4351,
+          "schema_tokens": 1049,
+          "startup_chars": 4850,
+          "startup_tokens": 1148
+        }
+      ],
+      "input_schema_chars": 8462,
+      "input_schema_tokens": 2074
+    },
+    {
+      "tool_id": "dbhub-mcp",
+      "mode": "mcp",
+      "scope": ".",
+      "pinned_commit": "a05f1db788cbfca48ec18199af497819079d6277",
+      "method": "static_source",
+      "tokenizer": "tiktoken cl100k_base",
+      "manifest": "package.json",
+      "package_name": "dbhub",
+      "version": "2.1.0",
+      "license": "MIT",
+      "runtime_dependency_count": 9,
+      "metrics": {
+        "startup_tokens": 377,
+        "startup_chars": 1436,
+        "body_tokens": null,
+        "skill_or_tool_count": 4,
+        "max_item_chars": 867,
+        "startup_hook_tokens": null
+      },
+      "hook_files": {
+        "plugin/.claude-plugin/plugin.json": []
+      },
+      "hook_events": [],
+      "http_host_references": [
+        "database.windows.net",
+        "dbhub.ai",
+        "github.com",
+        "localhost",
+        "vite.dev",
+        "www.sqlite.org",
+        "www.w3.org"
+      ],
+      "items": [
+        {
+          "name": "execute_sql",
+          "source": "src/tools/index.ts",
+          "description_chars": 0,
+          "schema_chars": 192,
+          "schema_tokens": 47,
+          "startup_chars": 205,
+          "startup_tokens": 50
+        },
+        {
+          "name": "explain_sql",
+          "source": "src/tools/index.ts",
+          "description_chars": 0,
+          "schema_chars": 217,
+          "schema_tokens": 50,
+          "startup_chars": 230,
+          "startup_tokens": 53
+        },
+        {
+          "name": "health_check",
+          "source": "src/tools/index.ts",
+          "description_chars": 0,
+          "schema_chars": 104,
+          "schema_tokens": 24,
+          "startup_chars": 118,
+          "startup_tokens": 27
+        },
+        {
+          "name": "search_objects",
+          "source": "src/tools/index.ts",
+          "description_chars": 0,
+          "schema_chars": 867,
+          "schema_tokens": 244,
+          "startup_chars": 883,
+          "startup_tokens": 247
+        }
+      ],
+      "input_schema_chars": 1380,
+      "input_schema_tokens": 365
+    }
+  ]
+}
